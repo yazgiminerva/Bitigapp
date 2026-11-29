@@ -816,7 +816,7 @@ a{color:var(--roseD)}
         </div>
         <button class="btn" id="soundBtn" type="button" style="width:100%;margin-top:10px" aria-pressed="true">Sesler açık</button>
         <p class="muted" style="margin:8px 0 0">Telefon sessizdeyken sesler duyulmayabilir.</p>
-        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 74</p>
+        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 75</p>
       </details>
     </div>
   </section>
@@ -1240,7 +1240,7 @@ const THEMES = ['antique', 'cadi', 'buyucu', 'dark', 'light'];
 const RICH = t => t === 'antique' || t === 'cadi' || t === 'buyucu';
 const PALS = {cadi: ['#5e2f7a','#3f5a3a','#7a2f4a','#2d3b5c','#6a4a8a','#4a2c3a','#2e4f4c','#8a5a9a','#3a2a5a'], buyucu: ['#26355e','#7d5a24','#2e4f4c','#4a2f6a','#2d3b5c','#6f2c2a','#3f5a7a','#5c4a24','#1f3a4a'], antique: ['#6f2c2a','#2f4a35','#2d3b5c','#7d5a24','#4e2f4a','#5c3a24','#2e4f4c','#6a3b2c','#3f4a28'], light: ['#f3b9c0','#cfe3cf','#dcd3f3','#f7e3a3','#cfe2f3','#f8d2bd','#e9c6dc','#c6e3df','#f1d1a6'], dark: ['#b9858e','#8fa891','#9a8fbf','#c7aa64','#859fb8','#c08f78','#a7869f','#83a6a1','#b99566']};
 const isDark = () => document.documentElement.dataset.theme !== 'light';
-const themeNow = () => { const t = document.documentElement.dataset.theme; return THEMES.includes(t) ? t : 'antique'; };
+const themeNow = () => { let t = ''; try { t = localStorage.getItem('kitapligim.theme') || ''; } catch (e) {} if (!THEMES.includes(t)) t = document.documentElement.dataset.theme; return THEMES.includes(t) ? t : 'antique'; };
 let PAL = PALS[themeNow()];
 const hash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) | 0; return Math.abs(h); };
 // Every genre has its own colour; "Belirtilmedi" stays a quiet grey
@@ -1862,16 +1862,29 @@ function render() {
   $('bkInfo').textContent = 'Kitapların hesabına otomatik kaydediliyor; başka bir cihazdan giriş yaptığında hepsi gelir. Ayrıca bir dosya almak zorunda değilsin. Yedek dosyası, yanlışlıkla sildiğin bir kitabı geri getirmek ya da kitaplığını başka bir yerde saklamak istersen işine yarar. ' + (lb ? `Son yedek dosyası: ${days === 0 ? 'bugün' : days + ' gün önce'}.` : '');
 }
 
-function setTheme(t) {
-  if (!THEMES.includes(t)) t = 'antique';
-  document.documentElement.dataset.theme = t; try { localStorage.setItem('kitapligim.theme', t); } catch (e) {}
-  profileDirty();
+// paint the screen in a theme without saving it (also used to show someone's profile in their own theme)
+function paintTheme(t) {
+  document.documentElement.dataset.theme = t;
   PAL = PALS[t];
   document.querySelector('meta[name=theme-color]').content = {light: '#fbf5ef', dark: '#211b22', cadi: '#160e20', buyucu: '#0d1222'}[t] || '#17100c';
   $('topdeco').innerHTML = TOPDECO[t] || '';
+}
+let visitTheme = '';
+function setTheme(t) {
+  if (!THEMES.includes(t)) t = 'antique';
+  try { localStorage.setItem('kitapligim.theme', t); } catch (e) {}
+  if (!visitTheme) paintTheme(t);
+  profileDirty(); if (typeof socProfileDirty === 'function') socProfileDirty();
   for (const b of $('themes').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.theme === t));
   render();
 }
+// while someone else's profile is open the app wears their theme; closing it brings yours back
+function visitThemeOn(t) {
+  t = THEMES.includes(t) ? t : themeNow();
+  if (t === (visitTheme || themeNow())) return;
+  visitTheme = t === themeNow() ? '' : t; paintTheme(t);
+}
+function visitThemeOff() { if (!visitTheme) return; visitTheme = ''; paintTheme(themeNow()); render(); }
 $('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTheme(b.dataset.theme); });
 function drawSound() { let on = true; try { on = localStorage.getItem(SKEY) !== 'off'; } catch (e) {} $('soundBtn').textContent = on ? 'Sesler açık' : 'Sesler kapalı'; $('soundBtn').setAttribute('aria-pressed', String(on)); }
 $('soundBtn').onclick = () => { let on = true; try { on = localStorage.getItem(SKEY) !== 'off'; localStorage.setItem(SKEY, on ? 'off' : 'on'); } catch (e) {} drawSound(); if (!on) { sfx.unlock(); sfx.bell(); } };
@@ -3509,7 +3522,7 @@ const reactBtn = (t, on) => reactIco(t, on) + `<span>${on ? upFirst(REACT_NAME[t
 const plain = o => JSON.parse(JSON.stringify(o));
 function socProfileData(username, priv) {
   const a = avLoad() || {}, p = profLoad();
-  return {uid: me.uid, username, usernameLower: username, name: (a.name || '').slice(0, 30), nameLower: fold(a.name || ''), avatar: plain(a), bio: (p.bio || '').slice(0, 140), private: priv, updatedAt: Date.now()};
+  return {uid: me.uid, username, usernameLower: username, name: (a.name || '').slice(0, 30), nameLower: fold(a.name || ''), avatar: plain(a), bio: (p.bio || '').slice(0, 140), private: priv, theme: themeNow(), updatedAt: Date.now()};
 }
 function shelfData() {
   const s = profStats();
@@ -3546,7 +3559,7 @@ async function socStart() {
   try {
     const s = await FB.getDoc(fd('profiles', me.uid));
     SOC.prof = s.exists() ? s.data() : await autoProfile(); SOC.on = !!SOC.prof;
-    if (SOC.on) drawProfile();
+    if (SOC.on) { drawProfile(); if (SOC.prof.theme !== themeNow()) socProfileDirty(); }
   } catch (e) { SOC.prof = null; SOC.on = false; }
   drawSocial();
   if (!SOC.on) return;
@@ -3704,6 +3717,7 @@ async function openUser(uid, quiet) {
   try { const p = await FB.getDoc(fd('profiles', uid)); prof = p.exists() ? p.data() : null; } catch (e) {}
   if (userNow !== uid) return;
   if (!prof) { $('uBody').innerHTML = '<p class="muted" style="padding:20px;text-align:center">Bu profil artık yok.</p>'; return; }
+  visitThemeOn(uid === me.uid ? themeNow() : prof.theme);
   userProf = prof; userShelf = null; if (!quiet) { userTab = 'lib'; userFeedN = FEED_STEP; userLibPage = 0; } $('uTitle').textContent = prof.name || '@' + prof.username;
   const self = uid === me.uid;
   try { const s = await FB.getDoc(fd('shelves', uid)); shelf = s.exists() ? s.data() : null; } catch (e) {}
@@ -3739,6 +3753,7 @@ async function openUser(uid, quiet) {
   $('uBody').dataset.uid = uid; $('uBody').dataset.priv = prof.private ? '1' : '';
 }
 $('uX').onclick = () => { $('userOv').hidden = true; userNow = null; };
+new MutationObserver(() => { if ($('userOv').hidden) visitThemeOff(); }).observe($('userOv'), {attributes: true, attributeFilter: ['hidden']});
 $('userOv').addEventListener('click', e => { if (e.target === $('userOv')) { $('userOv').hidden = true; userNow = null; } });
 $('uBody').addEventListener('click', async e => {
   const uid = $('uBody').dataset.uid;
