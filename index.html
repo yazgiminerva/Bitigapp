@@ -751,6 +751,7 @@ a{color:var(--roseD)}
 .cmsg>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 12px;min-width:0}.cmsg.me>div{border-color:color-mix(in srgb,var(--rose) 40%,var(--line))}
 .cmsg b{font-size:13px}.cmsg p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.cmsg span{font-size:11px;color:var(--mute)}.cmsg .btn.link{font-size:11px;padding:0;min-height:0;width:auto}
 #kMsgF{margin-top:10px}
+.utabs.utabs4{grid-template-columns:repeat(4,1fr)}.utabs.utabs4 button{font-size:15px;padding-left:2px;padding-right:2px}
 </style>
 </head>
 <body>
@@ -837,7 +838,7 @@ a{color:var(--roseD)}
         </div>
         <button class="btn" id="soundBtn" type="button" style="width:100%;margin-top:10px" aria-pressed="true">Sesler açık</button>
         <p class="muted" style="margin:8px 0 0">Telefon sessizdeyken sesler duyulmayabilir.</p>
-        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 77</p>
+        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 78</p>
       </details>
     </div>
   </section>
@@ -3565,7 +3566,7 @@ function shelfData() {
   return {
     books: books.map(b => ({id: b.id, title: b.title || '', author: b.author || '', isbn: b.isbn || '', genre: normGenre(b.genre) || '', status: b.status || '', pages: +b.pages || 0, addedAt: b.addedAt || '', finishedAt: b.finishedAt || '', acquisition: b.acquisition || '', fromWish: !!b.fromWish, cover: okUrl(b.cover) || ''})),
     wishes: wishes.map(w => ({id: w.id, title: w.title || '', author: w.author || '', isbn: w.isbn || '', genre: normGenre(w.genre) || '', wishedAt: w.wishedAt || '', cover: okUrl(w.cover) || ''})),
-    stats: {total: s.total, read: s.read, reading: s.reading, toRead: s.toRead, wish: s.wish, pages: s.pages}, farm: farmPublic(), order: profLoad().shelfOrder || 'genre', updatedAt: Date.now(),
+    stats: {total: s.total, read: s.read, reading: s.reading, toRead: s.toRead, wish: s.wish, pages: s.pages}, farm: farmPublic(), clubs: pubClubs(), order: profLoad().shelfOrder || 'genre', updatedAt: Date.now(),
   };
 }
 let shelfTimer = 0, sprofTimer = 0;
@@ -3738,6 +3739,12 @@ function profTabHTML(uid, prof, sh, tab, mine, feedN) {
     return ctl + (bks.length ? `<div class="bigcase ucase">${caseHTML(slice, b => `data-${B}="${esc(b.id)}"`, order)}</div>${pagerHTML(pg, pages)}` : `<p class="muted" style="text-align:center;padding:20px 0">${mine ? 'Kitaplığın' : 'Kitaplığı'} henüz boş.</p>`)
       + (wsh.length ? `<details class="pcard" style="margin-top:12px"><summary><b>İstek listesi</b> <span class="muted">(${wsh.length})</span></summary><ul class="hlist">${wsh.map(b => `<li class="item" data-${W}="${esc(b.id)}">${coverEl(b)}<div><div class="t">${esc(b.title)}</div><div class="a">${esc(b.author || '')}</div></div></li>`).join('')}</ul></details>` : '');
   }
+  if (tab === 'clubs') {
+    if (mine) return '<div id="clubBox"></div>';
+    const cl = Array.isArray(sh.clubs) ? sh.clubs : [];
+    return cl.length ? `<ul class="hlist">${cl.map(c => `<li class="item" data-pclub="${esc(c.id)}"><div class="cv">${esc(initial(c.title || c.name))}</div><div><div class="t">${esc(c.name)}</div><div class="a">${c.own ? 'Kurucusu · ' : ''}${c.title ? esc(c.title) + ' · ' : ''}${+c.n || 1} katılımcı</div></div></li>`).join('')}</ul><p class="muted" style="text-align:center;font-size:13px">Yalnızca herkese açık kulüpler görünür.</p>`
+      : '<p class="muted" style="text-align:center;padding:20px 0">Herkese açık bir kulüpte değil.</p>';
+  }
   if (tab === 'farm') {
     if (mine) return '<div id="farmBox"></div>';
     const f = sh.farm;
@@ -3757,7 +3764,7 @@ function profTabHTML(uid, prof, sh, tab, mine, feedN) {
   if (all.length > feedN) h += `<button class="btn" type="button" data-more style="width:100%;margin-top:14px">Daha fazla göster</button>`;
   return h;
 }
-const tabsHTML = (attr, cur) => `<div class="utabs utabs3" role="tablist">${[['lib', 'Kitaplık'], ['feed', 'Akış'], ['farm', 'Çiftlik']].map(([k, l]) => `<button type="button" role="tab" data-${attr}="${k}" aria-selected="${cur === k}">${l}</button>`).join('')}</div>`;
+const tabsHTML = (attr, cur) => `<div class="utabs utabs4" role="tablist">${[['lib', 'Kitaplık'], ['feed', 'Akış'], ['farm', 'Çiftlik'], ['clubs', 'Kulüpler']].map(([k, l]) => `<button type="button" role="tab" data-${attr}="${k}" aria-selected="${cur === k}">${l}</button>`).join('')}</div>`;
 function userTabHTML(uid, prof) { return profTabHTML(uid, prof, userShelf || {}, userTab, false, userFeedN); }
 async function openUser(uid, quiet) {
   userNow = uid; $('userOv').hidden = false;
@@ -3954,7 +3961,32 @@ function clubStart() {
     FB.onSnapshot(FB.query(FB.collection(fbDb, 'clubs'), FB.where('invited', 'array-contains', me.uid)), s => { CLUB_INV = s.docs.map(d => ({id: d.id, ...d.data()})).filter(c => !SOC.blocked.has(c.owner)); clubsChanged(); }, () => {}),
     FB.onSnapshot(FB.query(FB.collection(fbDb, 'clubs'), FB.where('requests', 'array-contains', me.uid)), s => { CLUB_REQ = s.docs.map(d => ({id: d.id, ...d.data()})); clubsChanged(); }, () => {}));
 }
+function pubClubs() {
+  try { return CLUBS.filter(c => c.visibility === 'public').slice(0, 20).map(c => ({id: c.id, name: String(c.name || '').slice(0, 40), title: c.book ? String(c.book.title || '').slice(0, 120) : '', n: c.members.length, own: c.owner === me.uid})); } catch (e) { return []; }
+}
+let pubSig = '';
+function drawMyClubs() {
+  const box = $('clubBox'); if (!box) return;
+  let socOn = false; try { socOn = SOC.on; } catch (e) {}
+  if (!socOn) { box.innerHTML = '<p class="muted" style="text-align:center;padding:20px 0">Kulüpler için arkadaş profilin hazır olmalı.</p>'; return; }
+  const inv = CLUB_INV.map(c => `<li class="item" data-club="${esc(c.id)}"><div class="cv">✉</div><div><div class="t">${esc(c.name)}</div><div class="a">${esc(clubCard(c, c.owner).name || 'Bir arkadaşın')} seni davet etti · dokun, katıl ya da reddet</div></div></li>`).join('');
+  const mine = CLUBS.map(c => `<li class="item" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">✦</div>'}<div><div class="t">${esc(c.name)}</div><div class="a">${c.owner === me.uid ? 'Kurucusun · ' : ''}${c.book ? esc(c.book.title) + ' · ' : ''}${c.members.length}/${c.limit} katılımcı · ${c.visibility === 'public' ? 'herkese açık' : 'gizli'}${c.owner === me.uid && clubReqs(c).length ? ` · <b>${clubReqs(c).length} istek</b>` : ''}</div></div></li>`).join('');
+  box.innerHTML = (inv ? `<p class="ornh">Davetler</p><ul class="hlist">${inv}</ul>` : '')
+    + `<p class="ornh"${inv ? ' style="margin-top:16px"' : ''}>Üyesi olduğun kulüpler</p>` + (mine ? `<ul class="hlist">${mine}</ul>` : '<p class="muted">Henüz bir kulübün yok.</p>')
+    + `<div class="prow" style="margin-top:12px"><button class="btn primary" type="button" data-myc="new">Kulüp kur</button><button class="btn" type="button" data-myc="explore">Açık kulüpleri keşfet</button></div>`;
+}
+document.addEventListener('click', async e => {
+  const mc = e.target.closest('#clubBox [data-myc]'); if (mc) { openClubs(); if (mc.dataset.myc === 'new') { drawClubs(true); setTimeout(() => $('cNew') && $('cNew').elements.name.focus(), 60); } return; }
+  const oc = e.target.closest('#clubBox [data-club]'); if (oc) return openClub(oc.dataset.club);
+  const pc = e.target.closest('[data-pclub]'); if (pc) {
+    const id = pc.dataset.pclub;
+    if (!clubOf(id)) { try { const d = await FB.getDoc(fd('clubs', id)); if (!d.exists()) { note('<span>Bu kulüp artık yok ya da gizlendi.</span>'); return; } clubExtra = {id, ...d.data()}; } catch (er) { note('<span>Bu kulüp artık herkese açık değil.</span>'); return; } }
+    return openClub(id);
+  }
+});
 function clubsChanged() {
+  const sig = JSON.stringify(pubClubs()); if (sig !== pubSig) { pubSig = sig; socShelfDirty(); }
+  if (!$('tabProf').hidden && myTab === 'clubs') drawMyClubs();
   const nb = CLUB_INV.length + CLUBS.filter(c => c.owner === me.uid).reduce((n, c) => n + clubReqs(c).length, 0);
   $('clubBadge').hidden = !nb; $('clubBadge').textContent = nb || '';
   if (!$('clubsOv').hidden) drawClubs();
@@ -3967,9 +3999,9 @@ const clubCard = (c, uid) => (c.cards || {})[uid] || {};
 const clubWeek = b => { if (!b || !b.since) return ''; const d = Math.floor((Date.now() - Date.parse(b.since)) / 864e5); return d <= 0 ? 'bu hafta seçildi' : d < 7 ? `${d} gündür okunuyor` : `${Math.floor(d / 7)} haftadır okunuyor`; };
 function clubStripHTML() {
   if (!CLUBS.length && !CLUB_INV.length) return '';
-  return `<p class="fday">Kitap kulüplerin</p><div class="clubrow">${CLUB_INV.map(c => `<button class="clubc inv" type="button" data-club="${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(clubCard(c, c.owner).name || 'Bir arkadaşın')} seni davet etti</span></button>`).join('')}${CLUBS.map(c => `<button class="clubc" type="button" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">?</div>'}<span class="cci"><b>${esc(c.name)}</b><span>${c.book ? esc(c.book.title) : 'Haftanın kitabı seçilmedi'}</span><span class="muted">${c.members.length} katılımcı</span></span></button>`).join('')}</div>`;
+  return `<p class="fday">Kitap kulüplerin</p><div class="clubrow">${CLUB_INV.map(c => `<button class="clubc inv" type="button" data-club="${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(clubCard(c, c.owner).name || 'Bir arkadaşın')} seni davet etti</span></button>`).join('')}${CLUBS.map(c => `<button class="clubc" type="button" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">✦</div>'}<span class="cci"><b>${esc(c.name)}</b><span>${c.book ? esc(c.book.title) : 'Haftanın kitabı seçilmedi'}</span><span class="muted">${c.members.length} katılımcı</span></span></button>`).join('')}</div>`;
 }
-function openClubs() { if (!SOC.on) return openSearch('people'); $('clubsOv').hidden = false; drawClubs(); loadPublicClubs(); }
+function openClubs() { if (!SOC.on) return openSearch('people'); $('clubsOv').hidden = false; drawClubs(false); loadPublicClubs(); }
 async function loadPublicClubs() {
   try {
     const s = await FB.getDocs(FB.query(FB.collection(fbDb, 'clubs'), FB.where('visibility', '==', 'public'), FB.limit(40)));
@@ -3977,10 +4009,12 @@ async function loadPublicClubs() {
   } catch (e) { CLUB_PUB = []; }
   if (!$('clubsOv').hidden && !$('cNew')) drawClubs();
 }
+let clubsForm = false;
 function drawClubs(form) {
+  if (form !== undefined) clubsForm = !!form; form = clubsForm;
   const inv = CLUB_INV.map(c => `<li class="item"><div><div class="t">${esc(c.name)}</div><div class="a">${esc(clubCard(c, c.owner).name || '@' + (clubCard(c, c.owner).user || ''))} seni davet etti · ${c.members.length}/${c.limit} katılımcı</div><div class="prow" style="margin-top:8px"><button class="btn primary" type="button" data-cacc="${esc(c.id)}">Katıl</button><button class="btn" type="button" data-cdec="${esc(c.id)}">Reddet</button></div></div></li>`).join('');
-  const mine = CLUBS.map(c => `<li class="item" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">?</div>'}<div><div class="t">${esc(c.name)}</div><div class="a">${c.book ? esc(c.book.title) : 'Haftanın kitabı seçilmedi'} · ${c.members.length}/${c.limit} katılımcı</div></div></li>`).join('');
-  const pub = CLUB_PUB.filter(c => !c.members.includes(me.uid)).slice(0, 20).map(c => `<li class="item" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">?</div>'}<div><div class="t">${esc(c.name)}</div><div class="a">${c.book ? esc(c.book.title) + ' · ' : ''}${c.members.length}/${c.limit} katılımcı${clubReqs(c).includes(me.uid) ? ' · isteğin bekliyor' : ''}</div></div></li>`).join('');
+  const mine = CLUBS.map(c => `<li class="item" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">✦</div>'}<div><div class="t">${esc(c.name)}</div><div class="a">${c.book ? esc(c.book.title) : 'Haftanın kitabı seçilmedi'} · ${c.members.length}/${c.limit} katılımcı</div></div></li>`).join('');
+  const pub = CLUB_PUB.filter(c => !c.members.includes(me.uid)).slice(0, 20).map(c => `<li class="item" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">✦</div>'}<div><div class="t">${esc(c.name)}</div><div class="a">${c.book ? esc(c.book.title) + ' · ' : ''}${c.members.length}/${c.limit} katılımcı${clubReqs(c).includes(me.uid) ? ' · isteğin bekliyor' : ''}</div></div></li>`).join('');
   $('cBody').innerHTML = (inv ? `<h3 class="psec">Davetler</h3><ul class="hlist">${inv}</ul>` : '')
     + `<h3 class="psec">Kulüplerin</h3>` + (mine ? `<ul class="hlist">${mine}</ul>` : '<p class="muted">Henüz bir kulübün yok. Kendin kurabilir, arkadaşlarını davet edebilirsin.</p>')
     + (form ? `<form id="cNew" class="pcard" style="margin-top:14px" autocomplete="off"><label class="f">Kulübün adı<input name="name" maxlength="40" required placeholder="Cadılar Okuma Kulübü"></label><label class="f">Kısa açıklama (isteğe bağlı)<input name="about" maxlength="140" placeholder="Her hafta bir gotik roman"></label><label class="f">Kimler görebilir?<select name="vis"><option value="private" selected>Gizli: sadece üyeler ve davet ettiklerin</option><option value="public">Herkese açık: herkes görür, katılmak için istek gönderir</option></select></label><label class="f">Katılımcı sınırı<select name="limit">${[4, 6, 8, 10, 12, 15, 20, 25, 30].map(n => `<option value="${n}"${n === 10 ? ' selected' : ''}>${n} kişi</option>`).join('')}</select></label><p class="amsg" id="cMsg"></p><div class="prow"><button class="btn primary" type="submit">Kulübü kur</button><button class="btn" type="button" id="cCancel">Vazgeç</button></div></form>`
@@ -3992,7 +4026,7 @@ $('cX').onclick = () => { $('clubsOv').hidden = true; };
 $('cBody').addEventListener('click', async e => {
   const t = e.target;
   if (t.closest('#cNewBtn')) { drawClubs(true); setTimeout(() => $('cNew').elements.name.focus(), 50); return; }
-  if (t.closest('#cCancel')) return drawClubs();
+  if (t.closest('#cCancel')) return drawClubs(false);
   const acc = t.closest('[data-cacc]'), dec = t.closest('[data-cdec]'), open = t.closest('[data-club]');
   if (acc) return clubAccept(acc.dataset.cacc, acc);
   if (dec) return clubDecline(dec.dataset.cdec);
@@ -4006,7 +4040,7 @@ $('cBody').addEventListener('submit', async e => {
   try {
     const ref = FB.doc(FB.collection(fbDb, 'clubs'));
     await FB.setDoc(ref, {name, about: F.about.value.trim().slice(0, 140), owner: me.uid, members: [me.uid], invited: [], requests: [], visibility: F.vis.value === 'public' ? 'public' : 'private', limit: Math.min(CLUB_MAX, Math.max(2, +F.limit.value || 10)), cards: {[me.uid]: myCard()}, book: null, past: [], createdAt: Date.now(), updatedAt: Date.now()});
-    $('clubsOv').hidden = true; sfx.sparkle(); openClub(ref.id);
+    clubsForm = false; $('clubsOv').hidden = true; sfx.sparkle(); openClub(ref.id);
   } catch (er) { btn.disabled = false; $('cMsg').textContent = 'Kulüp kurulamadı. İnternetini kontrol edip tekrar dene.'; }
 });
 async function clubAccept(id, btn) {
@@ -4492,6 +4526,7 @@ function drawMyTab() {
   let uid = ''; try { uid = me ? me.uid : ''; } catch (e) {}
   box.innerHTML = profTabHTML(uid, prof, {books, wishes, order: p.shelfOrder}, myTab, true, myFeedN);
   if (myTab === 'farm') drawFarm();
+  if (myTab === 'clubs') drawMyClubs();
   hydrate(box);
 }
 document.addEventListener('click', e => {
