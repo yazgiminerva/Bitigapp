@@ -70,7 +70,8 @@ service cloud.firestore {
 
     // owl post: a book recommendation opens a two-person thread; only people who follow you can receive one
     function otherOf(m) { return m[0] == me() ? m[1] : m[0]; }
-    // book clubs: members see the club; the founder runs it; invitees join or decline; members can leave
+    // book clubs: the founder chooses who can see it (private: members and invitees; public: everyone signed in);
+    // only members share their page and write in the club chat; outsiders of a public club can only ask to join
     match /clubs/{cid} {
       function cur() { return resource.data; }
       function nxt() { return request.resource.data; }
@@ -78,14 +79,17 @@ service cloud.firestore {
       function okShape() {
         return nxt().name is string && nxt().name.size() > 0 && nxt().name.size() <= 40
           && nxt().about is string && nxt().about.size() <= 140
+          && nxt().visibility in ['private', 'public']
           && nxt().limit is int && nxt().limit >= 2 && nxt().limit <= 30
           && nxt().members is list && nxt().members.size() <= nxt().limit
           && nxt().invited is list && nxt().invited.size() <= 30
+          && nxt().requests is list && nxt().requests.size() <= 50
           && nxt().cards is map && nxt().past is list && nxt().past.size() <= 20;
       }
       function onlyMyCard() { return !('cards' in keys()) || nxt().cards.diff(cur().cards).affectedKeys().hasOnly([me()]); }
-      allow read: if signedIn() && (me() in resource.data.members || me() in resource.data.invited);
-      allow create: if signedIn() && okShape() && nxt().owner == me() && nxt().members == [me()] && !(me() in nxt().invited);
+      allow read: if signedIn() && (resource.data.visibility == 'public' || me() in resource.data.members || me() in resource.data.invited
+        || me() in resource.data.get('requests', []));
+      allow create: if signedIn() && okShape() && nxt().owner == me() && nxt().members == [me()] && !(me() in nxt().invited) && nxt().requests.size() == 0;
       allow update: if signedIn() && (
         // the founder: everything but the founder field, and stays a member
         (me() == cur().owner && nxt().owner == cur().owner && me() in nxt().members && okShape())
@@ -99,19 +103,36 @@ service cloud.firestore {
         // an invitee declines
         || (me() in cur().invited && keys().hasOnly(['invited', 'updatedAt'])
             && nxt().invited.toSet() == cur().invited.toSet().difference([me()].toSet()))
+        // anyone may ask to join a public club (the founder decides), or take the request back
+        || (cur().visibility == 'public' && !(me() in cur().members) && !blocked(cur().owner, me())
+            && keys().hasOnly(['requests', 'cards', 'updatedAt'])
+            && nxt().requests.toSet() == cur().get('requests', []).toSet().union([me()].toSet()) && nxt().requests.size() <= 50
+            && onlyMyCard())
+        || (me() in cur().get('requests', []) && keys().hasOnly(['requests', 'updatedAt'])
+            && nxt().requests.toSet() == cur().requests.toSet().difference([me()].toSet()))
         // a member leaves
         || (me() in cur().members && me() != cur().owner && keys().hasOnly(['members', 'cards', 'updatedAt'])
             && nxt().members.toSet() == cur().members.toSet().difference([me()].toSet()) && onlyMyCard())
       );
       allow delete: if signedIn() && me() == resource.data.owner;
+      function club() { return get(/databases/$(database)/documents/clubs/$(cid)).data; }
+      function canSeeClub() { return club().visibility == 'public' || me() in club().members; }
       match /prog/{uid} {
-        function club() { return get(/databases/$(database)/documents/clubs/$(cid)).data; }
-        allow read: if signedIn() && me() in club().members;
+        allow read: if signedIn() && canSeeClub();
         allow create, update: if signedIn() && uid == me() && me() in club().members
           && request.resource.data.keys().hasOnly(['page', 'key', 'at'])
           && request.resource.data.page is int && request.resource.data.page >= 0 && request.resource.data.page <= 5000
           && request.resource.data.key is string && request.resource.data.key.size() <= 300;
-        allow delete: if signedIn() && (uid == me() || me() == club().owner || !exists(/databases/$(database)/documents/clubs/$(cid)));
+        allow delete: if signedIn() && (uid == me() || me() == club().owner);
+      }
+      match /msgs/{mid} {
+        allow read: if signedIn() && canSeeClub();
+        allow create: if signedIn() && me() in club().members
+          && request.resource.data.keys().hasOnly(['from', 'text', 'at'])
+          && request.resource.data.from == me()
+          && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+          && request.resource.data.at is int;
+        allow delete: if signedIn() && (resource.data.from == me() || me() == club().owner);
       }
     }
 

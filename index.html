@@ -745,6 +745,12 @@ a{color:var(--roseD)}
 .clubmem .x.warn{width:auto;padding:0 10px;font-size:13px;border-radius:12px}
 #kRes{max-height:42vh;overflow:auto;margin-top:8px}
 .ficon{position:relative}.fbadge{position:absolute;top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:9px;background:var(--rose);color:#fff;font:800 10px/16px "Nunito",sans-serif;font-style:normal;text-align:center}
+
+.clubchat{display:flex;flex-direction:column;gap:10px;max-height:52vh;overflow:auto;padding:4px 0}
+.cmsg{display:flex;gap:10px;align-items:flex-start}.cmsg .uav{width:34px;height:34px;flex:none}
+.cmsg>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:8px 12px;min-width:0}.cmsg.me>div{border-color:color-mix(in srgb,var(--rose) 40%,var(--line))}
+.cmsg b{font-size:13px}.cmsg p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.cmsg span{font-size:11px;color:var(--mute)}.cmsg .btn.link{font-size:11px;padding:0;min-height:0;width:auto}
+#kMsgF{margin-top:10px}
 </style>
 </head>
 <body>
@@ -991,7 +997,7 @@ a{color:var(--roseD)}
     <p>Kendi çektiğin kapak fotoğrafı ortak listeye yalnızca ilgili kutuyu her seferinde kendin işaretlersen eklenir; kutu varsayılan olarak işaretli değildir. Uygulama, fotoğrafı göndermeden önce yeniden boyutlandırır ve EXIF ile GPS konum bilgileri dahil fotoğraftaki tüm üst verileri siler. Fotoğrafta kitap sahibinin adı, imza, ithaf yazısı ya da arka planda kişisel bir görüntü olmadığından emin olmalısın. Ortak listeye eklenen fotoğraflar seninle ilişkilendirilmeden saklandığı için hesabını sildiğinde kendiliğinden silinmez; kaldırılmasını istediğin bir fotoğraf için başvurabilirsin.</p>
     <h3>6. Arkadaş profili, takip ve baykuş postası</h3>
     <p>Hesabını oluşturduğunda sana, kayıtta seçtiğin kullanıcı adıyla bir arkadaş profili açılır. Profilin <b>gizli hesap</b> olarak başlar: kitaplık özetini yalnızca senin onayladığın takipçiler görür. İstersen Profilim &gt; Arkadaşlar bölümünden hesabını herkese açık yapabilirsin.</p>
-    <ul><li><b>Herkese görünenler:</b> kullanıcı adın, avatarındaki ad, avatarın, "hakkımda" yazın ve hesabının gizli ya da açık olduğu. Bunlar, gizli hesapta da oturum açmış kullanıcılar tarafından aranabilir ve görülebilir.</li><li><b>Kitaplık özetin:</b> kitapların ve istek listendeki kitapların künyesi (başlık, yazar, tür, sayfa sayısı, ISBN, kapak bağlantısı), okuma durumları, ekleme ve bitirme tarihleri ve sayıların. Gizli hesapta yalnızca onayladığın takipçilerin, açık hesapta oturum açmış tüm kullanıcılar görür.</li><li><b>Hiçbir durumda paylaşılmayanlar:</b> notların, hatıraların, kitabı nereden aldığın ve ödünç kayıtların. Puanların kimseye tek tek gösterilmez; yalnızca aşağıda anlatılan isimsiz toplamlara katılır. Hedeflerin, rozetlerin ve başucu kitapların da yalnızca sana görünür.</li><li><b>Arkadaşlık kayıtları:</b> kimi takip ettiğin, seni kimin takip ettiği, takip istekleri ve engellediğin kişiler; baykuşla gönderdiğin ve aldığın kitap önerileri (kitabın künyesi ve en fazla 200 karakterlik not) ve bu önerilerin altındaki yazışmalar (mesaj başına en fazla 500 karakter). Baykuş yalnızca seni takip eden kişilere gönderilebilir; yazışmayı yalnızca ikiniz görürsünüz; arkadaşlarının etkinliklerine verdiğin ve aldığın tepkiler (tepki verenin adı ve kullanıcı adıyla birlikte).</li><li><b>Okuma ve kitaplık uyumu:</b> senin cihazında, ekranı açtığında hesaplanır; sonucu saklanmaz.</li><li><b>Ortak kitaplık (isteğe bağlı):</b> seni takip eden birini kitaplığına davet edebilir ya da başkasının davetini kabul edebilirsin. Kabul edildiğinde kitap kayıtları (künye, kapak, raf, alış ve ödünç bilgileri, kendi çektiğin kapak fotoğrafları) kitaplığı kuran kişinin hesabında ortak tutulur ve kitaplıktaki herkes bunları görür, değiştirebilir. Okuma durumun, puanın, notların ve bitirme tarihin uygulamada yalnızca sana gösterilir; ancak bu bilgiler ortak kitap kaydının içinde saklandığı için kitaplıktaki diğer kişilerin teknik olarak erişebileceği bir yerde durur. Kitaplıktan ayrıldığında kitapların bir kopyası kendi hesabına alınır ve senin okuma bilgilerin ortak kayıtlardan silinir. Kitaplığı kuran kişi seni çıkarırsa ya da hesabını silerse de kopyan kendi hesabına alınır.</li><li><b>Kitap kulüpleri (isteğe bağlı):</b> Bir kulüp kurduğunda ya da bir davete katıldığında kulübün adı, açıklaması, haftanın kitabı, katılımcı listesi ile her katılımcının adı, kullanıcı adı, avatarı ve kaçıncı sayfada olduğu yalnızca o kulübün üyelerine görünür. Davet ettiğin kişi, katılana ya da reddedene kadar kulübün adını ve kurucusunu görür. Kulüpten ayrıldığında ya da kurucu kulübü kapattığında bu bilgiler kulüpten silinir.</li><li><b>Bitigapp okur sayıları:</b> bir kitabın sayfasında o kitabın kaç Bitigapp kullanıcısının kitaplığında olduğu, kaç kişinin okuduğu ve ortalama puanı gösterilir. Bunun için her kitap için kitaplığında olup olmadığı, okuyup okumadığın ve verdiğin puan, hesabına bağlı ve yalnızca senin okuyabildiğin bir kayıt olarak tutulur; diğer kullanıcılar yalnızca toplamları görür, kimin eklediğini, okuduğunu ya da puan verdiğini göremez. Ortalama puan, en az 3 kişi puan vermeden gösterilmez. Ayarlar &gt; Hesabım &gt; "Bitigapp okur sayılarına katıl" seçeneğini kapatırsan ya da hesabını silersen katkın toplamlardan hemen çıkarılır.</li></ul>
+    <ul><li><b>Herkese görünenler:</b> kullanıcı adın, avatarındaki ad, avatarın, "hakkımda" yazın ve hesabının gizli ya da açık olduğu. Bunlar, gizli hesapta da oturum açmış kullanıcılar tarafından aranabilir ve görülebilir.</li><li><b>Kitaplık özetin:</b> kitapların ve istek listendeki kitapların künyesi (başlık, yazar, tür, sayfa sayısı, ISBN, kapak bağlantısı), okuma durumları, ekleme ve bitirme tarihleri ve sayıların. Gizli hesapta yalnızca onayladığın takipçilerin, açık hesapta oturum açmış tüm kullanıcılar görür.</li><li><b>Hiçbir durumda paylaşılmayanlar:</b> notların, hatıraların, kitabı nereden aldığın ve ödünç kayıtların. Puanların kimseye tek tek gösterilmez; yalnızca aşağıda anlatılan isimsiz toplamlara katılır. Hedeflerin, rozetlerin ve başucu kitapların da yalnızca sana görünür.</li><li><b>Arkadaşlık kayıtları:</b> kimi takip ettiğin, seni kimin takip ettiği, takip istekleri ve engellediğin kişiler; baykuşla gönderdiğin ve aldığın kitap önerileri (kitabın künyesi ve en fazla 200 karakterlik not) ve bu önerilerin altındaki yazışmalar (mesaj başına en fazla 500 karakter). Baykuş yalnızca seni takip eden kişilere gönderilebilir; yazışmayı yalnızca ikiniz görürsünüz; arkadaşlarının etkinliklerine verdiğin ve aldığın tepkiler (tepki verenin adı ve kullanıcı adıyla birlikte).</li><li><b>Okuma ve kitaplık uyumu:</b> senin cihazında, ekranı açtığında hesaplanır; sonucu saklanmaz.</li><li><b>Ortak kitaplık (isteğe bağlı):</b> seni takip eden birini kitaplığına davet edebilir ya da başkasının davetini kabul edebilirsin. Kabul edildiğinde kitap kayıtları (künye, kapak, raf, alış ve ödünç bilgileri, kendi çektiğin kapak fotoğrafları) kitaplığı kuran kişinin hesabında ortak tutulur ve kitaplıktaki herkes bunları görür, değiştirebilir. Okuma durumun, puanın, notların ve bitirme tarihin uygulamada yalnızca sana gösterilir; ancak bu bilgiler ortak kitap kaydının içinde saklandığı için kitaplıktaki diğer kişilerin teknik olarak erişebileceği bir yerde durur. Kitaplıktan ayrıldığında kitapların bir kopyası kendi hesabına alınır ve senin okuma bilgilerin ortak kayıtlardan silinir. Kitaplığı kuran kişi seni çıkarırsa ya da hesabını silerse de kopyan kendi hesabına alınır.</li><li><b>Kitap kulüpleri (isteğe bağlı):</b> Bir kulüp kurduğunda ya da bir kulübe katıldığında kulübün adı, açıklaması, haftanın kitabı, katılımcı listesi, her katılımcının adı, kullanıcı adı, avatarı, kaçıncı sayfada olduğu ve kulüp sohbetine yazılanlar, kulüp gizliyse yalnızca üyelere, kurucu kulübü herkese açık yaptıysa oturum açmış tüm kullanıcılara görünür. Sayfa paylaşmak ve sohbete yazmak her durumda yalnızca üyelere açıktır. Herkese açık bir kulübe katılma isteği gönderdiğinde adın, kullanıcı adın ve avatarın kulüp kurucusuna görünür. Davet ettiğin kişi, katılana ya da reddedene kadar kulübün adını ve kurucusunu görür. Kulüpten ayrıldığında ya da kurucu kulübü kapattığında bu bilgiler kulüpten silinir.</li><li><b>Bitigapp okur sayıları:</b> bir kitabın sayfasında o kitabın kaç Bitigapp kullanıcısının kitaplığında olduğu, kaç kişinin okuduğu ve ortalama puanı gösterilir. Bunun için her kitap için kitaplığında olup olmadığı, okuyup okumadığın ve verdiğin puan, hesabına bağlı ve yalnızca senin okuyabildiğin bir kayıt olarak tutulur; diğer kullanıcılar yalnızca toplamları görür, kimin eklediğini, okuduğunu ya da puan verdiğini göremez. Ortalama puan, en az 3 kişi puan vermeden gösterilmez. Ayarlar &gt; Hesabım &gt; "Bitigapp okur sayılarına katıl" seçeneğini kapatırsan ya da hesabını silersen katkın toplamlardan hemen çıkarılır.</li></ul>
     <p><b>Hukuki sebep:</b> uygulamanın bir parçası olan bu hizmetin sunulması (KVKK m. 5/2-c, sözleşmenin kurulması veya ifası). Bu veriler 7. bölümde anlatılan Firebase altyapısında saklanır.</p>
     <p><b>Silme:</b> hesabını sildiğinde profilin, kullanıcı adın, kitaplık özetin, takip kayıtların, verdiğin ve aldığın tepkiler ve dahil olduğun tüm baykuş yazışmaları (iki taraf için de) hemen silinir; kurduğun kitap kulüpleri kapatılır, katıldığın kulüplerden çıkarılırsın. Baykuş yazışmaları sen ya da karşındaki kişi silene kadar saklanır; bir yazışmayı "Yazışmayı sil" ile istediğin zaman ikiniz için de silebilirsin. Engellediğin kişilerin listesi de hesabınla birlikte silinir.</p>
     <p>Başkalarına görünen bilgilerinin onlar tarafından ekran görüntüsü alınarak paylaşılmasını teknik olarak engelleyemeyiz; seni rahatsız eden kişiyi engelleyebilirsin.</p>
@@ -3651,10 +3657,12 @@ async function socDisable(full) {
   for (const d of cm.docs) {
     const c = d.data();
     try {
-      if (c.owner === uid) { const pr = await FB.getDocs(FB.collection(fbDb, 'clubs', d.id, 'prog')); await del(pr.docs.map(x => x.ref).concat([fd('clubs', d.id)])); }
+      if (c.owner === uid) { const [pr, ms] = await Promise.all([FB.getDocs(FB.collection(fbDb, 'clubs', d.id, 'prog')), FB.getDocs(FB.collection(fbDb, 'clubs', d.id, 'msgs'))]); await del([...pr.docs, ...ms.docs].map(x => x.ref)); await FB.deleteDoc(fd('clubs', d.id)); }
       else { await FB.deleteDoc(FB.doc(fbDb, 'clubs', d.id, 'prog', uid)).catch(() => {}); await FB.setDoc(fd('clubs', d.id), {members: c.members.filter(u => u !== uid), updatedAt: Date.now()}, {merge: true}); }
     } catch (e) {}
   }
+  const cr = await FB.getDocs(FB.query(FB.collection(fbDb, 'clubs'), FB.where('requests', 'array-contains', uid))).catch(() => ({docs: []}));
+  for (const d of cr.docs) await FB.setDoc(fd('clubs', d.id), {requests: (d.data().requests || []).filter(u => u !== uid), updatedAt: Date.now()}, {merge: true}).catch(() => {});
   for (const d of ci.docs) await FB.setDoc(fd('clubs', d.id), {invited: d.data().invited.filter(u => u !== uid), updatedAt: Date.now()}, {merge: true}).catch(() => {});
   const [f1, f2, mail, re, bl] = await Promise.all([
     FB.getDocs(FB.query(FB.collection(fbDb, 'follows'), FB.where('from', '==', uid))), FB.getDocs(FB.query(FB.collection(fbDb, 'follows'), FB.where('to', '==', uid))),
@@ -3938,34 +3946,46 @@ $('iX').onclick = () => { $('inboxOv').hidden = true; };
 const CLUB_MAX = 30;
 const clubSure = new Set();
 function clubConfirm(k) { if (clubSure.has(k)) { clubSure.delete(k); return true; } clubSure.add(k); setTimeout(() => clubSure.delete(k), 6000); return false; }
-let CLUBS = [], CLUB_INV = [], clubNow = null, clubProg = new Map(), clubProgUnsub = null, clubPick = null, clubPickRes = [];
+let CLUBS = [], CLUB_INV = [], CLUB_REQ = [], CLUB_PUB = [], clubExtra = null, clubNow = null, clubProg = new Map(), clubProgUnsub = null, clubMsgs = [], clubMsgUnsub = null, clubPick = null, clubPickRes = [];
 function myCard() { const a = avLoad() || {...AV_DEFAULT}; return {name: (a.name || '').slice(0, 30), user: (SOC.prof && SOC.prof.username) || '', av: plain(a)}; }
 function clubStart() {
   SOC.unsub.push(
     FB.onSnapshot(FB.query(FB.collection(fbDb, 'clubs'), FB.where('members', 'array-contains', me.uid)), s => { CLUBS = s.docs.map(d => ({id: d.id, ...d.data()})); clubsChanged(); }, () => {}),
-    FB.onSnapshot(FB.query(FB.collection(fbDb, 'clubs'), FB.where('invited', 'array-contains', me.uid)), s => { CLUB_INV = s.docs.map(d => ({id: d.id, ...d.data()})).filter(c => !SOC.blocked.has(c.owner)); clubsChanged(); }, () => {}));
+    FB.onSnapshot(FB.query(FB.collection(fbDb, 'clubs'), FB.where('invited', 'array-contains', me.uid)), s => { CLUB_INV = s.docs.map(d => ({id: d.id, ...d.data()})).filter(c => !SOC.blocked.has(c.owner)); clubsChanged(); }, () => {}),
+    FB.onSnapshot(FB.query(FB.collection(fbDb, 'clubs'), FB.where('requests', 'array-contains', me.uid)), s => { CLUB_REQ = s.docs.map(d => ({id: d.id, ...d.data()})); clubsChanged(); }, () => {}));
 }
 function clubsChanged() {
-  $('clubBadge').hidden = !CLUB_INV.length; $('clubBadge').textContent = CLUB_INV.length || '';
+  const nb = CLUB_INV.length + CLUBS.filter(c => c.owner === me.uid).reduce((n, c) => n + clubReqs(c).length, 0);
+  $('clubBadge').hidden = !nb; $('clubBadge').textContent = nb || '';
   if (!$('clubsOv').hidden) drawClubs();
-  if (clubNow && !$('clubOv').hidden) { if (!CLUBS.some(c => c.id === clubNow) && !CLUB_INV.some(c => c.id === clubNow)) { $('clubOv').hidden = true; clubClose(); } else drawClub(); }
+  if (clubNow && !$('clubOv').hidden) { if (!clubOf(clubNow)) { $('clubOv').hidden = true; clubClose(); } else drawClub(); }
   if (!$('tabFeed').hidden) renderFeed();
 }
-const clubOf = id => CLUBS.find(c => c.id === id) || CLUB_INV.find(c => c.id === id);
+const clubOf = id => CLUBS.find(c => c.id === id) || CLUB_INV.find(c => c.id === id) || CLUB_REQ.find(c => c.id === id) || CLUB_PUB.find(c => c.id === id) || (clubExtra && clubExtra.id === id ? clubExtra : null);
+const clubReqs = c => c.requests || [];
 const clubCard = (c, uid) => (c.cards || {})[uid] || {};
 const clubWeek = b => { if (!b || !b.since) return ''; const d = Math.floor((Date.now() - Date.parse(b.since)) / 864e5); return d <= 0 ? 'bu hafta seçildi' : d < 7 ? `${d} gündür okunuyor` : `${Math.floor(d / 7)} haftadır okunuyor`; };
 function clubStripHTML() {
   if (!CLUBS.length && !CLUB_INV.length) return '';
   return `<p class="fday">Kitap kulüplerin</p><div class="clubrow">${CLUB_INV.map(c => `<button class="clubc inv" type="button" data-club="${esc(c.id)}"><b>${esc(c.name)}</b><span>${esc(clubCard(c, c.owner).name || 'Bir arkadaşın')} seni davet etti</span></button>`).join('')}${CLUBS.map(c => `<button class="clubc" type="button" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">?</div>'}<span class="cci"><b>${esc(c.name)}</b><span>${c.book ? esc(c.book.title) : 'Haftanın kitabı seçilmedi'}</span><span class="muted">${c.members.length} katılımcı</span></span></button>`).join('')}</div>`;
 }
-function openClubs() { if (!SOC.on) return openSearch('people'); $('clubsOv').hidden = false; drawClubs(); }
+function openClubs() { if (!SOC.on) return openSearch('people'); $('clubsOv').hidden = false; drawClubs(); loadPublicClubs(); }
+async function loadPublicClubs() {
+  try {
+    const s = await FB.getDocs(FB.query(FB.collection(fbDb, 'clubs'), FB.where('visibility', '==', 'public'), FB.limit(40)));
+    CLUB_PUB = s.docs.map(d => ({id: d.id, ...d.data()})).filter(c => !SOC.blocked.has(c.owner)).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  } catch (e) { CLUB_PUB = []; }
+  if (!$('clubsOv').hidden && !$('cNew')) drawClubs();
+}
 function drawClubs(form) {
   const inv = CLUB_INV.map(c => `<li class="item"><div><div class="t">${esc(c.name)}</div><div class="a">${esc(clubCard(c, c.owner).name || '@' + (clubCard(c, c.owner).user || ''))} seni davet etti · ${c.members.length}/${c.limit} katılımcı</div><div class="prow" style="margin-top:8px"><button class="btn primary" type="button" data-cacc="${esc(c.id)}">Katıl</button><button class="btn" type="button" data-cdec="${esc(c.id)}">Reddet</button></div></div></li>`).join('');
   const mine = CLUBS.map(c => `<li class="item" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">?</div>'}<div><div class="t">${esc(c.name)}</div><div class="a">${c.book ? esc(c.book.title) : 'Haftanın kitabı seçilmedi'} · ${c.members.length}/${c.limit} katılımcı</div></div></li>`).join('');
+  const pub = CLUB_PUB.filter(c => !c.members.includes(me.uid)).slice(0, 20).map(c => `<li class="item" data-club="${esc(c.id)}">${c.book ? coverEl(c.book) : '<div class="cv">?</div>'}<div><div class="t">${esc(c.name)}</div><div class="a">${c.book ? esc(c.book.title) + ' · ' : ''}${c.members.length}/${c.limit} katılımcı${clubReqs(c).includes(me.uid) ? ' · isteğin bekliyor' : ''}</div></div></li>`).join('');
   $('cBody').innerHTML = (inv ? `<h3 class="psec">Davetler</h3><ul class="hlist">${inv}</ul>` : '')
     + `<h3 class="psec">Kulüplerin</h3>` + (mine ? `<ul class="hlist">${mine}</ul>` : '<p class="muted">Henüz bir kulübün yok. Kendin kurabilir, arkadaşlarını davet edebilirsin.</p>')
-    + (form ? `<form id="cNew" class="pcard" style="margin-top:14px" autocomplete="off"><label class="f">Kulübün adı<input name="name" maxlength="40" required placeholder="Cadılar Okuma Kulübü"></label><label class="f">Kısa açıklama (isteğe bağlı)<input name="about" maxlength="140" placeholder="Her hafta bir gotik roman"></label><label class="f">Katılımcı sınırı<select name="limit">${[4, 6, 8, 10, 12, 15, 20, 25, 30].map(n => `<option value="${n}"${n === 10 ? ' selected' : ''}>${n} kişi</option>`).join('')}</select></label><p class="amsg" id="cMsg"></p><div class="prow"><button class="btn primary" type="submit">Kulübü kur</button><button class="btn" type="button" id="cCancel">Vazgeç</button></div></form>`
-      : `<button class="btn primary" type="button" id="cNewBtn" style="width:100%;margin-top:14px">Yeni kulüp kur</button>`);
+    + (form ? `<form id="cNew" class="pcard" style="margin-top:14px" autocomplete="off"><label class="f">Kulübün adı<input name="name" maxlength="40" required placeholder="Cadılar Okuma Kulübü"></label><label class="f">Kısa açıklama (isteğe bağlı)<input name="about" maxlength="140" placeholder="Her hafta bir gotik roman"></label><label class="f">Kimler görebilir?<select name="vis"><option value="private" selected>Gizli: sadece üyeler ve davet ettiklerin</option><option value="public">Herkese açık: herkes görür, katılmak için istek gönderir</option></select></label><label class="f">Katılımcı sınırı<select name="limit">${[4, 6, 8, 10, 12, 15, 20, 25, 30].map(n => `<option value="${n}"${n === 10 ? ' selected' : ''}>${n} kişi</option>`).join('')}</select></label><p class="amsg" id="cMsg"></p><div class="prow"><button class="btn primary" type="submit">Kulübü kur</button><button class="btn" type="button" id="cCancel">Vazgeç</button></div></form>`
+      : `<button class="btn primary" type="button" id="cNewBtn" style="width:100%;margin-top:14px">Yeni kulüp kur</button>`)
+    + (pub ? `<h3 class="psec" style="margin-top:22px">Herkese açık kulüpler</h3><ul class="hlist">${pub}</ul>` : '');
 }
 $('fClubs') && ($('fClubs').onclick = e => { e.stopPropagation(); openClubs(); });
 $('cX').onclick = () => { $('clubsOv').hidden = true; };
@@ -3976,7 +3996,7 @@ $('cBody').addEventListener('click', async e => {
   const acc = t.closest('[data-cacc]'), dec = t.closest('[data-cdec]'), open = t.closest('[data-club]');
   if (acc) return clubAccept(acc.dataset.cacc, acc);
   if (dec) return clubDecline(dec.dataset.cdec);
-  if (open) return openClub(open.dataset.club);
+  if (open) { const pc = CLUB_PUB.find(c => c.id === open.dataset.club); if (pc) clubExtra = pc; return openClub(open.dataset.club); }
 });
 $('cBody').addEventListener('submit', async e => {
   if (e.target.id !== 'cNew') return; e.preventDefault();
@@ -3985,7 +4005,7 @@ $('cBody').addEventListener('submit', async e => {
   btn.disabled = true;
   try {
     const ref = FB.doc(FB.collection(fbDb, 'clubs'));
-    await FB.setDoc(ref, {name, about: F.about.value.trim().slice(0, 140), owner: me.uid, members: [me.uid], invited: [], limit: Math.min(CLUB_MAX, Math.max(2, +F.limit.value || 10)), cards: {[me.uid]: myCard()}, book: null, past: [], createdAt: Date.now(), updatedAt: Date.now()});
+    await FB.setDoc(ref, {name, about: F.about.value.trim().slice(0, 140), owner: me.uid, members: [me.uid], invited: [], requests: [], visibility: F.vis.value === 'public' ? 'public' : 'private', limit: Math.min(CLUB_MAX, Math.max(2, +F.limit.value || 10)), cards: {[me.uid]: myCard()}, book: null, past: [], createdAt: Date.now(), updatedAt: Date.now()});
     $('clubsOv').hidden = true; sfx.sparkle(); openClub(ref.id);
   } catch (er) { btn.disabled = false; $('cMsg').textContent = 'Kulüp kurulamadı. İnternetini kontrol edip tekrar dene.'; }
 });
@@ -4006,11 +4026,19 @@ function openClub(id) {
   clubNow = id; clubPick = null; clubPickRes = []; clubInvite = false;
   if (clubProgUnsub) { clubProgUnsub(); clubProgUnsub = null; }
   clubProg = new Map();
+  if (clubMsgUnsub) { clubMsgUnsub(); clubMsgUnsub = null; } clubMsgs = [];
   const c = clubOf(id);
-  if (c && c.members.includes(me.uid)) clubProgUnsub = FB.onSnapshot(FB.collection(fbDb, 'clubs', id, 'prog'), s => { clubProg = new Map(s.docs.map(d => [d.id, d.data()])); drawClub(); }, () => {});
+  if (c && (c.members.includes(me.uid) || c.visibility === 'public')) {
+    clubProgUnsub = FB.onSnapshot(FB.collection(fbDb, 'clubs', id, 'prog'), s => { clubProg = new Map(s.docs.map(d => [d.id, d.data()])); drawClub(); }, () => {});
+    clubMsgUnsub = FB.onSnapshot(FB.query(FB.collection(fbDb, 'clubs', id, 'msgs'), FB.orderBy('at'), FB.limit(200)), s => { clubMsgs = s.docs.map(d => ({id: d.id, ...d.data()})); drawClub(); }, () => {});
+  }
+  if (c && !CLUBS.some(x => x.id === id) && !CLUB_INV.some(x => x.id === id)) {
+    const un = FB.onSnapshot(fd('clubs', id), s => { if (clubNow !== id) return; clubExtra = s.exists() ? {id, ...s.data()} : null; const r = CLUB_REQ.findIndex(x => x.id === id); if (r >= 0 && clubExtra) CLUB_REQ[r] = clubExtra; const pi = CLUB_PUB.findIndex(x => x.id === id); if (pi >= 0 && clubExtra) CLUB_PUB[pi] = clubExtra; drawClub(); }, () => {});
+    const prev = clubMsgUnsub; clubMsgUnsub = () => { un(); prev && prev(); };
+  }
   $('clubOv').hidden = false; $('clubOv').querySelector('.sheet').scrollTop = 0; drawClub();
 }
-function clubClose() { clubNow = null; if (clubProgUnsub) { clubProgUnsub(); clubProgUnsub = null; } }
+function clubClose() { clubNow = null; clubExtra = null; if (clubProgUnsub) { clubProgUnsub(); clubProgUnsub = null; } if (clubMsgUnsub) { clubMsgUnsub(); clubMsgUnsub = null; } }
 $('kX').onclick = () => { $('clubOv').hidden = true; clubClose(); };
 let clubInvite = false;
 function clubFriends(c) {
@@ -4022,19 +4050,23 @@ function drawClub() {
   const c = clubOf(clubNow); if (!c) return;
   const owner = c.owner === me.uid, member = c.members.includes(me.uid), b = c.book, key = progKey(b);
   $('kTitle').textContent = c.name;
-  if (!member) {
+  const invited = c.invited.includes(me.uid), requested = clubReqs(c).includes(me.uid);
+  if (!member && invited) {
     $('kBody').innerHTML = `<div class="pcard"><p style="margin:0">${esc(clubCard(c, c.owner).name || 'Bir arkadaşın')} seni <b>${esc(c.name)}</b> kulübüne davet etti.</p>${c.about ? `<p class="muted">${esc(c.about)}</p>` : ''}<p class="muted">${c.members.length}/${c.limit} katılımcı</p><div class="prow"><button class="btn primary" type="button" data-k="accept">Katıl</button><button class="btn" type="button" data-k="decline">Reddet</button></div></div>`;
     return;
   }
+  if (!member && c.visibility !== 'public') { $('kBody').innerHTML = '<p class="muted" style="padding:20px 4px;text-align:center">Bu kulüp gizli.</p>'; return; }
   const pages = b && +b.pages || 0, myP = clubProg.get(me.uid), myPage = myP && myP.key === key ? +myP.page || 0 : 0;
   const rows = c.members.map(u => { const pr = clubProg.get(u), pg = pr && pr.key === key ? +pr.page || 0 : 0; return {u, pg, pct: pages ? Math.min(100, Math.round(pg / pages * 100)) : 0, card: u === me.uid ? myCard() : clubCard(c, u)}; }).sort((x, y) => y.pg - x.pg);
-  let h = `${c.about ? `<p class="muted" style="margin:0 0 6px">${esc(c.about)}</p>` : ''}<p class="clubmeta"><b>${c.members.length}</b> katılımcı · sınır ${c.limit}${c.invited.length ? ` · ${c.invited.length} davet bekliyor` : ''}</p>`;
+  let h = `${c.about ? `<p class="muted" style="margin:0 0 6px">${esc(c.about)}</p>` : ''}<p class="clubmeta"><b>${c.members.length}</b> katılımcı · sınır ${c.limit} · ${c.visibility === 'public' ? 'herkese açık' : 'gizli'}${owner && c.invited.length ? ` · ${c.invited.length} davet bekliyor` : ''}</p>`;
+  if (!member) h += `<div class="pcard" style="margin-top:10px"><p class="muted" style="margin:0 0 10px">Bu kulübü görebilirsin; sayfa paylaşmak ve yorum yazmak üyelere özel.</p>${requested ? `<button class="btn" type="button" data-k="unreq" style="width:100%">İsteğin bekliyor · geri al</button>` : c.members.length >= c.limit ? '<p style="margin:0;font-weight:800">Kulüp dolu.</p>' : `<button class="btn primary" type="button" data-k="req" style="width:100%">Katılma isteği gönder</button>`}</div>`;
   h += `<p class="ornh" style="margin-top:16px">Haftanın kitabı</p>`;
   if (b) h += `<div class="clubbook pcard">${coverEl(b)}<div><b>${esc(b.title)}</b>${b.author ? `<span class="muted">${esc(b.author)}</span>` : ''}<span class="muted">${pages ? pages + ' sayfa · ' : ''}${clubWeek(b)}</span>${owner ? `<button class="btn link" type="button" data-k="pick">Kitabı değiştir</button>` : ''}</div></div>`;
   else h += `<div class="pcard"><p class="muted" style="margin:0">${owner ? 'Kulübün ilk kitabını seç; herkes nerede olduğunu buradan paylaşsın.' : 'Kulübün kurucusu henüz haftanın kitabını seçmedi.'}</p>${owner ? `<button class="btn primary" type="button" data-k="pick" style="margin-top:10px">Haftanın kitabını seç</button>` : ''}</div>`;
   if (clubPick !== null) h += `<div class="pcard" style="margin-top:10px"><input type="search" id="kQ" placeholder="Kitabın adı ya da yazarı" value="${esc(clubPick)}" autocomplete="off"><ul class="hlist" id="kRes">${clubPickHTML()}</ul><button class="btn" type="button" data-k="pickx" style="margin-top:8px">Vazgeç</button></div>`;
   if (b) {
-    h += `<p class="ornh" style="margin-top:18px">Neredesin?</p><div class="pcard clubme"><label class="f" style="margin:0">Kaçıncı sayfadasın?${pages ? ` <span class="muted">(${pages} sayfa)</span>` : ''}<div class="clubpg"><button class="btn" type="button" data-k="m10" aria-label="10 sayfa geri">−10</button><input id="kPage" type="number" inputmode="numeric" min="0" max="${pages || 5000}" value="${myPage}"><button class="btn" type="button" data-k="p10" aria-label="10 sayfa ileri">+10</button><button class="btn primary" type="button" data-k="save">Kaydet</button></div></label></div>`;
+    if (member) h += `<p class="ornh" style="margin-top:18px">Neredesin?</p><div class="pcard clubme"><label class="f" style="margin:0">Kaçıncı sayfadasın?${pages ? ` <span class="muted">(${pages} sayfa)</span>` : ''}<div class="clubpg"><button class="btn" type="button" data-k="m10" aria-label="10 sayfa geri">−10</button><input id="kPage" type="number" inputmode="numeric" min="0" max="${pages || 5000}" value="${myPage}"><button class="btn" type="button" data-k="p10" aria-label="10 sayfa ileri">+10</button><button class="btn primary" type="button" data-k="save">Kaydet</button></div></label></div>`;
+
     h += `<p class="ornh" style="margin-top:18px">Katılımcılar</p><ul class="hlist clubmem">${rows.map(r => `<li class="item"><img class="uav" src="${avURL(r.card.av || AV_DEFAULT, {})}" alt=""><div style="flex:1;min-width:0"><div class="t">${esc(r.card.name || '@' + (r.card.user || 'okur'))}${r.u === c.owner ? ' <span class="muted" style="font-weight:600">· kurucu</span>' : ''}</div><div class="gbar"><i style="width:${r.pct}%"></i></div><div class="a">${r.pg ? `${r.pg}. sayfa${pages ? ` · %${r.pct}` : ''}${pages && r.pg >= pages ? ' · bitirdi ✓' : ''}` : 'henüz başlamadı'}</div></div>${owner && r.u !== me.uid ? `<button class="x" type="button" data-kick="${esc(r.u)}" aria-label="Kulüpten çıkar">×</button>` : ''}</li>`).join('')}</ul>`;
   } else h += `<p class="ornh" style="margin-top:18px">Katılımcılar</p><ul class="hlist clubmem">${rows.map(r => `<li class="item"><img class="uav" src="${avURL(r.card.av || AV_DEFAULT, {})}" alt=""><div><div class="t">${esc(r.card.name || '@' + (r.card.user || 'okur'))}${r.u === c.owner ? ' <span class="muted" style="font-weight:600">· kurucu</span>' : ''}</div></div>${owner && r.u !== me.uid ? `<button class="x" type="button" data-kick="${esc(r.u)}" aria-label="Kulüpten çıkar">×</button>` : ''}</li>`).join('')}</ul>`;
   if (owner) {
@@ -4045,8 +4077,11 @@ function drawClub() {
       h += `<div class="pcard" style="margin-top:10px"><p style="margin:0 0 8px;font-weight:800">Kimi davet edelim?</p>${fr.length ? `<ul class="hlist">${fr.map(u => { const f = SOC.friends.get(u), pr = f && f.prof; return `<li class="item"><img class="uav" src="${avURL((pr && pr.avatar) || AV_DEFAULT, {})}" alt=""><div style="flex:1"><div class="t">${esc(pr ? pr.name || pr.username : 'Arkadaşın')}</div>${pr ? `<div class="a">@${esc(pr.username)}</div>` : ''}</div><button class="btn" type="button" data-inv="${esc(u)}"${full ? ' disabled' : ''}>Davet et</button></li>`; }).join('')}</ul>` : '<p class="muted" style="margin:0">Davet edebileceğin arkadaşın yok. Takipleştiğin kişileri davet edebilirsin.</p>'}<button class="btn" type="button" data-k="invx" style="margin-top:8px">Kapat</button></div>`;
     } else h += `<button class="btn" type="button" data-k="inv" style="width:100%;margin-top:12px"${full ? ' disabled' : ''}>${full ? 'Kulüp dolu' : 'Arkadaşlarını davet et'}</button>`;
   }
+  if (owner && clubReqs(c).length) h += `<p class="ornh" style="margin-top:18px">Katılma istekleri</p><ul class="hlist">${clubReqs(c).map(u => { const cd = clubCard(c, u); return `<li class="item"><img class="uav" src="${avURL(cd.av || AV_DEFAULT, {})}" alt=""><div style="flex:1;min-width:0"><div class="t">${esc(cd.name || '@' + (cd.user || 'okur'))}</div>${cd.user ? `<div class="a">@${esc(cd.user)}</div>` : ''}</div><button class="btn primary" type="button" data-rok="${esc(u)}"${c.members.length >= c.limit ? ' disabled' : ''}>Onayla</button><button class="btn" type="button" data-rno="${esc(u)}">Reddet</button></li>`; }).join('')}</ul>`;
+  if (owner) h += `<p class="ornh" style="margin-top:18px">Gizlilik</p><div class="pcard"><div class="seg" role="group" aria-label="Kimler görebilir" style="grid-template-columns:1fr 1fr;margin:0"><button type="button" data-vis="private" aria-pressed="${c.visibility !== 'public'}">Gizli</button><button type="button" data-vis="public" aria-pressed="${c.visibility === 'public'}">Herkese açık</button></div><p class="muted" style="margin:8px 0 0">${c.visibility === 'public' ? 'Herkes kulübü, haftanın kitabını, katılımcıları ve yorumları görebilir; katılmak için istek gönderir, sen onaylarsın.' : 'Kulübü sadece üyeler ve davet ettiklerin görebilir.'} Sayfa paylaşmak ve yorum yazmak her durumda sadece üyelere açık.</p></div>`;
+  h += `<p class="ornh" style="margin-top:18px">Kulüp sohbeti</p><div class="clubchat">${clubMsgs.length ? clubMsgs.map(m => { const cd = m.from === me.uid ? myCard() : clubCard(c, m.from); return `<div class="cmsg${m.from === me.uid ? ' me' : ''}"><img class="uav" src="${avURL(cd.av || AV_DEFAULT, {})}" alt=""><div><b>${esc(cd.name || '@' + (cd.user || 'okur'))}</b><p>${esc(m.text)}</p><span>${esc(new Date(m.at).toLocaleString('tr', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}))}${m.from === me.uid || owner ? ` · <button class="btn link" type="button" data-mdel="${esc(m.id)}">sil</button>` : ''}</span></div></div>`; }).join('') : '<p class="muted" style="margin:0">Henüz yorum yok.</p>'}</div>${member ? `<form id="kMsgF" class="tform" autocomplete="off"><textarea id="kMsg" rows="1" maxlength="500" placeholder="Kitap hakkında bir şey yaz…" aria-label="Yorum"></textarea><button class="btn primary" type="submit">Gönder</button></form>` : ''}`;
   if ((c.past || []).length) h += `<p class="ornh" style="margin-top:18px">Önceki kitaplar</p><ul class="hlist">${c.past.slice().reverse().map(x => `<li class="item">${coverEl(x)}<div><div class="t">${esc(x.title)}</div><div class="a">${esc(x.author || '')}${x.since ? ' · ' + esc(new Date(x.since).toLocaleDateString('tr', {day: 'numeric', month: 'short'})) : ''}</div></div></li>`).join('')}</ul>`;
-  h += owner ? `<button class="btn danger" type="button" data-k="close" style="width:100%;margin-top:22px">Kulübü kapat</button>` : `<button class="btn" type="button" data-k="leave" style="width:100%;margin-top:22px">Kulüpten ayrıl</button>`;
+  h += owner ? `<button class="btn danger" type="button" data-k="close" style="width:100%;margin-top:22px">Kulübü kapat</button>` : member ? `<button class="btn" type="button" data-k="leave" style="width:100%;margin-top:22px">Kulüpten ayrıl</button>` : '';
   $('kBody').innerHTML = h;
 }
 function clubPickHTML() {
@@ -4058,6 +4093,14 @@ function clubPickHTML() {
 }
 let clubPickList = [], clubPickT = 0, clubPickSeq = 0;
 function clubPickDraw() { const box = $('kRes'); if (!box) return; box.innerHTML = clubPickHTML(); const q = fold(clubPick || ''); const own = (q.length >= 2 ? books.filter(x => fold(x.title + ' ' + x.author).includes(q)) : books.filter(x => x.status !== 'okundu')).slice(0, 6).map(x => ({title: x.title, author: x.author, cover: x.coverLocal ? '' : x.cover, isbn: x.isbn, pages: x.pages})); clubPickList = [...own, ...clubPickRes.filter(r => !own.some(o => bkey(o) === bkey(r)))].slice(0, 14); }
+$('kBody').addEventListener('submit', async e => {
+  if (e.target.id !== 'kMsgF') return; e.preventDefault();
+  const c = clubOf(clubNow), t = $('kMsg'), text = t.value.trim().slice(0, 500); if (!c || !text) return;
+  t.disabled = true;
+  try { await FB.setDoc(FB.doc(FB.collection(fbDb, 'clubs', c.id, 'msgs')), {from: me.uid, text, at: Date.now()}); t.value = ''; }
+  catch (er) { note('<span>Gönderilemedi. İnternetini kontrol et.</span>'); }
+  t.disabled = false;
+});
 $('kBody').addEventListener('input', e => {
   if (e.target.id !== 'kQ') return;
   clubPick = e.target.value; clubPickRes = []; clubPickDraw();
@@ -4068,6 +4111,7 @@ $('kBody').addEventListener('input', e => {
 $('kBody').addEventListener('click', async e => {
   const c = clubOf(clubNow); if (!c) return;
   const k = e.target.closest('[data-k]'), kb = e.target.closest('[data-kb]'), inv = e.target.closest('[data-inv]'), kick = e.target.closest('[data-kick]');
+  const rok = e.target.closest('[data-rok]'), rno = e.target.closest('[data-rno]'), vis = e.target.closest('[data-vis]'), mdel = e.target.closest('[data-mdel]');
   const upd = async (data, okMsg) => { try { await FB.setDoc(fd('clubs', c.id), {...data, updatedAt: Date.now()}, {merge: true}); if (okMsg) note(`<span>${okMsg}</span>`); return true; } catch (er) { note('<span>Kaydedilemedi. İnternetini kontrol edip tekrar dene.</span>'); return false; } };
   if (kb) {
     const r = clubPickList[+kb.dataset.kb]; if (!r) return;
@@ -4077,11 +4121,17 @@ $('kBody').addEventListener('click', async e => {
     if (await upd({book, past}, 'Haftanın kitabı seçildi.')) sfx.sparkle();
     return;
   }
+  if (rok) { rok.disabled = true; const u = rok.dataset.rok; if (c.members.length >= c.limit) return; await upd({members: [...c.members, u], requests: clubReqs(c).filter(x => x !== u)}, 'Katılımcı eklendi.'); return; }
+  if (rno) { rno.disabled = true; await upd({requests: clubReqs(c).filter(x => x !== rno.dataset.rno)}); return; }
+  if (vis) { if ((vis.dataset.vis === 'public') !== (c.visibility === 'public')) await upd({visibility: vis.dataset.vis === 'public' ? 'public' : 'private'}, vis.dataset.vis === 'public' ? 'Kulüp artık herkese açık.' : 'Kulüp artık gizli.'); return; }
+  if (mdel) { if (!clubConfirm('m' + mdel.dataset.mdel)) { mdel.textContent = 'silinsin mi?'; return; } FB.deleteDoc(FB.doc(fbDb, 'clubs', c.id, 'msgs', mdel.dataset.mdel)).catch(() => note('<span>Silinemedi.</span>')); return; }
   if (inv) { inv.disabled = true; const u = inv.dataset.inv, f = SOC.friends.get(u), pr = f && f.prof; await upd({invited: [...c.invited, u], cards: {[u]: {name: pr ? (pr.name || '').slice(0, 30) : '', user: pr ? pr.username : '', av: pr && pr.avatar ? plain(pr.avatar) : null}}}, 'Davet gönderildi.'); return; }
   if (kick) { if (!clubConfirm('kick' + kick.dataset.kick)) { kick.textContent = 'Çıkar?'; kick.classList.add('warn'); return; } await upd({members: c.members.filter(u => u !== kick.dataset.kick)}); return; }
   if (!k) return;
   const a = k.dataset.k;
   if (a === 'accept') return clubAccept(c.id, k);
+  if (a === 'req') { k.disabled = true; try { await FB.setDoc(fd('clubs', c.id), {requests: [...clubReqs(c), me.uid], cards: {[me.uid]: myCard()}, updatedAt: Date.now()}, {merge: true}); c.requests = [...clubReqs(c), me.uid]; note('<span>Katılma isteğin kurucuya iletildi.</span>'); drawClub(); } catch (er) { k.disabled = false; note('<span>İstek gönderilemedi.</span>'); } return; }
+  if (a === 'unreq') { k.disabled = true; try { await FB.setDoc(fd('clubs', c.id), {requests: clubReqs(c).filter(u => u !== me.uid), updatedAt: Date.now()}, {merge: true}); c.requests = clubReqs(c).filter(u => u !== me.uid); drawClub(); } catch (er) { k.disabled = false; } return; }
   if (a === 'decline') { await clubDecline(c.id); $('clubOv').hidden = true; clubClose(); return; }
   if (a === 'pick') { clubPick = ''; drawClub(); clubPickDraw(); setTimeout(() => $('kQ') && $('kQ').focus(), 50); return; }
   if (a === 'pickx') { clubPick = null; drawClub(); return; }
@@ -4101,7 +4151,7 @@ $('kBody').addEventListener('click', async e => {
   }
   if (a === 'close') {
     if (!clubConfirm('close' + c.id)) { k.textContent = 'Kulüp herkes için silinecek; emin misin? Bir kez daha dokun'; return; }
-    try { const pr = await FB.getDocs(FB.collection(fbDb, 'clubs', c.id, 'prog')); const bt = FB.writeBatch(fbDb); pr.docs.forEach(d => bt.delete(d.ref)); bt.delete(fd('clubs', c.id)); await bt.commit(); $('clubOv').hidden = true; clubClose(); note('<span>Kulüp kapatıldı.</span>'); }
+    try { const [pr, ms] = await Promise.all([FB.getDocs(FB.collection(fbDb, 'clubs', c.id, 'prog')), FB.getDocs(FB.collection(fbDb, 'clubs', c.id, 'msgs'))]); const refs = [...pr.docs, ...ms.docs].map(d => d.ref); for (let i = 0; i < refs.length; i += 400) { const bt = FB.writeBatch(fbDb); refs.slice(i, i + 400).forEach(r => bt.delete(r)); await bt.commit(); } await FB.deleteDoc(fd('clubs', c.id)); $('clubOv').hidden = true; clubClose(); note('<span>Kulüp kapatıldı.</span>'); }
     catch (er) { note('<span>Kulüp kapatılamadı. İnternetini kontrol et.</span>'); }
   }
 });
