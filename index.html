@@ -816,7 +816,7 @@ a{color:var(--roseD)}
         </div>
         <button class="btn" id="soundBtn" type="button" style="width:100%;margin-top:10px" aria-pressed="true">Sesler açık</button>
         <p class="muted" style="margin:8px 0 0">Telefon sessizdeyken sesler duyulmayabilir.</p>
-        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 75</p>
+        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 76</p>
       </details>
     </div>
   </section>
@@ -3717,7 +3717,8 @@ async function openUser(uid, quiet) {
   try { const p = await FB.getDoc(fd('profiles', uid)); prof = p.exists() ? p.data() : null; } catch (e) {}
   if (userNow !== uid) return;
   if (!prof) { $('uBody').innerHTML = '<p class="muted" style="padding:20px;text-align:center">Bu profil artık yok.</p>'; return; }
-  visitThemeOn(uid === me.uid ? themeNow() : prof.theme);
+  // profiles saved before themes were shared have none yet: a witch or wizard avatar hints the theme until they open the app again
+  visitThemeOn(uid === me.uid ? themeNow() : prof.theme || (prof.avatar && THEMES.includes(prof.avatar.type) ? prof.avatar.type : ''));
   userProf = prof; userShelf = null; if (!quiet) { userTab = 'lib'; userFeedN = FEED_STEP; userLibPage = 0; } $('uTitle').textContent = prof.name || '@' + prof.username;
   const self = uid === me.uid;
   try { const s = await FB.getDoc(fd('shelves', uid)); shelf = s.exists() ? s.data() : null; } catch (e) {}
