@@ -752,6 +752,7 @@ a{color:var(--roseD)}
 .cmsg b{font-size:13px}.cmsg p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.cmsg span{font-size:11px;color:var(--mute)}.cmsg .btn.link{font-size:11px;padding:0;min-height:0;width:auto}
 #kMsgF{margin-top:10px}
 .utabs.utabs4{grid-template-columns:repeat(4,1fr)}.utabs.utabs4 button{font-size:15px;padding-left:2px;padding-right:2px}
+.fanthint{margin-top:12px}.fhrow{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.fhrow span{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fhrow .btn{width:auto;min-height:36px;padding:4px 12px}
 </style>
 </head>
 <body>
@@ -838,7 +839,7 @@ a{color:var(--roseD)}
         </div>
         <button class="btn" id="soundBtn" type="button" style="width:100%;margin-top:10px" aria-pressed="true">Sesler açık</button>
         <p class="muted" style="margin:8px 0 0">Telefon sessizdeyken sesler duyulmayabilir.</p>
-        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 78</p>
+        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 79</p>
       </details>
     </div>
   </section>
@@ -1460,10 +1461,14 @@ function drawFarm(newIdx) {
     const locked = p.need && !p.need(), can = !locked && g.pots >= p.cost;
     return `<div class="cage"><div class="cbox">${sprite(p.k, 40, locked)}</div><div><b>${esc(p.n)}</b><small>${esc(locked ? p.needTxt : p.d)}</small></div><button class="btn${can ? ' primary' : ''}" type="button" data-rescue="${p.k}" ${can ? '' : 'disabled'}>${locked ? '🔒' : can ? `${p.cost} iksir · Kurtar` : `${p.cost} iksir`}</button></div>`;
   }).join('');
+  // the dragon waits for a finished fantasy book; finished books with no genre are offered to be marked
+  const dragonLocked = !PETS.find(p => p.k === 'dragon').need();
+  const noGenre = dragonLocked ? books.filter(b => b.status === 'okundu' && !normGenre(b.genre)).slice(0, 4) : [];
+  const hint = noGenre.length ? `<div class="pcard fanthint"><p style="margin:0 0 8px"><b>Ejderha kafesi:</b> Bitirdiğin şu kitapların türü boş. Fantastikse işaretle, kafes açılsın:</p>${noGenre.map(b => `<div class="fhrow"><span>${esc(b.title)}</span><button class="btn" type="button" data-mkfant="${esc(b.id)}">Fantastik</button></div>`).join('')}</div>` : '';
   box.innerHTML = `<div style="position:relative">${farmHTML(g.pets.map(p => p.k), newIdx)}<div class="bank" style="position:absolute;left:12px;top:12px">${POTION(true, 18)} ${g.pots}</div></div>
     ${farmPerHTML({w: periodSum(g, 'w'), mo: periodSum(g, 'm')}, farmPer, true)}
     <p class="muted" style="font-size:13px;margin:8px 2px 0">Bir kitapta "Okumaya başla"ya dokun. Okuma ekranı açık kaldıkça her 5 dakikada bir şişe iksir dolar. Çiftliğin ve haftalık, aylık özetin seni takip edenlere profilinde görünür.</p>
-    <div class="cages"><h4>Zalim büyücülerin elindekiler</h4>${cages}</div>`;
+    ${hint}<div class="cages"><h4>Zalim büyücülerin elindekiler</h4>${cages}</div>`;
 }
 function rescue(k) {
   const p = PETS.find(x => x.k === k), g = gameLoad();
@@ -1476,6 +1481,7 @@ function rescue(k) {
 }
 document.addEventListener('click', e => {
   const rb = e.target.closest('#farmBox [data-rescue]'); if (rb) return rescue(rb.dataset.rescue);
+  const mf = e.target.closest('#farmBox [data-mkfant]'); if (mf) { const b = books.find(x => x.id === mf.dataset.mkfant); if (b) { b.genre = 'Fantastik'; b.updatedAt = new Date().toISOString(); persist(); render(); drawFarm(); if (PETS.find(p => p.k === 'dragon').need()) note('<span>🐉 Ejderha kafesi açıldı! 20 şişe iksirle kurtarabilirsin.</span>'); } return; }
   const fp = e.target.closest('#farmBox [data-fp]'); if (fp) { farmPer = fp.dataset.fp; drawFarm(); return; }
   const ufp = e.target.closest('#uTab [data-ufp]');
   if (ufp && userShelf && userShelf.farm) { ufPer = ufp.dataset.ufp; const old = $('uTab').querySelector('.fper'); if (old) old.outerHTML = farmPerHTML(userShelf.farm, ufPer, false); }
