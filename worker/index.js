@@ -233,15 +233,57 @@ async function desc(req, env, url) {
   return json(req, {ok: true, d, src: d ? 'google' : 'none'});
 }
 
+// --- genre of a book: Google categories of any edition first, then (only if asked) a short AI guess from a given list ---
+const GENRE_AI_DAY = 2000, GENRE_IP = 300;
+async function genre(req, env, url) {
+  const {ks, isbn, t, a} = descKeys(url);
+  if (!ks.length) return json(req, {ok: false, error: 'ISBN ya da başlık gerekli'});
+  const wantAI = url.searchParams.get('ai') === '1';
+  const gl = String(url.searchParams.get('gl') || '').split('|').map(x => clean(x, 30)).filter(Boolean).slice(0, 40);
+  const gk = ks.map(k => 'g:' + k);
+  const rows = (await env.DB.prepare(`SELECT k, d FROM descs WHERE k IN (${gk.map(() => '?').join(',')})`).bind(...gk).all()).results || [];
+  let cache = {}; for (const r of rows) { try { Object.assign(cache, JSON.parse(r.d || '{}')); } catch (e) {} }
+  const save = async () => { const d = JSON.stringify(cache); await env.DB.batch(gk.map(k => env.DB.prepare('INSERT INTO descs (k, d, src, at) VALUES (?, ?, ?, ?) ON CONFLICT(k) DO UPDATE SET d = excluded.d, at = excluded.at').bind(k, d, 'genre', Date.now()))); };
+  const day = new Date().toISOString().slice(0, 10), ip = 'g:' + await sha(day + '|' + (req.headers.get('CF-Connecting-IP') || 'x') + '|genre');
+  const bump = async k => { const u = await env.DB.prepare('SELECT n FROM ailimit WHERE day = ? AND k = ?').bind(day, k).first(); await env.DB.prepare('INSERT INTO ailimit (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1').bind(day, k).run(); return u ? u.n : 0; };
+  if (!cache.cats) {
+    if (await bump(ip) >= GENRE_IP) return json(req, {ok: false, limit: 'ip'});
+    const cats = new Set(), tries = [];
+    if (isbn) tries.push('isbn:' + isbn);
+    if (t) tries.push('intitle:"' + t.split(':')[0] + '"' + (a ? ' inauthor:"' + a.split(',')[0] + '"' : ''));
+    for (const q of tries) {
+      try {
+        const r = await fetch('https://www.googleapis.com/books/v1/volumes?maxResults=10&key=' + GB_KEY + '&q=' + encodeURIComponent(q), {headers: {Referer: 'https://bitigapp.com/'}});
+        if (r.ok) for (const it of ((await r.json()).items || [])) for (const c of ((it.volumeInfo || {}).categories || [])) cats.add(String(c).slice(0, 80));
+      } catch (e) {}
+      if (cats.size) break;
+    }
+    cache.cats = [...cats].slice(0, 8); await save();
+  }
+  if (wantAI && !cache.ai && gl.length && t && env.AI) {
+    if (await bump('genre-ai') < GENRE_AI_DAY) {
+      const prompt = `Kitap: "${t}"${a ? ' — ' + a : ''}.\nBu kitabın türü aşağıdakilerden hangisi? Yalnızca listedeki adı aynen yaz, başka hiçbir şey yazma.\n${gl.join(', ')}`;
+      try {
+        const out = await env.AI.run(READ_MODEL, {messages: [{role: 'user', content: prompt}], max_tokens: 20, temperature: 0, chat_template_kwargs: {enable_thinking: false}});
+        const txt = String((out && (out.response ?? (out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content))) || '').trim().replace(/[.\s"'*]+$/, '').replace(/^["'*\s]+/, '');
+        const hit = gl.find(g => g.toLocaleLowerCase('tr') === txt.toLocaleLowerCase('tr')) || gl.find(g => txt.toLocaleLowerCase('tr').includes(g.toLocaleLowerCase('tr')));
+        if (hit) { cache.ai = hit; await save(); }
+      } catch (e) {}
+    }
+  }
+  return json(req, {ok: true, cats: cache.cats || [], ai: cache.ai || ''}, cache.ai || (cache.cats && cache.cats.length) ? {'Cache-Control': 'public, max-age=86400'} : {});
+}
+
 async function handle(req, env) {
   if (req.method === 'OPTIONS') return new Response(null, {headers: cors(req)});
   const url = new URL(req.url);
-  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 16, r2: !!env.COVERS});
+  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 17, r2: !!env.COVERS});
   // writes only from the app's own page
   if (req.method === 'POST' && !ALLOWED.includes(req.headers.get('Origin') || '')) return json(req, {ok: false, error: 'İzin yok'});
   if (url.pathname === '/cover') return cover(req, env, url);
   if (url.pathname === '/search' && req.method === 'GET') return search(req, env, url);
   if (url.pathname === '/desc' && req.method === 'GET') return desc(req, env, url);
+  if (url.pathname === '/genre' && req.method === 'GET') return genre(req, env, url);
   if (url.pathname === '/read' && req.method === 'POST') return readCoverAI(req, env);
   if (url.pathname === '/pick' && req.method === 'POST') {
     const {b, err} = await readBody(req); if (err) return json(req, {ok: false, error: err});

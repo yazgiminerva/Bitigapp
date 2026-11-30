@@ -839,7 +839,7 @@ a{color:var(--roseD)}
         </div>
         <button class="btn" id="soundBtn" type="button" style="width:100%;margin-top:10px" aria-pressed="true">Sesler açık</button>
         <p class="muted" style="margin:8px 0 0">Telefon sessizdeyken sesler duyulmayabilir.</p>
-        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 79</p>
+        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 80</p>
       </details>
     </div>
   </section>
@@ -1499,11 +1499,41 @@ function load() {
   try { wishes = JSON.parse(localStorage.getItem(WKEY) || '[]'); if (!Array.isArray(wishes)) wishes = []; } catch (e) { wishes = []; }
 }
 function persistWish() {
-  try { localStorage.setItem(WKEY, JSON.stringify(wishes)); scheduleSync(); socShelfDirty(); return true; }
+  try { localStorage.setItem(WKEY, JSON.stringify(wishes)); scheduleSync(); socShelfDirty(); genreFillSoon(); return true; }
   catch (e) { note('Kaydedilemedi: telefonda yer kalmamış olabilir.', true); return false; }
 }
+// books saved without a genre get one in the background: Google's categories of any edition, else a short AI guess
+const GT_KEY = 'bitigapp.gtried', GENERIC_CAT = /^(fiction|juvenile fiction|young adult fiction|general|fiction \/ general|juvenile fiction \/ general|young adult fiction \/ general)$/i;
+let gfRun = false, gfTimer = 0;
+function genreFillSoon() { clearTimeout(gfTimer); gfTimer = setTimeout(genreFill, 4000); }
+async function guessGenre(b) {
+  const qs = new URLSearchParams({isbn: String(b.isbn || '').replace(/[^0-9Xx]/g, ''), t: b.title || '', a: b.author || '', gl: GENRES.filter(g => g[0] !== 'Diğer').map(g => g[0]).join('|')});
+  const get = async extra => { try { const r = await fetch(WORKER + '/genre?' + qs + extra); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const j = await get(''); if (!j || !j.ok) return '';
+  const maps = (j.cats || []).map(c => ({c: String(c).trim(), n: normGenre(c)})).filter(x => x.n && x.n !== 'Diğer');
+  const strong = maps.find(x => !GENERIC_CAT.test(x.c)); if (strong) return strong.n;
+  const k = j.ai ? j : await get('&ai=1');
+  const ai = k && k.ai ? normGenre(k.ai) : ''; if (ai && ai !== 'Diğer') return ai;
+  return maps[0] ? maps[0].n : '';
+}
+async function genreFill() {
+  if (gfRun || !navigator.onLine) return; gfRun = true;
+  try {
+    let tried = {}; try { tried = JSON.parse(localStorage.getItem(GT_KEY) || '{}') || {}; } catch (e) {}
+    const now = Date.now(), todo = [...books, ...wishes].filter(b => b.title && !normGenre(b.genre) && !(tried[b.id] && now - tried[b.id] < 7 * 864e5)).slice(0, 12);
+    let cb = false, cw = false;
+    for (const b of todo) {
+      const g = await guessGenre(b); tried[b.id] = Date.now();
+      if (g) { const t = books.find(x => x.id === b.id), w = wishes.find(x => x.id === b.id), x = t || w; if (x && !normGenre(x.genre)) { x.genre = g; x.updatedAt = new Date().toISOString(); if (t) cb = true; else cw = true; } }
+      await new Promise(r => setTimeout(r, 300));
+    }
+    try { localStorage.setItem(GT_KEY, JSON.stringify(Object.fromEntries(Object.entries(tried).filter(([, v]) => now - v < 30 * 864e5)))); } catch (e) {}
+    if (cb) persist(); if (cw) persistWish();
+    if (cb || cw) { render(); try { if (!$('tabProf').hidden && myTab === 'farm') drawFarm(); } catch (e) {} }
+  } finally { gfRun = false; }
+}
 function persist() {
-  try { localStorage.setItem(KEY, JSON.stringify(books)); scheduleSync(); socShelfDirty(); votesDirty(); return true; }
+  try { localStorage.setItem(KEY, JSON.stringify(books)); scheduleSync(); socShelfDirty(); votesDirty(); genreFillSoon(); return true; }
   catch (e) { note('Kaydedilemedi: telefonda yer kalmamış olabilir. Hemen yedek al.', true); return false; }
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -4727,6 +4757,7 @@ function reconcile(kind) {
     try { localStorage.setItem(kind === 'b' ? KEY : WKEY, JSON.stringify(arr)); } catch (e) {}
     render(); socShelfDirty(); if (kind === 'b') votesDirty();
   }
+  genreFillSoon();
   saveSynced();
   if (ops.length) pushOps(kind, ops);
   syncCovers();
