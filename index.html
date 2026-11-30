@@ -752,6 +752,27 @@ a{color:var(--roseD)}
 .cmsg b{font-size:13px}.cmsg p{margin:2px 0;white-space:pre-wrap;overflow-wrap:anywhere}.cmsg span{font-size:11px;color:var(--mute)}.cmsg .btn.link{font-size:11px;padding:0;min-height:0;width:auto}
 #kMsgF{margin-top:10px}
 .utabs.utabs4{grid-template-columns:repeat(4,1fr)}.utabs.utabs4 button{font-size:15px;padding-left:2px;padding-right:2px}
+.wrapcard{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;border:0;border-radius:20px;padding:16px 18px;margin:0 0 12px;cursor:pointer;font:inherit;color:#fff;background:linear-gradient(135deg,var(--roseD),var(--lavD));box-shadow:0 8px 22px rgba(0,0,0,.14)}
+.wrapcard b{font-size:24px;font-family:var(--serif,inherit)}.wrapcard span{font-size:14px;opacity:.92}.wrapcard .wk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.wslide{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin:0 0 12px;text-align:center}
+.wslide .wk{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--roseD)}.wslide>b{display:block;font-size:44px;line-height:1.1;margin:8px 0;overflow-wrap:anywhere}.wslide p{margin:4px 0 0;color:var(--mute)}
+.wslide.whero{background:linear-gradient(135deg,var(--roseD),var(--lavD));color:#fff;border:0;padding:38px 20px}.whero .wk,.whero p{color:#fff}.whero>b{font-size:52px}
+.wbars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:110px;align-items:end;margin:12px 0 4px}.wbars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%}.wbars i{display:block;background:var(--roseD);border-radius:6px 6px 2px 2px;min-height:3px}.wbars span{font-size:10px;color:var(--mute);margin-top:3px}
+.utabs.utabs5{grid-template-columns:repeat(5,1fr)}.utabs.utabs5 button{font-size:13.5px;padding-left:1px;padding-right:1px;letter-spacing:-.2px}
+.ugl{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:10px}
+.ugi{display:flex;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px}
+.ugi .uav{width:38px;height:38px;border-radius:50%;flex:none;cursor:pointer;background:var(--bg)}
+.ugb{flex:1;min-width:0}.ugb p{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.ugh{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:14px}.ugh b[data-user]{cursor:pointer}.ugh .stars{color:var(--butterD)}
+.uga{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:13px}
+.ugv{border:1px solid var(--line);background:transparent;color:inherit;border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}.ugv.on{background:var(--roseD);color:#fff;border-color:var(--roseD)}
+.ugq{margin:4px 0 6px;padding:2px 0 2px 12px;border-left:3px solid var(--roseD);font-style:italic;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+.spoil{display:block;width:100%;margin:6px 0;border:1px dashed var(--line);background:var(--bg);color:var(--mute);border-radius:12px;padding:10px;font:inherit;font-size:13px;cursor:pointer}
+.ugf textarea{width:100%;box-sizing:border-box;margin:8px 0}.ugf .chk{display:flex;gap:8px;align-items:center;font-size:14px}
+.rstars{display:flex;gap:4px}.rstars button{border:0;background:none;font-size:28px;line-height:1;color:var(--line);cursor:pointer;padding:2px}.rstars button[aria-pressed="true"]{color:var(--butterD)}
+.ugr{margin:6px 0}.ugcovers{display:flex;gap:6px;margin:6px 0}.ugcovers .cv{width:42px;height:62px;font-size:15px}
+.lcov{display:flex;flex:none}.lcov .cv{width:34px;height:50px;font-size:13px;margin-right:-12px;box-shadow:2px 0 4px rgba(0,0,0,.18)}.lcov .cv:last-child{margin-right:12px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;margin-top:12px}.lgi{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}.lgi .cv{width:100%;height:auto;aspect-ratio:2/3;font-size:22px}.lgi span{display:block;font-size:12.5px;margin-top:4px;line-height:1.3;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .fanthint{margin-top:12px}.fhrow{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.fhrow span{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fhrow .btn{width:auto;min-height:36px;padding:4px 12px}
 
 /* streak */
@@ -1036,6 +1057,7 @@ a{color:var(--roseD)}
     <p><b>Hukuki sebep:</b> uygulamanın bir parçası olan bu hizmetin sunulması (KVKK m. 5/2-c, sözleşmenin kurulması veya ifası). Bu veriler 7. bölümde anlatılan Firebase altyapısında saklanır.</p>
     <p><b>Silme:</b> hesabını sildiğinde profilin, kullanıcı adın, kitaplık özetin, takip kayıtların, verdiğin ve aldığın tepkiler ve dahil olduğun tüm baykuş yazışmaları (iki taraf için de) hemen silinir; kurduğun kitap kulüpleri kapatılır, katıldığın kulüplerden çıkarılırsın. Baykuş yazışmaları sen ya da karşındaki kişi silene kadar saklanır; bir yazışmayı "Yazışmayı sil" ile istediğin zaman ikiniz için de silebilirsin. Engellediğin kişilerin listesi de hesabınla birlikte silinir.</p>
     <p>Başkalarına görünen bilgilerinin onlar tarafından ekran görüntüsü alınarak paylaşılmasını teknik olarak engelleyemeyiz; seni rahatsız eden kişiyi engelleyebilirsin.</p>
+    <p><b>İncelemeler, alıntılar ve listeler:</b> Bir kitabın sayfasında yazdığın inceleme (puanın ve "sürprizbozan" işaretiyle), paylaştığın alıntı ve oluşturduğun okuma listeleri, hesabın gizli olsa bile <b>herkese açıktır</b>; adın, kullanıcı adın ve avatarınla birlikte görünür. Bunlar, ilgili kitabın künyesiyle birlikte uygulamanın Cloudflare üzerindeki veritabanında (D1) saklanır; başkalarının içeriğini "faydalı" ya da beğendi olarak işaretlediğinde bu işaret de kimliğinle birlikte orada tutulur (sayı herkese görünür, kimin işaretlediği gösterilmez). Paylaşmadan önce kimliğin, Firebase oturumunla doğrulanır. Her içeriği istediğin an silebilirsin; hesabını sildiğinde yazdığın tüm incelemeler, alıntılar, listeler ve verdiğin işaretler de silinir. Kötüye kullanımı önlemek için kişi başına günlük bir paylaşım sınırı vardır.</p>
     <h3>7. Kişisel verilerin aktarılması ve yurt dışına aktarım</h3>
     <p>Kişisel verilerin, uygulamanın çalışması için gerekli olan şu hizmet sağlayıcılara (veri işleyenlere) aktarılır:</p>
     <ul><li><b>Google (Firebase Authentication):</b> e-posta, hesap bilgileri ve giriş sırasında IP adresin. Bu hizmet Google'ın küresel altyapısında çalışır; veriler ABD dahil farklı ülkelerdeki sunucularda işlenebilir.</li><li><b>Google (Cloud Firestore):</b> kitaplık içeriğin, avatarın ve kendi kapak fotoğrafların. Veriler Almanya'daki (Frankfurt, europe-west3) veri merkezinde saklanır.</li><li><b>Cloudflare:</b> ortak kitap listesinin sunucusu; bu servise IP adresin ve bağlantı bilgilerin ulaşır.</li><li><b>GitHub:</b> uygulamanın dosyalarının barındırılması; sayfa açılırken IP adresin ve bağlantı bilgilerin ulaşır.</li><li><b>Google Books ve Open Library:</b> barkodla kitap aranırken ISBN numarası ve IP adresin bu servislere ulaşır.</li></ul>
@@ -1176,6 +1198,18 @@ a{color:var(--roseD)}
     <div class="sh-head"><h2 id="tTitle">Baykuş</h2><button class="x" id="tX" type="button" aria-label="Kapat">×</button></div>
     <div id="tBody"></div>
     <form id="tForm" class="tform" autocomplete="off"><textarea id="tText" rows="1" maxlength="500" placeholder="Yanıt yaz…" aria-label="Yanıt"></textarea><button class="btn primary" id="tSend" type="submit">Gönder</button></form>
+  </div>
+</div>
+<div class="ov full" id="wrapOv" hidden style="z-index:12">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="wrT">
+    <div class="sh-head"><button class="x goback" id="wrX" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="wrT">Yılın</h2></div>
+    <div id="wrapBody"></div>
+  </div>
+</div>
+<div class="ov full" id="ugListOv" hidden style="z-index:12">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lTitle2">
+    <div class="sh-head"><button class="x goback" id="lX2" type="button" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="lTitle2">Liste</h2></div>
+    <div id="lBody2"></div>
   </div>
 </div>
 <div class="ov" id="notifOv" hidden style="z-index:10">
@@ -1891,6 +1925,7 @@ function feedEvents() {
   let ev = [];
   if (feedFilter !== 'friends') ev = ev.concat(eventsOf(books, wishes, null));
   if (feedFilter !== 'me' && typeof SOC !== 'undefined') for (const [id, f] of SOC.friends) ev = ev.concat(eventsOf(f.shelf.books || [], f.shelf.wishes || [], id));
+  try { for (const u of UGC_FEED.items) { const mine = u.uid === me.uid; if ((feedFilter === 'me' && !mine) || (feedFilter === 'friends' && mine) || SOC.blocked.has(u.uid)) continue; ev.push({kind: 'ugc', u, at: new Date(u.at).toISOString(), who: mine ? null : u.uid, b: {id: 'u' + u.id}}); } } catch (e) {}
   return ev.sort((x, y) => evKey(y.at).localeCompare(evKey(x.at)));
 }
 function renderFeed() {
@@ -1906,6 +1941,7 @@ function renderFeed() {
     }).join('')}</div>` : '')
     + (feedFilter !== 'friends' && goal ? `<div class="fgoal"><b>${YEAR()} hedefi</b><div class="gbar"><i style="width:${Math.min(100, Math.round(s.thisYear / goal * 100))}%"></i></div><b>${s.thisYear}/${goal}</b></div>` : '');
   if (feedFilter !== 'friends' && typeof clubStripHTML === 'function') $('feedNow').insertAdjacentHTML('beforeend', clubStripHTML());
+  if (feedFilter !== 'friends') $('feedNow').insertAdjacentHTML('afterbegin', wrapCardHTML());
   if (feedFilter !== 'friends') $('feedNow').insertAdjacentHTML('beforeend', `<p class="fday">Okuma serin</p>${streakCardHTML()}`);
   if (social) $('feedNow').insertAdjacentHTML('beforeend', leaderHTML());
   const mine = {av: avURL(a, {}), name: esc(a.name || 'Sen'), user: p.username && social ? '@' + esc(p.username) : ''};
@@ -1929,6 +1965,7 @@ function renderFeed() {
   };
   for (const e of shown) {
     const dl = dayLabel(e.at); if (dl !== lastDay) { html += `<p class="fday">${esc(dl)}</p>`; lastDay = dl; }
+    if (e.kind === 'ugc') { html += ugcPostHTML(e.u, true); continue; }
     const t = typeof say[e.kind] === 'function' ? say[e.kind](e) : say[e.kind], w = who(e.who), evId = `${e.kind}_${e.b.id}`;
     const bookAttr = e.who ? `data-fb="${esc(e.who)}|${esc(e.b.id)}|${e.kind === 'wish' ? 'w' : 'b'}"` : `data-${e.kind === 'wish' ? 'wish' : 'open'}="${esc(e.b.id)}"`;
     let foot = '';
@@ -1942,6 +1979,7 @@ function renderFeed() {
     : 'Akışın henüz boş. Kitap ekledikçe, bitirdikçe ve istek listene ekledikçe burada görünecek.';
   $('feed').innerHTML = html || `<p class="muted" style="padding:20px 4px;text-align:center">${empty}</p>`;
   hydrate($('feedNow')); hydrate($('feed'));
+  if (social) ugcFeedLoad();
 }
 $('tabFeed').addEventListener('click', e => {
   const cl = e.target.closest('[data-club]'); if (cl && e.currentTarget.contains(cl)) return openClub(cl.dataset.club);
@@ -2438,6 +2476,7 @@ async function openBook(id) {
     <div class="bk" style="margin-top:14px"><button class="btn primary" type="button" id="bkRead">${readNow() && readNow().id === b.id ? 'Okuma ekranına dön' : b.status === 'okunuyor' ? 'Okumaya devam et' : b.status === 'okundu' ? 'Yeniden oku' : 'Okumaya başla'}</button>${b.status !== 'okundu' ? '<button class="btn" type="button" id="bkDone">Bitirdim</button>' : ''}</div><button class="btn link" type="button" id="bkEdit" style="width:100%;margin-top:10px">Kitabı düzenle</button>`;
   $('bookOv').hidden = false; $('bookOv').querySelector('.sheet').scrollTop = 0;
   hydrate($('bkBody'));
+  $('bkBody').insertAdjacentHTML('beforeend', '<div id="bkUgc"></div>'); ugcBook(b, id);
   clampDesc();
   const k = workKey(b);
   if (k && me) FB.getDoc(FB.doc(fbDb, 'stats', k)).then(s => { if (bookNow === id) $('bkStats').innerHTML = bookStatsHTML(s.exists() ? s.data() : {}); }).catch(() => { if (bookNow === id) $('bkStats').innerHTML = '<p class="muted bstat">Sayılara şu an ulaşılamadı.</p>'; });
@@ -2462,6 +2501,7 @@ async function openFoundBook(r) {
     <h3 class="psec">Arka kapak</h3><div id="bkDesc">${skel('text')}</div>
     <div class="bk" style="margin-top:14px">${h ? '<button class="btn primary" type="button" id="bkBuy">Aldım, kitaplığıma ekle</button><button class="btn" type="button" id="bkUnwish">İstek listemden çıkar</button>' : '<button class="btn primary" type="button" id="bkAddLib">Kitaplığıma ekle</button><button class="btn" type="button" id="bkAddWish">İstek listeme ekle</button>'}</div>`;
   $('bookOv').hidden = false; $('bookOv').querySelector('.sheet').scrollTop = 0; hydrate($('bkBody'));
+  $('bkBody').insertAdjacentHTML('beforeend', '<div id="bkUgc"></div>'); ugcBook(r, key);
   bookFound = r;
   const k = workKey(r);
   if (k && me) FB.getDoc(FB.doc(fbDb, 'stats', k)).then(s => { if (bookNow === key) $('bkStats').innerHTML = bookStatsHTML(s.exists() ? s.data() : {}); }).catch(() => { if (bookNow === key) $('bkStats').innerHTML = '<p class="muted bstat">Sayılara şu an ulaşılamadı.</p>'; });
@@ -3602,7 +3642,8 @@ function drawNums(s) {
   const mins = Math.round(books.reduce((x, b) => x + (+b.readSecs || 0), 0) / 60);
   box.innerHTML = `<div class="nums"><div><b>${yRead.length}</b><span>${yr}'de biten kitap</span></div><div><b>${yRead.reduce((x, b) => x + (+b.pages || 0), 0).toLocaleString('tr-TR')}</b><span>${yr}'de sayfa</span></div><div><b>${avg || '–'}</b><span>ortalama sayfa</span></div><div><b>${mins >= 60 ? Math.floor(mins / 60) + ' sa' : mins + ' dk'}</b><span>okuma ekranında</span></div></div>
     <p style="margin:14px 0 6px;font-weight:800">Son 12 ay</p><div class="mbars">${per.map(x => `<div class="mb" title="${x.n} kitap · ${x.pg} sayfa"><i style="height:${Math.round(x.n / max * 100)}%"></i><b>${x.n || ''}</b><span>${MONTHS[+x.m.slice(5, 7) - 1].slice(0, 3)}</span></div>`).join('')}</div>
-    ${topA.length ? `<p style="margin:14px 0 4px;font-weight:800">En çok okuduğun yazarlar</p><ul class="facts">${topA.map(([a, n]) => `<li><span>${esc(a)}</span><b>${n} kitap</b></li>`).join('')}</ul>` : ''}`;
+    ${topA.length ? `<p style="margin:14px 0 4px;font-weight:800">En çok okuduğun yazarlar</p><ul class="facts">${topA.map(([a, n]) => `<li><span>${esc(a)}</span><b>${n} kitap</b></li>`).join('')}</ul>` : ''}
+    <button class="btn" type="button" data-wrap="${wrapYear()}" style="width:100%;margin-top:12px">✦ ${wrapYear()} Yılın özetini gör</button>`;
 }
 function drawProfile() {
   drawMyTab();
@@ -3960,6 +4001,7 @@ function profTabHTML(uid, prof, sh, tab, mine, feedN) {
     return ctl + (bks.length ? `<div class="bigcase ucase">${caseHTML(slice, b => `data-${B}="${esc(b.id)}"`, order)}</div>${pagerHTML(pg, pages)}` : `<p class="muted" style="text-align:center;padding:20px 0">${mine ? 'Kitaplığın' : 'Kitaplığı'} henüz boş.</p>`)
       + (wsh.length ? `<details class="pcard" style="margin-top:12px"><summary><b>İstek listesi</b> <span class="muted">(${wsh.length})</span></summary><ul class="hlist">${wsh.map(b => `<li class="item" data-${W}="${esc(b.id)}">${coverEl(b)}<div><div class="t">${esc(b.title)}</div><div class="a">${esc(b.author || '')}</div></div></li>`).join('')}</ul></details>` : '');
   }
+  if (tab === 'lists') return `<div data-ulists="${esc(uid)}"${mine ? ' data-mine="1"' : ''}></div>`;
   if (tab === 'clubs') {
     if (mine) return '<div id="clubBox"></div>';
     const cl = Array.isArray(sh.clubs) ? sh.clubs : [];
@@ -3972,11 +4014,12 @@ function profTabHTML(uid, prof, sh, tab, mine, feedN) {
     return f ? farmHTML(f.pets || [], null) + farmPerHTML(f, ufPer, false) : '<p class="muted" style="text-align:center;padding:20px 0">Çiftliği henüz kurulmamış.</p>';
   }
   const all = eventsOf(bks, wsh, uid).sort((x, y) => evKey(y.at).localeCompare(evKey(x.at)));
-  if (!all.length) return '<p class="muted" style="text-align:center;padding:20px 0">Henüz bir hareket yok.</p>';
+  const ugcBox = `<div data-ugcu="${esc(uid)}"></div>`;
+  if (!all.length) return ugcBox + '<p class="muted" style="text-align:center;padding:20px 0">Henüz bir hareket yok.</p>';
   const ev = all.slice(0, feedN);
   const reacted = new Set(profLoad().reacted || []), av = avURL(prof.avatar || AV_DEFAULT, {}), name = esc(prof.name || prof.username || 'Sen');
   const say = {add: 'kitaplığına yeni bir kitap ekledi', buy: 'yeni bir kitap aldı', wishbuy: 'istek listesindeki kitaba sonunda kavuştu', done: 'bir kitabı bitirdi', wish: 'istek listesine bir kitap ekledi'};
-  let h = '', last = '';
+  let h = ugcBox, last = '';
   for (const e of ev) {
     const dl = dayLabel(e.at); if (dl !== last) { h += `<p class="fday">${esc(dl)}</p>`; last = dl; }
     const evId = `${e.kind}_${e.b.id}`, on = !mine && reacted.has(`reactions/${uid}/items/${evId}_${me.uid}`);
@@ -3985,7 +4028,7 @@ function profTabHTML(uid, prof, sh, tab, mine, feedN) {
   if (all.length > feedN) h += `<button class="btn" type="button" data-more style="width:100%;margin-top:14px">Daha fazla göster</button>`;
   return h;
 }
-const tabsHTML = (attr, cur) => `<div class="utabs utabs4" role="tablist">${[['lib', 'Kitaplık'], ['feed', 'Akış'], ['farm', 'Çiftlik'], ['clubs', 'Kulüpler']].map(([k, l]) => `<button type="button" role="tab" data-${attr}="${k}" aria-selected="${cur === k}">${l}</button>`).join('')}</div>`;
+const tabsHTML = (attr, cur) => `<div class="utabs utabs5" role="tablist">${[['lib', 'Kitaplık'], ['feed', 'Akış'], ['lists', 'Listeler'], ['farm', 'Çiftlik'], ['clubs', 'Kulüpler']].map(([k, l]) => `<button type="button" role="tab" data-${attr}="${k}" aria-selected="${cur === k}">${l}</button>`).join('')}</div>`;
 function userTabHTML(uid, prof) { return profTabHTML(uid, prof, userShelf || {}, userTab, false, userFeedN); }
 async function openUser(uid, quiet) {
   userNow = uid; $('userOv').hidden = false;
@@ -4170,6 +4213,316 @@ function openInbox() {
   $('inboxOv').hidden = false; drawInbox();
 }
 $('iX').onclick = () => { $('inboxOv').hidden = true; };
+
+// --- reader content: reviews, quotes and lists live on our Cloudflare server (public); writes carry the Firebase login token ---
+const UGC_FEED = {items: [], at: 0, busy: false}, UGC_VOTED = new Set(), UGC_USER = new Map();
+async function ugcSend(data) {
+  if (!me) throw new Error('Giriş yapmalısın');
+  const tok = await me.getIdToken();
+  const j = await (await fetch(WORKER + '/ugc', {method: 'POST', headers: {'Content-Type': 'application/json', Authorization: 'Bearer ' + tok}, body: JSON.stringify({...data, who: myCard()})})).json();
+  if (!j.ok) throw new Error(j.error || 'Kaydedilemedi');
+  if (data.op !== 'vote' && data.op !== 'unvote') { UGC_FEED.at = 0; UGC_USER.clear(); }
+  return j;
+}
+async function ugcFetch(path, params) {
+  const j = await (await fetch(WORKER + '/ugc/' + path + '?' + new URLSearchParams({...params, me: me ? me.uid : ''}))).json();
+  if (!j.ok) throw new Error('x');
+  for (const id of j.voted || []) UGC_VOTED.add(id);
+  j.items = (j.items || []).filter(x => !(SOC.blocked && SOC.blocked.has(x.uid)));
+  return j;
+}
+function ugcNeedProfile() {
+  if (SOC.on) return false;
+  note('<span>Paylaşmak için önce arkadaş profilini oluştur (Profilim → Arkadaşlar).</span>'); return true;
+}
+async function ugcFeedLoad() {
+  if (!me) return;
+  const uids = [me.uid, ...SOC.friends.keys()].slice(0, 80).join(',');
+  if (UGC_FEED.busy || (uids === UGC_FEED.uids && Date.now() - UGC_FEED.at < 120e3)) return;
+  UGC_FEED.busy = true; UGC_FEED.uids = uids;
+  try { const j = await ugcFetch('feed', {uids, since: Date.now() - 60 * 864e5}); UGC_FEED.items = j.items; UGC_FEED.at = Date.now(); renderFeed(); }
+  catch (e) { UGC_FEED.at = Date.now(); } finally { UGC_FEED.busy = false; }
+}
+const dateTR = t => new Date(t).toLocaleDateString('tr', {day: 'numeric', month: 'short', year: 'numeric'});
+const whoName = w => esc((w && (w.name || (w.user ? '@' + w.user : ''))) || 'Bir okur');
+function ugcPostHTML(u) {
+  const w = u.who || {}, mine = me && u.uid === me.uid, ua = mine ? '' : ` data-user="${esc(u.uid)}"`;
+  const what = u.kind === 'review' ? `bir kitap hakkında yazdı${u.rating ? ` <span class="stars">${'★'.repeat(u.rating)}</span>` : ''}` : u.kind === 'quote' ? 'bir alıntı paylaştı' : 'yeni bir liste yaptı';
+  let body = '';
+  if (u.kind === 'quote') body = `<blockquote class="ugq">${esc(u.body)}</blockquote>`;
+  else if (u.kind === 'review') body = u.spoiler ? '<p class="muted ugr">Sürprizbozan içeriyor; okumak için kitabın sayfasını aç.</p>' : u.body ? `<p class="ugr">${esc(u.body.length > 280 ? u.body.slice(0, 280) + '…' : u.body)}</p>` : '';
+  else body = `<p class="ugr"><b>${esc(u.name)}</b>${u.body ? ' · ' + esc(u.body.slice(0, 140)) : ''}</p><div class="ugcovers">${(u.items || []).slice(0, 6).map(x => coverEl(x)).join('')}</div>`;
+  const tail = u.kind === 'list' ? `<button class="btn link" type="button" data-ulist="${u.id}">Listeyi aç · ${(u.items || []).length} kitap</button>`
+    : `<button class="pbk" type="button" data-ubook="${u.id}">${coverEl(u)}<div><div class="t">${esc(u.title)}</div><div class="a">${esc(u.author || '')}</div></div></button>`;
+  return `<article class="post ugp"><img class="pa" src="${avURL(w.av || AV_DEFAULT, {})}" alt=""${ua}><div><div class="ph"${ua}><b>${whoName(w)}</b><span>${w.user ? '@' + esc(w.user) + ' · ' : ''}${what}</span></div>${body}${tail}</div></article>`;
+}
+function ugcFind(id) {
+  id = +id;
+  return UGC_FEED.items.find(x => x.id === id) || [...UGC_USER.values()].flatMap(v => v.items).find(x => x.id === id) || (UGB && UGB.items || []).find(x => x.id === id) || (LISTV && LISTV.id === id ? LISTV : null);
+}
+function openUgcBook(u) {
+  const mineB = books.find(x => workKey(x) === u.work || (u.isbn && x.isbn === u.isbn));
+  if (mineB) return openBook(mineB.id);
+  return openFoundBook({title: u.title, author: u.author, cover: u.cover, isbn: u.isbn, src: 'ugc'});
+}
+document.addEventListener('click', e => {
+  const ub = e.target.closest('[data-ubook]'); if (ub) { const u = ugcFind(ub.dataset.ubook); if (u) openUgcBook(u); return; }
+  const ul = e.target.closest('[data-ulist]'); if (ul) return openList(+ul.dataset.ulist);
+});
+
+// book page: reviews and quotes
+let UGB = null;
+async function ugcBook(b, key) {
+  const work = workKey(b); if (!work) return;
+  const own = books.find(x => workKey(x) === work);
+  UGB = {key, work, b: {isbn: String(b.isbn || '').replace(/[^0-9Xx]/g, ''), title: b.title, author: b.author || '', cover: okUrl(b.cover) && !b.coverLocal ? b.cover : (own && okUrl(own.cover) && !own.coverLocal ? own.cover : '')}, items: null, form: null, reveal: new Set(), rating: 0};
+  ugcBookDraw();
+  try { const j = await ugcFetch('book', {work}); if (!UGB || UGB.key !== key) return; UGB.items = j.items; }
+  catch (e) { if (UGB && UGB.key === key) { UGB.items = []; UGB.err = true; } }
+  ugcBookDraw();
+}
+function ugcBookDraw() {
+  const box = $('bkUgc'); if (!box || !UGB || bookNow !== UGB.key) return;
+  if (!UGB.items) { box.innerHTML = `<h3 class="psec">Okur incelemeleri</h3>${skel('rows', 2)}`; return; }
+  const rv = UGB.items.filter(x => x.kind === 'review'), qt = UGB.items.filter(x => x.kind === 'quote'), my = rv.find(x => me && x.uid === me.uid);
+  const own = books.find(x => workKey(x) === UGB.work);
+  if (UGB.form === 'rv' && !UGB.rating) UGB.rating = (my && my.rating) || (own && +own.rating) || 0;
+  const avg = rv.filter(x => x.rating), avgS = avg.length ? (avg.reduce((n, x) => n + x.rating, 0) / avg.length).toFixed(1).replace('.', ',') : '';
+  let h = `<h3 class="psec">Okur incelemeleri${rv.length ? ` <span class="muted" style="font-size:14px">· ${rv.length}${avgS ? ` · ★ ${avgS}` : ''}</span>` : ''}</h3>`;
+  h += UGB.form === 'rv' ? `<div class="pcard ugf"><div class="rstars" role="group" aria-label="Puan">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-rs="${n}" aria-pressed="${n <= UGB.rating}">★</button>`).join('')}</div>
+      <textarea id="ugText" rows="5" maxlength="3000" placeholder="Bu kitap hakkında ne düşünüyorsun?">${esc(my ? my.body : '')}</textarea>
+      <label class="chk"><input type="checkbox" id="ugSp"${my && my.spoiler ? ' checked' : ''}> Sürprizbozan (spoiler) içeriyor</label>
+      <p class="muted" style="font-size:12px;margin:6px 0">İncelemeler herkese açıktır; adın ve avatarınla görünür.</p>
+      <div class="prow"><button class="btn primary" type="button" data-ug="rvsave">${my ? 'Güncelle' : 'Paylaş'}</button><button class="btn" type="button" data-ug="cancel">Vazgeç</button>${my ? `<button class="btn danger" type="button" data-ug="del" data-id="${my.id}">Sil</button>` : ''}</div></div>`
+    : `<button class="btn" type="button" data-ug="rv">${my ? 'İncelemeni düzenle' : 'İnceleme yaz'}</button>`;
+  h += rv.length ? `<ul class="ugl">${rv.map(reviewHTML).join('')}</ul>` : '<p class="muted">Henüz inceleme yok. İlk sen yaz!</p>';
+  h += `<h3 class="psec">Alıntılar${qt.length ? ` <span class="muted" style="font-size:14px">· ${qt.length}</span>` : ''}</h3>`;
+  h += UGB.form === 'qt' ? `<div class="pcard ugf"><textarea id="ugQ" rows="4" maxlength="600" placeholder="Kitaptan sevdiğin bir cümle…"></textarea><label class="f" style="margin-top:8px">Sayfa (isteğe bağlı)<input id="ugP" type="number" inputmode="numeric" min="0" max="5000"></label><div class="prow"><button class="btn primary" type="button" data-ug="qtsave">Paylaş</button><button class="btn" type="button" data-ug="cancel">Vazgeç</button></div></div>`
+    : `<button class="btn" type="button" data-ug="qt">Alıntı ekle</button>`;
+  h += qt.length ? `<ul class="ugl">${qt.map(quoteHTML).join('')}</ul>` : '<p class="muted">Henüz alıntı yok.</p>';
+  if (UGB.err) h += '<p class="muted" style="font-size:12px">İncelemelere şu an ulaşılamadı.</p>';
+  box.innerHTML = h;
+}
+function reviewHTML(x) {
+  const w = x.who || {}, mine = me && x.uid === me.uid, on = UGC_VOTED.has(x.id), hide = x.spoiler && !UGB.reveal.has(x.id) && !mine, ua = mine ? '' : ` data-user="${esc(x.uid)}"`;
+  return `<li class="ugi"><img class="uav" src="${avURL(w.av || AV_DEFAULT, {})}" alt=""${ua}><div class="ugb"><div class="ugh"><b${ua}>${whoName(w)}</b>${x.rating ? `<span class="stars">${'★'.repeat(x.rating)}</span>` : ''}<span class="muted">${dateTR(x.up || x.at)}</span></div>
+    ${hide ? `<button class="spoil" type="button" data-ug="reveal" data-id="${x.id}">Sürprizbozan içeriyor · göstermek için dokun</button>` : x.body ? `<p>${esc(x.body)}</p>` : ''}
+    <div class="uga">${mine ? `<span class="muted">${x.votes ? `${x.votes} kişi faydalı buldu` : 'Senin incelemen'}</span>` : `<button class="ugv${on ? ' on' : ''}" type="button" data-ug="vote" data-id="${x.id}" aria-pressed="${on}">👍 Faydalı${x.votes ? ' · ' + x.votes : ''}</button><button class="btn link" type="button" data-ug="rep" data-id="${x.id}">şikâyet</button>`}</div></div></li>`;
+}
+function quoteHTML(x) {
+  const w = x.who || {}, mine = me && x.uid === me.uid, on = UGC_VOTED.has(x.id), ua = mine ? '' : ` data-user="${esc(x.uid)}"`;
+  return `<li class="ugi qt"><div class="ugb"><blockquote class="ugq">${esc(x.body)}</blockquote><div class="ugh"><span class="muted">—</span><b${ua}>${whoName(w)}</b>${x.page ? `<span class="muted">s. ${x.page}</span>` : ''}</div>
+    <div class="uga">${mine ? `<span class="muted">${x.votes ? `❤ ${x.votes}` : ''}</span><button class="btn link" type="button" data-ug="del" data-id="${x.id}">Sil</button>` : `<button class="ugv${on ? ' on' : ''}" type="button" data-ug="vote" data-id="${x.id}" aria-pressed="${on}">❤${x.votes ? ' ' + x.votes : ''}</button><button class="btn link" type="button" data-ug="rep" data-id="${x.id}">şikâyet</button>`}</div></div></li>`;
+}
+async function ugcVote(btn) {
+  const id = +btn.dataset.id, on = UGC_VOTED.has(id); if (!ugcFind(id) || ugcNeedProfile()) return;
+  const all = () => [...UGC_FEED.items, ...[...UGC_USER.values()].flatMap(v => v.items), ...((UGB && UGB.items) || []), ...(LISTV ? [LISTV] : [])].filter(x => x.id === id);
+  const bump = d => { for (const x of new Set(all())) x.votes = Math.max(0, (x.votes || 0) + d); };
+  if (on) UGC_VOTED.delete(id); else UGC_VOTED.add(id);
+  bump(on ? -1 : 1); ugcRedraw();
+  try { await ugcSend({op: on ? 'unvote' : 'vote', id}); } catch (e) { if (on) UGC_VOTED.add(id); else UGC_VOTED.delete(id); bump(on ? 1 : -1); ugcRedraw(); note('<span>Kaydedilemedi.</span>'); }
+}
+function ugcRedraw() { ugcBookDraw(); try { if (!$('ugListOv').hidden) drawList2(); } catch (e) {} try { if (!$('tabFeed').hidden) renderFeed(); } catch (e) {} }
+$('bkBody').addEventListener('click', async e => {
+  const rs = e.target.closest('[data-rs]'); if (rs && UGB) { UGB.rating = +rs.dataset.rs === UGB.rating ? 0 : +rs.dataset.rs; const t = $('ugText') ? $('ugText').value : null, sp = $('ugSp') ? $('ugSp').checked : null; ugcBookDraw(); if (t !== null) { $('ugText').value = t; $('ugSp').checked = sp; } return; }
+  const g = e.target.closest('[data-ug]'); if (!g || !UGB) return;
+  const a = g.dataset.ug;
+  if (a === 'rv' || a === 'qt') { if (ugcNeedProfile()) return; UGB.form = a; UGB.rating = 0; ugcBookDraw(); setTimeout(() => { const f = $(a === 'rv' ? 'ugText' : 'ugQ'); if (f) f.focus(); }, 50); return; }
+  if (a === 'cancel') { UGB.form = null; return ugcBookDraw(); }
+  if (a === 'reveal') { UGB.reveal.add(+g.dataset.id); return ugcBookDraw(); }
+  if (a === 'vote') return ugcVote(g);
+  if (a === 'rep') { const it = ugcFind(g.dataset.id); return openReport(it && it.kind === 'quote' ? 'quote' : 'review', String(g.dataset.id), it && it.kind === 'quote' ? 'Bu alıntı' : 'Bu inceleme'); }
+  if (a === 'del') { if (!clubConfirm('ud' + g.dataset.id)) { g.textContent = 'Silinsin mi?'; return; } g.disabled = true; try { await ugcSend({op: 'del', id: +g.dataset.id}); UGB.form = null; ugcBook(UGB.b, UGB.key); } catch (er) { g.disabled = false; note('<span>Silinemedi.</span>'); } return; }
+  if (a === 'rvsave') {
+    const body = $('ugText').value.trim(); if (!body && !UGB.rating) { note('<span>Bir puan ver ya da birkaç cümle yaz.</span>'); return; }
+    g.disabled = true;
+    try { await ugcSend({op: 'review', work: UGB.work, ...UGB.b, rating: UGB.rating, body, spoiler: $('ugSp').checked}); sfx.sparkle(); UGB.form = null; ugcBook(UGB.b, UGB.key); note('<span>İncelemen paylaşıldı.</span>'); }
+    catch (er) { g.disabled = false; note(`<span>${esc(er.message || 'Paylaşılamadı')}</span>`); }
+    return;
+  }
+  if (a === 'qtsave') {
+    const body = $('ugQ').value.trim(); if (body.length < 2) return;
+    g.disabled = true;
+    try { await ugcSend({op: 'quote', work: UGB.work, ...UGB.b, body, page: +$('ugP').value || 0}); sfx.sparkle(); UGB.form = null; ugcBook(UGB.b, UGB.key); note('<span>Alıntın paylaşıldı.</span>'); }
+    catch (er) { g.disabled = false; note(`<span>${esc(er.message || 'Paylaşılamadı')}</span>`); }
+  }
+});
+
+// profile: someone's reviews/quotes (Akış tab) and lists (Listeler tab) are filled in when the tab appears
+async function ugcUserItems(uid) {
+  const c = UGC_USER.get(uid); if (c && Date.now() - c.at < 60e3) return c.items;
+  const j = await ugcFetch('user', {uid}); UGC_USER.set(uid, {at: Date.now(), items: j.items}); return j.items;
+}
+async function ugcFillUser(el) {
+  el.dataset.filled = '1';
+  try { const items = (await ugcUserItems(el.dataset.ugcu)).filter(x => x.kind !== 'list').slice(0, 20); if (items.length) { el.innerHTML = `<p class="fday">İncelemeler ve alıntılar</p>${items.map(ugcPostHTML).join('')}`; hydrate(el); } } catch (e) {}
+}
+async function ugcFillLists(el) {
+  el.dataset.filled = '1';
+  const mine = !!el.dataset.mine;
+  el.innerHTML = skel('rows', 2);
+  let items = []; try { items = (await ugcUserItems(el.dataset.ulists)).filter(x => x.kind === 'list'); } catch (e) { el.innerHTML = '<p class="muted">Listelere şu an ulaşılamadı.</p>'; return; }
+  el.innerHTML = (items.length ? `<ul class="hlist">${items.map(l => `<li class="item" data-ulist="${l.id}"><div class="lcov">${(l.items || []).slice(0, 3).map(x => coverEl(x)).join('') || '<div class="cv">✦</div>'}</div><div><div class="t">${esc(l.name)}</div><div class="a">${(l.items || []).length} kitap${l.votes ? ` · ❤ ${l.votes}` : ''}</div></div></li>`).join('')}</ul>`
+    : `<p class="muted" style="text-align:center;padding:14px 0">${mine ? 'Henüz bir listen yok. "En sevdiğim gotikler", "Yaz için" gibi listeler yapıp paylaşabilirsin.' : 'Henüz bir listesi yok.'}</p>`)
+    + `<div class="prow" style="margin-top:10px">${mine ? '<button class="btn primary" type="button" data-lnew>Yeni liste</button>' : ''}<button class="btn" type="button" data-lpop>Popüler listeler</button></div>`;
+  hydrate(el);
+}
+new MutationObserver(() => {
+  for (const el of document.querySelectorAll('[data-ugcu]:not([data-filled])')) ugcFillUser(el);
+  for (const el of document.querySelectorAll('[data-ulists]:not([data-filled])')) ugcFillLists(el);
+}).observe(document.body, {childList: true, subtree: true});
+
+// lists: view, like, make and edit
+let LISTV = null, LISTED = null, listPickRes = [], listPickT = 0, listPickSeq = 0;
+async function openList(id) {
+  LISTV = null; LISTED = null; $('ugListOv').hidden = false; $('lBody2').innerHTML = skel('rows', 3); $('lTitle2').textContent = 'Liste';
+  try { const j = await ugcFetch('item', {id}); LISTV = j.items[0] || null; } catch (e) {}
+  if (!LISTV) { $('lBody2').innerHTML = '<p class="muted">Bu liste artık yok.</p>'; return; }
+  drawList2();
+}
+async function openPopular() {
+  LISTV = null; LISTED = null; $('ugListOv').hidden = false; $('lTitle2').textContent = 'Popüler listeler'; $('lBody2').innerHTML = skel('rows', 4);
+  try { const j = await ugcFetch('lists', {}); $('lBody2').innerHTML = j.items.length ? `<ul class="hlist">${j.items.map(l => `<li class="item" data-ulist="${l.id}"><div class="lcov">${(l.items || []).slice(0, 3).map(x => coverEl(x)).join('') || '<div class="cv">✦</div>'}</div><div><div class="t">${esc(l.name)}</div><div class="a">${whoName(l.who)} · ${(l.items || []).length} kitap${l.votes ? ` · ❤ ${l.votes}` : ''}</div></div></li>`).join('')}</ul>` : '<p class="muted">Henüz kimse liste yapmadı. İlk sen yap!</p>'; hydrate($('lBody2')); }
+  catch (e) { $('lBody2').innerHTML = '<p class="muted">Listelere şu an ulaşılamadı.</p>'; }
+}
+function drawList2() {
+  const box = $('lBody2');
+  if (LISTED) {
+    const L = LISTED;
+    $('lTitle2').textContent = L.id ? 'Listeyi düzenle' : 'Yeni liste';
+    box.innerHTML = `<label class="f">Listenin adı<input id="leName" maxlength="60" value="${esc(L.name)}" placeholder="En sevdiğim gotik romanlar"></label>
+      <label class="f">Açıklama (isteğe bağlı)<textarea id="leBody" maxlength="280" rows="2">${esc(L.body)}</textarea></label>
+      <p style="margin:12px 2px 6px;font-weight:800">Kitaplar · ${L.items.length}</p>
+      <ul class="hlist">${L.items.map((x, i) => `<li class="item">${coverEl(x)}<div style="flex:1;min-width:0"><div class="t">${esc(x.title)}</div><div class="a">${esc(x.author || '')}</div></div><button class="x" type="button" data-lrm="${i}" aria-label="Çıkar">×</button></li>`).join('')}</ul>
+      <input type="search" id="leQ" placeholder="Kitap ekle: kitaplığından ya da adıyla ara" autocomplete="off" style="margin-top:8px"><ul class="hlist" id="leRes"></ul>
+      <p class="muted" style="font-size:12px">Listeler herkese açıktır.</p>
+      <div class="prow"><button class="btn primary" type="button" data-l="save">Kaydet</button><button class="btn" type="button" data-l="cancel">Vazgeç</button>${L.id ? '<button class="btn danger" type="button" data-l="del">Sil</button>' : ''}</div>`;
+    hydrate(box); listPickDraw(); return;
+  }
+  const L = LISTV; if (!L) return;
+  const mine = me && L.uid === me.uid, on = UGC_VOTED.has(L.id), w = L.who || {};
+  $('lTitle2').textContent = L.name;
+  box.innerHTML = `<p class="muted" style="margin:0 0 4px"><b${mine ? '' : ` data-user="${esc(L.uid)}"`}>${whoName(w)}</b> · ${L.items.length} kitap · ${dateTR(L.up || L.at)}</p>${L.body ? `<p>${esc(L.body)}</p>` : ''}
+    <div class="lgrid">${L.items.map((x, i) => `<button type="button" class="lgi" data-lbook="${i}">${coverEl(x)}<span>${esc(x.title)}</span></button>`).join('')}</div>
+    <div class="prow" style="margin-top:12px">${mine ? '<button class="btn" type="button" data-l="edit">Düzenle</button>' : `<button class="ugv${on ? ' on' : ''}" type="button" data-l="like" aria-pressed="${on}">❤ Beğen${L.votes ? ' · ' + L.votes : ''}</button><button class="btn link" type="button" data-l="rep">şikâyet</button>`}</div>`;
+  hydrate(box);
+}
+function listPickDraw() {
+  const box = $('leRes'); if (!box || !LISTED) return;
+  const q = fold(($('leQ') || {}).value || ''), have = new Set(LISTED.items.map(x => bkey(x)));
+  const own = (q.length >= 2 ? books.filter(x => fold(x.title + ' ' + x.author).includes(q)) : []).slice(0, 6).map(x => ({title: x.title, author: x.author, cover: x.coverLocal ? '' : x.cover, isbn: x.isbn}));
+  const all = [...own, ...listPickRes.filter(r => !own.some(o => bkey(o) === bkey(r)))].filter(x => !have.has(bkey(x))).slice(0, 10);
+  LISTED.pick = all;
+  box.innerHTML = all.map((r, i) => `<li class="item" data-ladd="${i}">${coverEl(r)}<div><div class="t">${esc(r.title)}</div><div class="a">${esc(r.author || '')}</div></div></li>`).join('');
+  hydrate(box);
+}
+$('lBody2').addEventListener('input', e => {
+  if (e.target.id !== 'leQ') return;
+  listPickRes = []; listPickDraw(); clearTimeout(listPickT); const seq = ++listPickSeq, q = e.target.value.trim();
+  if (fold(q).length < 2) return;
+  listPickT = setTimeout(async () => { const r = await findBooks(q).catch(() => []); if (seq !== listPickSeq) return; listPickRes = r || []; listPickDraw(); }, 450);
+});
+$('lBody2').addEventListener('click', async e => {
+  const lb = e.target.closest('[data-lbook]'); if (lb && LISTV) { const x = LISTV.items[+lb.dataset.lbook]; const mineB = books.find(y => bkey(y) === bkey(x)); return mineB ? openBook(mineB.id) : openFoundBook({...x, src: 'list'}); }
+  const add = e.target.closest('[data-ladd]'); if (add && LISTED) { const r = LISTED.pick[+add.dataset.ladd]; if (r && LISTED.items.length < 60) { LISTED.name = $('leName').value; LISTED.body = $('leBody').value; LISTED.items.push({title: r.title, author: r.author || '', cover: okUrl(r.cover) ? r.cover : '', isbn: String(r.isbn || '')}); $('leQ').value = ''; listPickRes = []; drawList2(); } return; }
+  const rm = e.target.closest('[data-lrm]'); if (rm && LISTED) { LISTED.name = $('leName').value; LISTED.body = $('leBody').value; LISTED.items.splice(+rm.dataset.lrm, 1); return drawList2(); }
+  const k = e.target.closest('[data-l]'); if (!k) return;
+  const a = k.dataset.l;
+  if (a === 'like') return ugcVote(Object.assign(k, {dataset: Object.assign(k.dataset, {id: String(LISTV.id)})}));
+  if (a === 'rep') return openReport('list', String(LISTV.id), `"${LISTV.name}" listesi`);
+  if (a === 'edit') { LISTED = {id: LISTV.id, name: LISTV.name, body: LISTV.body || '', items: LISTV.items.slice()}; return drawList2(); }
+  if (a === 'cancel') { if (LISTED && LISTED.id && LISTV) { LISTED = null; return drawList2(); } $('ugListOv').hidden = true; LISTED = null; return; }
+  if (a === 'save') {
+    const name = $('leName').value.trim().slice(0, 60); if (!name) { $('leName').focus(); return; }
+    k.disabled = true;
+    try { const j = await ugcSend({op: 'list', id: LISTED.id || 0, name, body: $('leBody').value.trim().slice(0, 280), items: LISTED.items}); sfx.sparkle(); const id = LISTED.id || j.id; LISTED = null; refreshListTabs(); openList(id); }
+    catch (er) { k.disabled = false; note(`<span>${esc(er.message || 'Kaydedilemedi')}</span>`); }
+    return;
+  }
+  if (a === 'del') { if (!clubConfirm('ld' + LISTED.id)) { k.textContent = 'Silinsin mi?'; return; } try { await ugcSend({op: 'del', id: LISTED.id}); LISTED = null; LISTV = null; $('ugListOv').hidden = true; refreshListTabs(); } catch (er) { note('<span>Silinemedi.</span>'); } }
+});
+function refreshListTabs() { for (const el of document.querySelectorAll('[data-ulists]')) { delete el.dataset.filled; } UGC_USER.clear(); for (const el of document.querySelectorAll('[data-ulists]')) ugcFillLists(el); }
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-lnew]')) { if (ugcNeedProfile()) return; LISTV = null; LISTED = {id: 0, name: '', body: '', items: []}; $('ugListOv').hidden = false; drawList2(); setTimeout(() => $('leName') && $('leName').focus(), 50); return; }
+  if (e.target.closest('[data-lpop]')) return openPopular();
+});
+$('lX2').onclick = () => { $('ugListOv').hidden = true; LISTED = null; };
+
+// --- "Bitigapp Yılın": the year in reading, as a card in Akış in December–mid January and a shareable picture ---
+function wrapYear() { const d = new Date(); return d.getMonth() === 0 && d.getDate() <= 15 ? d.getFullYear() - 1 : d.getFullYear(); }
+function wrapSeason() { const d = new Date(); return d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 15); }
+function wrapData(yr) {
+  yr = String(yr);
+  const read = books.filter(b => b.status === 'okundu' && String(b.finishedAt || '').startsWith(yr));
+  const g = gameLoad(), days = Object.entries(g.days || {}).filter(([d]) => d.startsWith(yr));
+  const mins = days.reduce((n, [, v]) => n + (+v.m || 0), 0), readDays = days.filter(([, v]) => (+v.m || 0) > 0).length;
+  const cnt = (arr, f) => { const m = new Map(); for (const x of arr) for (const k of [].concat(f(x)).filter(Boolean)) m.set(k, (m.get(k) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1]); };
+  const genres = cnt(read, b => normGenre(b.genre)), authors = cnt(read, b => String(b.author || '').split(/\s*[,;&]\s*/));
+  const months = Array.from({length: 12}, (_, i) => read.filter(b => String(b.finishedAt).slice(5, 7) === String(i + 1).padStart(2, '0')).length);
+  const bm = months.indexOf(Math.max(...months));
+  const fav = [...read].filter(b => +b.rating > 0).sort((a, b) => b.rating - a.rating || String(b.finishedAt).localeCompare(String(a.finishedAt)))[0];
+  const thick = [...read].filter(b => +b.pages > 0).sort((a, b) => b.pages - a.pages)[0];
+  // longest run of reading days inside the year
+  let run = 0, best = 0, prev = '';
+  for (const [d] of days.filter(([, v]) => (+v.m || 0) > 0 || v.f).sort()) { run = prev && dayAdd(prev, 1) === d ? run + 1 : 1; best = Math.max(best, run); prev = d; }
+  const added = books.filter(b => String(b.addedAt || '').startsWith(yr)).length;
+  return {yr, n: read.length, pages: read.reduce((x, b) => x + (+b.pages || 0), 0), mins, readDays, genre: genres[0], genres: genres.slice(0, 3), author: authors[0] && authors[0][1] > 1 ? authors[0] : null,
+    month: months[bm] ? MONTHS[bm] : '', monthN: months[bm], months, fav, thick, best, added, pets: (g.pets || []).length};
+}
+function wrapCardHTML() {
+  if (!wrapSeason()) return '';
+  const w = wrapData(wrapYear()); if (!w.n && w.mins < 30) return '';
+  return `<button class="wrapcard" type="button" data-wrap><span class="wk">✦ Bitigapp</span><b>${w.yr} Yılın</b><span>${w.n} kitap${w.pages ? ` · ${w.pages.toLocaleString('tr-TR')} sayfa` : ''} · Özetini gör</span></button>`;
+}
+function openWrap(yr) {
+  const w = wrapData(yr || wrapYear()), hrs = w.mins >= 60 ? `${Math.floor(w.mins / 60)} saat${w.mins % 60 ? ' ' + (w.mins % 60) + ' dk' : ''}` : `${w.mins} dk`;
+  const max = Math.max(1, ...w.months);
+  const slide = (k, big, txt) => `<div class="wslide"><span class="wk">${k}</span><b>${big}</b>${txt ? `<p>${txt}</p>` : ''}</div>`;
+  let h = `<div class="wslide whero"><span class="wk">✦ Bitigapp</span><b>${w.yr}<br>Yılın</b><p>${esc(avLoad() && avLoad().name || 'Okur')}, işte bu yılın kitapları.</p></div>`;
+  h += slide('Bitirdiğin kitaplar', w.n, w.n ? `Toplam <b>${w.pages.toLocaleString('tr-TR')}</b> sayfa çevirdin.` : 'Bu yıl henüz bir kitap bitirmedin; ama daha vakit var!');
+  if (w.mins) h += slide('Bitigapp\'le okuduğun süre', hrs, `${w.readDays} farklı günde okudun${w.best > 1 ? `; en uzun serin <b>${w.best} gün</b>` : ''}.`);
+  if (w.n) h += `<div class="wslide"><span class="wk">Ay ay</span><div class="wbars">${w.months.map((n, i) => `<div><i style="height:${Math.round(n / max * 100)}%"></i><span>${MONTHS[i].slice(0, 3)}</span></div>`).join('')}</div>${w.month ? `<p>En çok <b>${w.month}</b> ayında okudun (${w.monthN} kitap).</p>` : ''}</div>`;
+  if (w.genre) h += slide('En sevdiğin tür', esc(w.genre[0]), w.genres.length > 1 ? `Ardından ${w.genres.slice(1).map(x => esc(x[0])).join(' ve ')} geliyor.` : '');
+  if (w.author) h += slide('Yılın yazarı', esc(w.author[0]), `Ondan ${w.author[1]} kitap okudun.`);
+  if (w.fav) h += slide('Yılın kitabın', esc(w.fav.title), `${'★'.repeat(+w.fav.rating)}${w.fav.author ? ' · ' + esc(w.fav.author) : ''}`);
+  if (w.thick) h += slide('En kalın kitap', `${w.thick.pages} sayfa`, esc(w.thick.title));
+  if (w.added) h += slide('Kitaplığına eklenen', w.added, 'yeni kitap bu yıl rafına girdi.');
+  h += `<div class="prow" style="justify-content:center;margin:16px 0 6px"><button class="btn primary" type="button" id="wShare2">Görsel olarak paylaş</button></div><p class="muted" style="text-align:center;font-size:12px">Görsel telefonunda oluşturulur; notların ve nereden aldığın gibi bilgiler görsele girmez.</p>`;
+  $('wrapBody').innerHTML = h; $('wrapOv').hidden = false; $('wrapOv').querySelector('.sheet').scrollTop = 0;
+  $('wShare2').onclick = () => wrapShare(w);
+}
+async function wrapShare(w) {
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const bg = v('--bg') || '#fbf5ef', paper = v('--paper') || '#fff', ink = v('--ink') || '#40353f', mute = v('--mute') || '#857884', acc = v('--roseD') || '#d4838f', acc2 = v('--lavD') || '#9a8ad0';
+  const gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, bg); gr.addColorStop(1, paper); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  x.globalAlpha = .18; x.fillStyle = acc; x.beginPath(); x.arc(W - 80, 260, 300, 0, 7); x.fill(); x.fillStyle = acc2; x.beginPath(); x.arc(60, H - 220, 340, 0, 7); x.fill(); x.globalAlpha = 1;
+  const ff = getComputedStyle(document.body).fontFamily || 'system-ui, sans-serif', font = (wt, sz) => `${wt} ${sz}px ${ff}`;
+  const txt = (t, y, sz, col, wt = 800, al = 'left') => { x.font = font(wt, sz); x.fillStyle = col; x.textAlign = al; x.fillText(t, al === 'center' ? W / 2 : 96, y); };
+  const fit = (t, sz, maxW) => { x.font = font(800, sz); while (x.measureText(t).width > maxW && sz > 30) { sz -= 4; x.font = font(800, sz); } return sz; };
+  txt('✦ BİTİGAPP', 170, 40, acc, 800); txt(`${w.yr} Yılım`, 300, 120, ink, 900);
+  const nm = (avLoad() && avLoad().name) || ''; if (nm) txt(nm, 370, 44, mute, 600);
+  const rows = [];
+  const stat = (big, small) => rows.push([big, small]);
+  const drawRows = () => { let y = Math.max(540, Math.round((420 + H - 200) / 2 - rows.length * 232 / 2) + 120); for (const [big, small] of rows) { x.fillStyle = paper; x.globalAlpha = .85; x.beginPath(); x.roundRect(72, y - 120, W - 144, 196, 36); x.fill(); x.globalAlpha = 1; txt(big, y, fit(big, 92, W - 220), ink, 900); txt(small, y + 52, 38, mute, 600); y += 232; } };
+  stat(String(w.n), 'kitap bitirdim');
+  if (w.pages) stat(w.pages.toLocaleString('tr-TR'), 'sayfa okudum');
+  if (w.mins >= 60) stat(`${Math.round(w.mins / 60)} saat`, `${w.readDays} günde, Bitigapp'le`);
+  if (w.genre) stat(w.genre[0], 'en sevdiğim tür');
+  if (w.fav) stat(w.fav.title.length > 34 ? w.fav.title.slice(0, 33) + '…' : w.fav.title, 'yılın kitabı ' + '★'.repeat(+w.fav.rating));
+  else if (w.author) stat(w.author[0], 'yılın yazarı');
+  if (w.best > 2 && rows.length < 6) stat(`${w.best} gün`, 'en uzun okuma serim');
+  drawRows();
+  txt('bitigapp.com', H - 110, 40, mute, 700, 'center');
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const file = new File([blob], `bitigapp-${w.yr}.png`, {type: 'image/png'});
+  try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: `${w.yr} Bitigapp Yılım`}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+document.addEventListener('click', e => { const t = e.target.closest('[data-wrap]'); if (t) openWrap(+t.dataset.wrap || 0); });
+$('wrX').onclick = () => { $('wrapOv').hidden = true; };
+
+
 
 // --- notification centre: everything that waits for you, in one place ---
 function notifData() {
@@ -5254,6 +5607,7 @@ $('delAcct').onclick = async () => {
     if (LIB !== uid) await leaveLib(false).catch(() => {});
     if (libMine) await FB.deleteDoc(FB.doc(fbDb, 'libs', uid)).catch(() => {});
     await FB.deleteDoc(FB.doc(fbDb, 'libjoin', uid)).catch(() => {});
+    await ugcSend({op: 'wipe'}).catch(() => {});
     await socDisable(true).catch(() => {});
     for (const name of ['books', 'wishes', 'covers']) {
       const s = await FB.getDocs(FB.collection(fbDb, 'users', uid, name));

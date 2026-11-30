@@ -25,7 +25,7 @@ function cors(req) {
   return {
     'Access-Control-Allow-Origin': ALLOWED.includes(o) ? o : ALLOWED[0],
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Access-Control-Max-Age': '86400',
     'Vary': 'Origin',
   };
@@ -290,10 +290,126 @@ async function report(req, env) {
   return json(req, {ok: true});
 }
 
+// --- signed-in user from a Firebase ID token (RS256, Google's public keys) ---
+const FB_PROJECT = 'kitapligim-80e6a';
+let jwkCache = {at: 0, keys: null};
+const b64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+async function fbUser(req) {
+  const h = req.headers.get('Authorization') || '', tok = h.startsWith('Bearer ') ? h.slice(7) : '';
+  const parts = tok.split('.'); if (parts.length !== 3) return null;
+  try {
+    const head = JSON.parse(new TextDecoder().decode(b64u(parts[0]))), body = JSON.parse(new TextDecoder().decode(b64u(parts[1])));
+    if (head.alg !== 'RS256' || body.aud !== FB_PROJECT || body.iss !== 'https://securetoken.google.com/' + FB_PROJECT) return null;
+    const now = Date.now() / 1000; if (!(body.exp > now) || !(body.iat < now + 300) || !body.sub || body.email_verified !== true) return null;
+    if (!jwkCache.keys || Date.now() - jwkCache.at > 3600e3) {
+      const r = await fetch('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com');
+      jwkCache = {at: Date.now(), keys: (await r.json()).keys || []};
+    }
+    const jwk = jwkCache.keys.find(k => k.kid === head.kid); if (!jwk) return null;
+    const key = await crypto.subtle.importKey('jwk', jwk, {name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256'}, false, ['verify']);
+    const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(parts[2]), new TextEncoder().encode(parts[0] + '.' + parts[1]));
+    return ok ? {uid: body.sub} : null;
+  } catch (e) { return null; }
+}
+
+// --- public reader content: reviews (one per book per person), quotes, lists; helpful votes / likes ---
+const UGC_DAY = 200, UGC_ROW = 'id, kind, uid, work, isbn, title, author, cover, rating, page, spoiler, name, body, items, who, votes, at, up';
+const ugcOut = r => { let who = {}, items = []; try { who = JSON.parse(r.who || '{}'); } catch (e) {} try { items = r.items ? JSON.parse(r.items) : []; } catch (e) {} return {...r, who, items}; };
+const okCover = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]{1,400}$/.test(u) ? u : '';
+async function ugcGet(req, env, url) {
+  const q = url.searchParams, rows = sql => env.DB.prepare(sql);
+  const mine = q.get('me') || '';
+  let list = [];
+  if (url.pathname === '/ugc/book') {
+    const work = clean(q.get('work'), 200); if (!work) return json(req, {ok: false});
+    const [rv, qt] = await Promise.all([
+      rows(`SELECT ${UGC_ROW} FROM ugc WHERE kind = 'review' AND work = ? ORDER BY votes DESC, at DESC LIMIT 40`).bind(work).all(),
+      rows(`SELECT ${UGC_ROW} FROM ugc WHERE kind = 'quote' AND work = ? ORDER BY votes DESC, at DESC LIMIT 40`).bind(work).all()]);
+    list = [...rv.results, ...qt.results];
+  } else if (url.pathname === '/ugc/user') {
+    const uid = clean(q.get('uid'), 64); if (!uid) return json(req, {ok: false});
+    list = (await rows(`SELECT ${UGC_ROW} FROM ugc WHERE uid = ? ORDER BY at DESC LIMIT 120`).bind(uid).all()).results;
+  } else if (url.pathname === '/ugc/feed') {
+    const uids = String(q.get('uids') || '').split(',').map(x => clean(x, 64)).filter(Boolean).slice(0, 80);
+    const since = +q.get('since') || 0; if (!uids.length) return json(req, {ok: true, items: []});
+    list = (await rows(`SELECT ${UGC_ROW} FROM ugc WHERE uid IN (${uids.map(() => '?').join(',')}) AND at > ? ORDER BY at DESC LIMIT 120`).bind(...uids, since).all()).results;
+  } else if (url.pathname === '/ugc/lists') {
+    list = (await rows(`SELECT ${UGC_ROW} FROM ugc WHERE kind = 'list' ORDER BY votes DESC, up DESC LIMIT 40`).all()).results;
+  } else if (url.pathname === '/ugc/item') {
+    const id = +q.get('id'); list = (await rows(`SELECT ${UGC_ROW} FROM ugc WHERE id = ?`).bind(id).all()).results;
+  } else return json(req, {ok: false, error: 'Bilinmeyen istek'});
+  let voted = [];
+  if (mine && list.length) voted = (await rows(`SELECT id FROM ugc_vote WHERE uid = ? AND id IN (${list.map(() => '?').join(',')})`).bind(clean(mine, 64), ...list.map(r => r.id)).all()).results.map(r => r.id);
+  return json(req, {ok: true, items: list.map(ugcOut), voted});
+}
+async function ugcPost(req, env) {
+  const u = await fbUser(req); if (!u) return json(req, {ok: false, error: 'Oturum doğrulanamadı', auth: false});
+  const raw = await req.text(); if (raw.length > 30000) return json(req, {ok: false, error: 'Çok uzun'});
+  let b; try { b = JSON.parse(raw); } catch (e) { return json(req, {ok: false, error: 'Geçersiz veri'}); }
+  const day = new Date().toISOString().slice(0, 10), lk = 'u:' + u.uid;
+  const used = await env.DB.prepare('SELECT n FROM ailimit WHERE day = ? AND k = ?').bind(day, lk).first();
+  if (used && used.n >= UGC_DAY) return json(req, {ok: false, error: 'Bugünlük sınıra ulaştın'});
+  await env.DB.prepare('INSERT INTO ailimit (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1').bind(day, lk).run();
+  const who = JSON.stringify({name: clean(b.who && b.who.name, 30), user: clean(b.who && b.who.user, 24), av: b.who && typeof b.who.av === 'object' ? b.who.av : null}).slice(0, 1500);
+  const now = Date.now(), op = String(b.op || '');
+  const book = {work: clean(b.work, 200), isbn: clean(b.isbn, 20).replace(/[^0-9Xx]/g, ''), title: clean(b.title, 200), author: clean(b.author, 200), cover: okCover(b.cover)};
+  if (op === 'review') {
+    const body = String(b.body || '').replace(/\u0000/g, '').trim().slice(0, 3000), rating = Math.max(0, Math.min(5, Math.round(+b.rating || 0)));
+    if (!book.work || !book.title || (!body && !rating)) return json(req, {ok: false, error: 'Eksik bilgi'});
+    await env.DB.prepare(`INSERT INTO ugc (kind, uid, work, isbn, title, author, cover, rating, spoiler, body, who, at, up) VALUES ('review', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(uid, work) WHERE kind = 'review' DO UPDATE SET rating = excluded.rating, spoiler = excluded.spoiler, body = excluded.body, who = excluded.who, cover = excluded.cover, up = excluded.up`)
+      .bind(u.uid, book.work, book.isbn, book.title, book.author, book.cover, rating, b.spoiler ? 1 : 0, body, who, now, now).run();
+    return json(req, {ok: true});
+  }
+  if (op === 'quote') {
+    const body = String(b.body || '').replace(/\u0000/g, '').trim().slice(0, 600), page = Math.max(0, Math.min(5000, Math.round(+b.page || 0)));
+    if (!book.work || !book.title || body.length < 2) return json(req, {ok: false, error: 'Eksik bilgi'});
+    const r = await env.DB.prepare(`INSERT INTO ugc (kind, uid, work, isbn, title, author, cover, page, body, who, at, up) VALUES ('quote', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(u.uid, book.work, book.isbn, book.title, book.author, book.cover, page, body, who, now, now).run();
+    return json(req, {ok: true, id: r.meta && r.meta.last_row_id});
+  }
+  if (op === 'list') {
+    const name = clean(b.name, 60), body = String(b.body || '').replace(/\u0000/g, '').trim().slice(0, 280);
+    const items = (Array.isArray(b.items) ? b.items : []).slice(0, 60).map(x => ({title: clean(x && x.title, 200), author: clean(x && x.author, 200), cover: okCover(x && x.cover), isbn: clean(x && x.isbn, 20)})).filter(x => x.title);
+    if (!name) return json(req, {ok: false, error: 'Listenin adı gerekli'});
+    const id = +b.id || 0;
+    if (id) {
+      const r = await env.DB.prepare(`UPDATE ugc SET name = ?, body = ?, items = ?, who = ?, up = ? WHERE id = ? AND uid = ? AND kind = 'list'`).bind(name, body, JSON.stringify(items), who, now, id, u.uid).run();
+      return json(req, {ok: !!(r.meta && r.meta.changes), id});
+    }
+    const cnt = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ugc WHERE uid = ? AND kind = 'list'`).bind(u.uid).first();
+    if (cnt && cnt.n >= 50) return json(req, {ok: false, error: 'En fazla 50 liste'});
+    const r = await env.DB.prepare(`INSERT INTO ugc (kind, uid, name, body, items, who, at, up) VALUES ('list', ?, ?, ?, ?, ?, ?, ?)`).bind(u.uid, name, body, JSON.stringify(items), who, now, now).run();
+    return json(req, {ok: true, id: r.meta && r.meta.last_row_id});
+  }
+  if (op === 'del') {
+    const id = +b.id || 0;
+    await env.DB.batch([env.DB.prepare('DELETE FROM ugc WHERE id = ? AND uid = ?').bind(id, u.uid), env.DB.prepare('DELETE FROM ugc_vote WHERE id = ? AND NOT EXISTS (SELECT 1 FROM ugc WHERE id = ?)').bind(id, id)]);
+    return json(req, {ok: true});
+  }
+  if (op === 'vote' || op === 'unvote') {
+    const id = +b.id || 0, it = await env.DB.prepare('SELECT uid FROM ugc WHERE id = ?').bind(id).first();
+    if (!it || it.uid === u.uid) return json(req, {ok: false});
+    if (op === 'vote') {
+      const r = await env.DB.prepare('INSERT OR IGNORE INTO ugc_vote (id, uid, at) VALUES (?, ?, ?)').bind(id, u.uid, now).run();
+      if (r.meta && r.meta.changes) await env.DB.prepare('UPDATE ugc SET votes = votes + 1 WHERE id = ?').bind(id).run();
+    } else {
+      const r = await env.DB.prepare('DELETE FROM ugc_vote WHERE id = ? AND uid = ?').bind(id, u.uid).run();
+      if (r.meta && r.meta.changes) await env.DB.prepare('UPDATE ugc SET votes = MAX(0, votes - 1) WHERE id = ?').bind(id).run();
+    }
+    return json(req, {ok: true});
+  }
+  if (op === 'wipe') { // account deleted: remove everything this person wrote
+    await env.DB.batch([env.DB.prepare('DELETE FROM ugc_vote WHERE uid = ?').bind(u.uid), env.DB.prepare('DELETE FROM ugc_vote WHERE id IN (SELECT id FROM ugc WHERE uid = ?)').bind(u.uid), env.DB.prepare('DELETE FROM ugc WHERE uid = ?').bind(u.uid)]);
+    return json(req, {ok: true});
+  }
+  return json(req, {ok: false, error: 'Bilinmeyen işlem'});
+}
+
 async function handle(req, env) {
   if (req.method === 'OPTIONS') return new Response(null, {headers: cors(req)});
   const url = new URL(req.url);
-  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 19, r2: !!env.COVERS});
+  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 20, r2: !!env.COVERS});
   // writes only from the app's own page
   if (req.method === 'POST' && !ALLOWED.includes(req.headers.get('Origin') || '')) return json(req, {ok: false, error: 'İzin yok'});
   if (url.pathname === '/cover') return cover(req, env, url);
@@ -301,6 +417,8 @@ async function handle(req, env) {
   if (url.pathname === '/desc' && req.method === 'GET') return desc(req, env, url);
   if (url.pathname === '/genre' && req.method === 'GET') return genre(req, env, url);
   if (url.pathname === '/report' && req.method === 'POST') return report(req, env);
+  if (url.pathname.startsWith('/ugc/') && req.method === 'GET') return ugcGet(req, env, url);
+  if (url.pathname === '/ugc' && req.method === 'POST') return ugcPost(req, env);
   if (url.pathname === '/read' && req.method === 'POST') return readCoverAI(req, env);
   if (url.pathname === '/pick' && req.method === 'POST') {
     const {b, err} = await readBody(req); if (err) return json(req, {ok: false, error: err});
