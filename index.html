@@ -1509,12 +1509,12 @@ function genreFillSoon() { clearTimeout(gfTimer); gfTimer = setTimeout(genreFill
 async function guessGenre(b) {
   const qs = new URLSearchParams({isbn: String(b.isbn || '').replace(/[^0-9Xx]/g, ''), t: b.title || '', a: b.author || '', gl: GENRES.filter(g => g[0] !== 'Diğer').map(g => g[0]).join('|')});
   const get = async extra => { try { const r = await fetch(WORKER + '/genre?' + qs + extra); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-  const j = await get(''); if (!j || !j.ok) return '';
+  // the AI sees the title, author and Google's (often noisy) categories and picks from our list; categories are the fallback
+  const j = await get('&ai=1'); if (!j || !j.ok) return '';
+  const ai = j.ai ? normGenre(j.ai) : ''; if (ai && ai !== 'Diğer') return ai;
   const maps = (j.cats || []).map(c => ({c: String(c).trim(), n: normGenre(c)})).filter(x => x.n && x.n !== 'Diğer');
-  const strong = maps.find(x => !GENERIC_CAT.test(x.c)); if (strong) return strong.n;
-  const k = j.ai ? j : await get('&ai=1');
-  const ai = k && k.ai ? normGenre(k.ai) : ''; if (ai && ai !== 'Diğer') return ai;
-  return maps[0] ? maps[0].n : '';
+  const strong = maps.find(x => !GENERIC_CAT.test(x.c));
+  return strong ? strong.n : maps[0] ? maps[0].n : '';
 }
 async function genreFill() {
   if (gfRun || !navigator.onLine) return; gfRun = true;

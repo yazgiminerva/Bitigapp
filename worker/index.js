@@ -262,7 +262,7 @@ async function genre(req, env, url) {
   }
   if (wantAI && !cache.ai && gl.length && t && env.AI) {
     if (await bump('genre-ai') < GENRE_AI_DAY) {
-      const prompt = `Kitap: "${t}"${a ? ' — ' + a : ''}.\nBu kitabın türü aşağıdakilerden hangisi? Yalnızca listedeki adı aynen yaz, başka hiçbir şey yazma.\n${gl.join(', ')}`;
+      const prompt = `Kitap: "${t}"${a ? ' — ' + a : ''}.${cache.cats && cache.cats.length ? `\nGoogle Books kategorileri (bazen hatalı olabilir): ${cache.cats.join(', ')}.` : ''}\nBu kitabın türü aşağıdakilerden hangisi? Kitabı tanıyorsan bilgine göre seç. Yalnızca listedeki adı aynen yaz, başka hiçbir şey yazma.\n${gl.join(', ')}`;
       try {
         const out = await env.AI.run(READ_MODEL, {messages: [{role: 'user', content: prompt}], max_tokens: 20, temperature: 0, chat_template_kwargs: {enable_thinking: false}});
         const txt = String((out && (out.response ?? (out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content))) || '').trim().replace(/[.\s"'*]+$/, '').replace(/^["'*\s]+/, '');
@@ -277,7 +277,7 @@ async function genre(req, env, url) {
 async function handle(req, env) {
   if (req.method === 'OPTIONS') return new Response(null, {headers: cors(req)});
   const url = new URL(req.url);
-  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 17, r2: !!env.COVERS});
+  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 18, r2: !!env.COVERS});
   // writes only from the app's own page
   if (req.method === 'POST' && !ALLOWED.includes(req.headers.get('Origin') || '')) return json(req, {ok: false, error: 'İzin yok'});
   if (url.pathname === '/cover') return cover(req, env, url);
