@@ -274,16 +274,33 @@ async function genre(req, env, url) {
   return json(req, {ok: true, cats: cache.cats || [], ai: cache.ai || ''}, cache.ai || (cache.cats && cache.cats.length) ? {'Cache-Control': 'public, max-age=86400'} : {});
 }
 
+// --- reports: a profile, club or chat message flagged by a user; kept for the owner to review ---
+const REPORT_IP = 30, REPORT_KINDS = ['profile', 'club', 'clubmsg', 'review', 'quote', 'list'];
+async function report(req, env) {
+  const raw = await req.text(); if (raw.length > 4000) return json(req, {ok: false, error: 'Çok uzun'});
+  let b; try { b = JSON.parse(raw); } catch (e) { return json(req, {ok: false, error: 'Geçersiz veri'}); }
+  const kind = String(b.kind || ''), target = clean(b.target, 200), reason = clean(b.reason, 60), note = clean(b.note, 400), by = clean(b.by, 64);
+  if (!REPORT_KINDS.includes(kind) || !target || !reason) return json(req, {ok: false, error: 'Eksik bilgi'});
+  const day = new Date().toISOString().slice(0, 10), ip = await sha(day + '|' + (req.headers.get('CF-Connecting-IP') || 'x') + '|report');
+  const u = await env.DB.prepare('SELECT n FROM ailimit WHERE day = ? AND k = ?').bind(day, 'r:' + ip).first();
+  if (u && u.n >= REPORT_IP) return json(req, {ok: false, error: 'Bugün çok fazla bildirim gönderdin'});
+  await env.DB.batch([
+    env.DB.prepare('INSERT INTO ailimit (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1').bind(day, 'r:' + ip),
+    env.DB.prepare('INSERT INTO reports (at, kind, target, reason, note, by, ip) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(Date.now(), kind, target, reason, note, by, ip.slice(0, 16))]);
+  return json(req, {ok: true});
+}
+
 async function handle(req, env) {
   if (req.method === 'OPTIONS') return new Response(null, {headers: cors(req)});
   const url = new URL(req.url);
-  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 18, r2: !!env.COVERS});
+  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 19, r2: !!env.COVERS});
   // writes only from the app's own page
   if (req.method === 'POST' && !ALLOWED.includes(req.headers.get('Origin') || '')) return json(req, {ok: false, error: 'İzin yok'});
   if (url.pathname === '/cover') return cover(req, env, url);
   if (url.pathname === '/search' && req.method === 'GET') return search(req, env, url);
   if (url.pathname === '/desc' && req.method === 'GET') return desc(req, env, url);
   if (url.pathname === '/genre' && req.method === 'GET') return genre(req, env, url);
+  if (url.pathname === '/report' && req.method === 'POST') return report(req, env);
   if (url.pathname === '/read' && req.method === 'POST') return readCoverAI(req, env);
   if (url.pathname === '/pick' && req.method === 'POST') {
     const {b, err} = await readBody(req); if (err) return json(req, {ok: false, error: err});

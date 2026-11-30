@@ -753,6 +753,38 @@ a{color:var(--roseD)}
 #kMsgF{margin-top:10px}
 .utabs.utabs4{grid-template-columns:repeat(4,1fr)}.utabs.utabs4 button{font-size:15px;padding-left:2px;padding-right:2px}
 .fanthint{margin-top:12px}.fhrow{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.fhrow span{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fhrow .btn{width:auto;min-height:36px;padding:4px 12px}
+
+/* streak */
+.streakc{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:20px;background:var(--paper);border:1px solid var(--line);margin-top:8px}
+.streakc .sflame{font-size:30px;filter:grayscale(.7);opacity:.7}.streakc.done .sflame{filter:none;opacity:1;animation:flick 1.6s ease-in-out infinite}
+@keyframes flick{50%{transform:scale(1.08) rotate(-3deg)}}
+.streakc .sbody{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.streakc b{font:600 18px/1.2 var(--serif)}.streakc span{font-size:13px;color:var(--mute)}.streakc .gbar{height:8px;margin-top:4px}
+.streakc .btn{margin-top:8px;width:auto;align-self:flex-start;min-height:36px;padding:4px 12px;font-size:13px}
+#pStreak .streakc{margin:0;border:0;background:none;padding:0}
+.sdays{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:12px}.sdays i{aspect-ratio:1;border-radius:6px;background:var(--field)}.sdays i.on{background:linear-gradient(#ffb347,#ff6a3d)}.sdays i.fix{background:linear-gradient(#9fd4ff,#6c8cff)}.sdays i.now{box-shadow:0 0 0 2px var(--ink) inset}
+.seg.dg{grid-template-columns:repeat(4,1fr);margin-top:6px}.seg.dg button{font-size:13px}
+.rdgoal{margin:2px 0 0;font-size:14px;opacity:.85;text-align:center}
+:root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .streakc{background:linear-gradient(#ffffff09,#ffffff00 60%),var(--card);border-color:color-mix(in srgb,var(--sw) 28%,var(--cardE));box-shadow:inset 0 1px 0 #ffffff0d,0 10px 26px #0008}
+:root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) #pStreak .streakc{background:none;box-shadow:none}
+/* showcase */
+.vitrin{display:flex;align-items:flex-end;justify-content:center;gap:12px;flex-wrap:wrap;margin:12px 0 2px}
+.vitrin .vb{display:flex;flex-direction:column;align-items:center;width:78px;text-align:center}.vitrin .vb .medal{width:46px;height:48px}.vitrin .vb span{font-size:11px;font-weight:800;line-height:1.2;margin-top:2px}
+.vitrin .vs b{font:800 22px/48px "Nunito",sans-serif}.vitrin .vn{flex-basis:100%;text-align:center;margin:0;font-size:12px;color:var(--mute)}
+.badge .vpin{display:block;margin:4px auto 0;font-size:11px;padding:0;min-height:0;width:auto}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.nums>div{background:var(--field);border-radius:14px;padding:10px;text-align:center}.nums b{display:block;font:800 22px/1.1 "Nunito",sans-serif}.nums span{font-size:12px;color:var(--mute)}
+.mbars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:120px}.mb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.mb i{display:block;width:100%;min-height:3px;border-radius:6px 6px 2px 2px;background:linear-gradient(var(--rose),color-mix(in srgb,var(--rose) 55%,var(--lav)))}.mb b{position:absolute;top:0;font-size:11px}.mb span{font-size:10px;color:var(--mute);margin-top:3px}
+/* weekly board */
+.lboard{list-style:none;margin:8px 0 0;padding:6px 12px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
+.lboard li{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}.lboard li:first-child{border-top:0}
+.lboard li em{font-style:normal;width:26px;text-align:center;font-weight:800}.lboard li .uav{width:30px;height:30px}.lboard li span{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lboard li b{font-size:13px}
+.lboard li.me{cursor:default}.lboard li.me span{color:var(--rose)}.lboard li.gap{justify-content:center;color:var(--mute);cursor:default}
+:root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .lboard{background:linear-gradient(#ffffff09,#ffffff00 60%),var(--card);border-color:color-mix(in srgb,var(--sw) 28%,var(--cardE))}
+/* notifications + report */
+#nBody .ni{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:20px;border-radius:50%;background:var(--field)}
+#nBody .item.new{background:color-mix(in srgb,var(--rose) 10%,transparent);border-radius:14px}
+.rpr{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}.rpr .chk{display:flex;gap:8px;align-items:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -839,7 +871,7 @@ a{color:var(--roseD)}
         </div>
         <button class="btn" id="soundBtn" type="button" style="width:100%;margin-top:10px" aria-pressed="true">Sesler açık</button>
         <p class="muted" style="margin:8px 0 0">Telefon sessizdeyken sesler duyulmayabilir.</p>
-        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 80</p>
+        <p class="muted" style="margin:8px 0 0">Uygulama sürümü: 81</p>
       </details>
     </div>
   </section>
@@ -864,6 +896,7 @@ a{color:var(--roseD)}
   <div class="wrap">
     <header class="band top fhead"><div><h1>Akış</h1><p class="muted" style="margin:0">Kitaplığında ve arkadaşlarında olan biten</p></div>
       <div class="ficons"><button class="ficon" id="fSearch" type="button" aria-label="Kitap ya da kişi ara"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+      <button class="ficon" id="fBell" type="button" aria-label="Bildirimler"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a6 6 0 0 0-6 6v3.6L4.3 15.4A1 1 0 0 0 5.2 17h13.6a1 1 0 0 0 .9-1.6L18 12.6V9a6 6 0 0 0-6-6zm-2.4 15.5a2.5 2.5 0 0 0 4.8 0z"/></svg><i class="fbadge" id="bellBadge" hidden></i></button>
       <button class="ficon" id="fClubs" type="button" aria-label="Kitap kulüpleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5.5C4 4.7 4.7 4 5.5 4H11v13H5.5c-.6 0-1.1.2-1.5.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v13h5.5c.6 0 1.1.2 1.5.5z" opacity=".9"/><circle cx="7" cy="19.6" r="1.7" fill="currentColor"/><circle cx="12" cy="19.6" r="1.7" fill="currentColor"/><circle cx="17" cy="19.6" r="1.7" fill="currentColor"/></svg><i class="fbadge" id="clubBadge" hidden></i></button>
       <button class="ficon" id="fInbox" type="button" aria-label="Baykuş postası"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l3 2.4A8 8 0 0 1 12 5.4a8 8 0 0 1 4 1L19 4v7.5c0 5-3.2 9-7 9s-7-4-7-9z" fill="currentColor" opacity=".9"/><circle cx="9.2" cy="11" r="2.3" fill="var(--paper)"/><circle cx="14.8" cy="11" r="2.3" fill="var(--paper)"/><circle cx="9.2" cy="11" r="1" fill="currentColor"/><circle cx="14.8" cy="11" r="1" fill="currentColor"/><path d="M11 13.6h2l-1 1.6z" fill="var(--butter)"/></svg><b id="inboxN" hidden></b></button>
       <button class="ficon gearbtn" type="button" data-settings aria-label="Ayarlar"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.4a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8z" transform="translate(-1 0)"/></svg></button></div></header>
@@ -999,7 +1032,7 @@ a{color:var(--roseD)}
     <p>Kendi çektiğin kapak fotoğrafı ortak listeye yalnızca ilgili kutuyu her seferinde kendin işaretlersen eklenir; kutu varsayılan olarak işaretli değildir. Uygulama, fotoğrafı göndermeden önce yeniden boyutlandırır ve EXIF ile GPS konum bilgileri dahil fotoğraftaki tüm üst verileri siler. Fotoğrafta kitap sahibinin adı, imza, ithaf yazısı ya da arka planda kişisel bir görüntü olmadığından emin olmalısın. Ortak listeye eklenen fotoğraflar seninle ilişkilendirilmeden saklandığı için hesabını sildiğinde kendiliğinden silinmez; kaldırılmasını istediğin bir fotoğraf için başvurabilirsin.</p>
     <h3>6. Arkadaş profili, takip ve baykuş postası</h3>
     <p>Hesabını oluşturduğunda sana, kayıtta seçtiğin kullanıcı adıyla bir arkadaş profili açılır. Profilin <b>gizli hesap</b> olarak başlar: kitaplık özetini yalnızca senin onayladığın takipçiler görür. İstersen Profilim &gt; Arkadaşlar bölümünden hesabını herkese açık yapabilirsin.</p>
-    <ul><li><b>Herkese görünenler:</b> kullanıcı adın, avatarındaki ad, avatarın, "hakkımda" yazın ve hesabının gizli ya da açık olduğu. Bunlar, gizli hesapta da oturum açmış kullanıcılar tarafından aranabilir ve görülebilir.</li><li><b>Kitaplık özetin:</b> kitapların ve istek listendeki kitapların künyesi (başlık, yazar, tür, sayfa sayısı, ISBN, kapak bağlantısı), okuma durumları, ekleme ve bitirme tarihleri ve sayıların. Gizli hesapta yalnızca onayladığın takipçilerin, açık hesapta oturum açmış tüm kullanıcılar görür.</li><li><b>Hiçbir durumda paylaşılmayanlar:</b> notların, hatıraların, kitabı nereden aldığın ve ödünç kayıtların. Puanların kimseye tek tek gösterilmez; yalnızca aşağıda anlatılan isimsiz toplamlara katılır. Hedeflerin, rozetlerin ve başucu kitapların da yalnızca sana görünür.</li><li><b>Arkadaşlık kayıtları:</b> kimi takip ettiğin, seni kimin takip ettiği, takip istekleri ve engellediğin kişiler; baykuşla gönderdiğin ve aldığın kitap önerileri (kitabın künyesi ve en fazla 200 karakterlik not) ve bu önerilerin altındaki yazışmalar (mesaj başına en fazla 500 karakter). Baykuş yalnızca seni takip eden kişilere gönderilebilir; yazışmayı yalnızca ikiniz görürsünüz; arkadaşlarının etkinliklerine verdiğin ve aldığın tepkiler (tepki verenin adı ve kullanıcı adıyla birlikte).</li><li><b>Okuma ve kitaplık uyumu:</b> senin cihazında, ekranı açtığında hesaplanır; sonucu saklanmaz.</li><li><b>Ortak kitaplık (isteğe bağlı):</b> seni takip eden birini kitaplığına davet edebilir ya da başkasının davetini kabul edebilirsin. Kabul edildiğinde kitap kayıtları (künye, kapak, raf, alış ve ödünç bilgileri, kendi çektiğin kapak fotoğrafları) kitaplığı kuran kişinin hesabında ortak tutulur ve kitaplıktaki herkes bunları görür, değiştirebilir. Okuma durumun, puanın, notların ve bitirme tarihin uygulamada yalnızca sana gösterilir; ancak bu bilgiler ortak kitap kaydının içinde saklandığı için kitaplıktaki diğer kişilerin teknik olarak erişebileceği bir yerde durur. Kitaplıktan ayrıldığında kitapların bir kopyası kendi hesabına alınır ve senin okuma bilgilerin ortak kayıtlardan silinir. Kitaplığı kuran kişi seni çıkarırsa ya da hesabını silerse de kopyan kendi hesabına alınır.</li><li><b>Kitap kulüpleri (isteğe bağlı):</b> Bir kulüp kurduğunda ya da bir kulübe katıldığında kulübün adı, açıklaması, haftanın kitabı, katılımcı listesi, her katılımcının adı, kullanıcı adı, avatarı, kaçıncı sayfada olduğu ve kulüp sohbetine yazılanlar, kulüp gizliyse yalnızca üyelere, kurucu kulübü herkese açık yaptıysa oturum açmış tüm kullanıcılara görünür. Sayfa paylaşmak ve sohbete yazmak her durumda yalnızca üyelere açıktır. Herkese açık bir kulübe katılma isteği gönderdiğinde adın, kullanıcı adın ve avatarın kulüp kurucusuna görünür. Davet ettiğin kişi, katılana ya da reddedene kadar kulübün adını ve kurucusunu görür. Kulüpten ayrıldığında ya da kurucu kulübü kapattığında bu bilgiler kulüpten silinir.</li><li><b>Bitigapp okur sayıları:</b> bir kitabın sayfasında o kitabın kaç Bitigapp kullanıcısının kitaplığında olduğu, kaç kişinin okuduğu ve ortalama puanı gösterilir. Bunun için her kitap için kitaplığında olup olmadığı, okuyup okumadığın ve verdiğin puan, hesabına bağlı ve yalnızca senin okuyabildiğin bir kayıt olarak tutulur; diğer kullanıcılar yalnızca toplamları görür, kimin eklediğini, okuduğunu ya da puan verdiğini göremez. Ortalama puan, en az 3 kişi puan vermeden gösterilmez. Ayarlar &gt; Hesabım &gt; "Bitigapp okur sayılarına katıl" seçeneğini kapatırsan ya da hesabını silersen katkın toplamlardan hemen çıkarılır.</li></ul>
+    <ul><li><b>Herkese görünenler:</b> kullanıcı adın, avatarındaki ad, avatarın, "hakkımda" yazın ve hesabının gizli ya da açık olduğu. Bunlar, gizli hesapta da oturum açmış kullanıcılar tarafından aranabilir ve görülebilir.</li><li><b>Kitaplık özetin:</b> kitapların ve istek listendeki kitapların künyesi (başlık, yazar, tür, sayfa sayısı, ISBN, kapak bağlantısı), okuma durumları, ekleme ve bitirme tarihleri ve sayıların. Gizli hesapta yalnızca onayladığın takipçilerin, açık hesapta oturum açmış tüm kullanıcılar görür.</li><li><b>Hiçbir durumda paylaşılmayanlar:</b> notların, hatıraların, kitabı nereden aldığın ve ödünç kayıtların. Puanların kimseye tek tek gösterilmez; yalnızca aşağıda anlatılan isimsiz toplamlara katılır. Hedeflerin, rozetlerin ve başucu kitapların da yalnızca sana görünür.</li><li><b>Arkadaşlık kayıtları:</b> kimi takip ettiğin, seni kimin takip ettiği, takip istekleri ve engellediğin kişiler; baykuşla gönderdiğin ve aldığın kitap önerileri (kitabın künyesi ve en fazla 200 karakterlik not) ve bu önerilerin altındaki yazışmalar (mesaj başına en fazla 500 karakter). Baykuş yalnızca seni takip eden kişilere gönderilebilir; yazışmayı yalnızca ikiniz görürsünüz; arkadaşlarının etkinliklerine verdiğin ve aldığın tepkiler (tepki verenin adı ve kullanıcı adıyla birlikte).</li><li><b>Okuma ve kitaplık uyumu:</b> senin cihazında, ekranı açtığında hesaplanır; sonucu saklanmaz.</li><li><b>Ortak kitaplık (isteğe bağlı):</b> seni takip eden birini kitaplığına davet edebilir ya da başkasının davetini kabul edebilirsin. Kabul edildiğinde kitap kayıtları (künye, kapak, raf, alış ve ödünç bilgileri, kendi çektiğin kapak fotoğrafları) kitaplığı kuran kişinin hesabında ortak tutulur ve kitaplıktaki herkes bunları görür, değiştirebilir. Okuma durumun, puanın, notların ve bitirme tarihin uygulamada yalnızca sana gösterilir; ancak bu bilgiler ortak kitap kaydının içinde saklandığı için kitaplıktaki diğer kişilerin teknik olarak erişebileceği bir yerde durur. Kitaplıktan ayrıldığında kitapların bir kopyası kendi hesabına alınır ve senin okuma bilgilerin ortak kayıtlardan silinir. Kitaplığı kuran kişi seni çıkarırsa ya da hesabını silerse de kopyan kendi hesabına alınır.</li><li><b>Kitap kulüpleri (isteğe bağlı):</b> Bir kulüp kurduğunda ya da bir kulübe katıldığında kulübün adı, açıklaması, haftanın kitabı, katılımcı listesi, her katılımcının adı, kullanıcı adı, avatarı, kaçıncı sayfada olduğu ve kulüp sohbetine yazılanlar, kulüp gizliyse yalnızca üyelere, kurucu kulübü herkese açık yaptıysa oturum açmış tüm kullanıcılara görünür. Sayfa paylaşmak ve sohbete yazmak her durumda yalnızca üyelere açıktır. Herkese açık bir kulübe katılma isteği gönderdiğinde adın, kullanıcı adın ve avatarın kulüp kurucusuna görünür. Davet ettiğin kişi, katılana ya da reddedene kadar kulübün adını ve kurucusunu görür. Kulüpten ayrıldığında ya da kurucu kulübü kapattığında bu bilgiler kulüpten silinir.</li><li><b>Okuma serisi, rozetler ve haftalık sıralama:</b> Seri gün sayın, vitrine koyduğun ya da son kazandığın en fazla 3 rozetin ve toplam rozet sayın, profilini görebilen kişilere görünür. Takip ettiğin kişiler, bu haftaki toplam okuma dakikanı Akış'taki haftalık sıralamada görür (çiftlik özetinde zaten paylaşılan sayı; kitap adı ya da okuma saati paylaşılmaz).</li><li><b>Şikâyetler:</b> Bir profili, kulübü ya da yorumu şikâyet ettiğinde şikâyet edilen içerik, seçtiğin sebep, eklediğin not ve hesap kimliğin, kötüye kullanımı önlemek için bağlantı adresinin günlük bir özetiyle birlikte Bitigapp'in Cloudflare üzerindeki sunucusunda saklanır; şikâyet ettiğin kişiye adın gösterilmez.</li><li><b>Bitigapp okur sayıları:</b> bir kitabın sayfasında o kitabın kaç Bitigapp kullanıcısının kitaplığında olduğu, kaç kişinin okuduğu ve ortalama puanı gösterilir. Bunun için her kitap için kitaplığında olup olmadığı, okuyup okumadığın ve verdiğin puan, hesabına bağlı ve yalnızca senin okuyabildiğin bir kayıt olarak tutulur; diğer kullanıcılar yalnızca toplamları görür, kimin eklediğini, okuduğunu ya da puan verdiğini göremez. Ortalama puan, en az 3 kişi puan vermeden gösterilmez. Ayarlar &gt; Hesabım &gt; "Bitigapp okur sayılarına katıl" seçeneğini kapatırsan ya da hesabını silersen katkın toplamlardan hemen çıkarılır.</li></ul>
     <p><b>Hukuki sebep:</b> uygulamanın bir parçası olan bu hizmetin sunulması (KVKK m. 5/2-c, sözleşmenin kurulması veya ifası). Bu veriler 7. bölümde anlatılan Firebase altyapısında saklanır.</p>
     <p><b>Silme:</b> hesabını sildiğinde profilin, kullanıcı adın, kitaplık özetin, takip kayıtların, verdiğin ve aldığın tepkiler ve dahil olduğun tüm baykuş yazışmaları (iki taraf için de) hemen silinir; kurduğun kitap kulüpleri kapatılır, katıldığın kulüplerden çıkarılırsın. Baykuş yazışmaları sen ya da karşındaki kişi silene kadar saklanır; bir yazışmayı "Yazışmayı sil" ile istediğin zaman ikiniz için de silebilirsin. Engellediğin kişilerin listesi de hesabınla birlikte silinir.</p>
     <p>Başkalarına görünen bilgilerinin onlar tarafından ekran görüntüsü alınarak paylaşılmasını teknik olarak engelleyemeyiz; seni rahatsız eden kişiyi engelleyebilirsin.</p>
@@ -1068,10 +1101,14 @@ a{color:var(--roseD)}
       <h3 class="psec">Okuma hedefi</h3>
       <div class="pcard" id="pGoal"></div>
       <p class="muted" id="pGoalNote" style="font-size:13px;margin:6px 2px 0">Bitirdiğin tarih bu yıl olan kitaplar sayılır. Bir kitabı "Okundu" yaptığında tarih kendiliğinden bugün olarak dolar.</p>
+      <h3 class="psec">Okuma serisi</h3>
+      <div class="pcard" id="pStreak"></div>
       <h3 class="psec">Başucu kitaplarım</h3>
       <div class="pfavs" id="pFavs"></div>
       <h3 class="psec">Okuma zevkin</h3>
       <div class="pcard" id="pTaste"></div>
+      <h3 class="psec">İstatistikler</h3>
+      <div class="pcard" id="pNums"></div>
       <h3 class="psec">Arkadaşlar</h3>
       <div id="socBox"></div>
       <h3 class="psec">Ortak kitaplık</h3>
@@ -1139,6 +1176,18 @@ a{color:var(--roseD)}
     <div class="sh-head"><h2 id="tTitle">Baykuş</h2><button class="x" id="tX" type="button" aria-label="Kapat">×</button></div>
     <div id="tBody"></div>
     <form id="tForm" class="tform" autocomplete="off"><textarea id="tText" rows="1" maxlength="500" placeholder="Yanıt yaz…" aria-label="Yanıt"></textarea><button class="btn primary" id="tSend" type="submit">Gönder</button></form>
+  </div>
+</div>
+<div class="ov" id="notifOv" hidden style="z-index:10">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+    <div class="sh-head"><h2 id="nTitle">Bildirimler</h2><button class="x" id="nX" type="button" aria-label="Kapat">×</button></div>
+    <div id="nBody"></div>
+  </div>
+</div>
+<div class="ov" id="repOv" hidden style="z-index:14">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
+    <div class="sh-head"><h2 id="rTitle">Şikâyet et</h2><button class="x" id="rpX" type="button" aria-label="Kapat">×</button></div>
+    <div id="rpBody"></div>
   </div>
 </div>
 <div class="ov" id="clubsOv" hidden style="z-index:10">
@@ -1350,7 +1399,7 @@ const PETS = [
 const petName = k => (PETS.find(p => p.k === k) || {}).n || '';
 const gkey = () => { let id = ''; try { id = me ? me.uid : ''; } catch (e) {} return 'bitigapp.game.' + id; };
 function gameLoad() {
-  try { const g = JSON.parse(localStorage.getItem(gkey()) || 'null'); if (g && typeof g === 'object') return {pots: +g.pots || 0, total: +g.total || 0, pets: Array.isArray(g.pets) ? g.pets : [], days: g.days && typeof g.days === 'object' ? g.days : {}, up: +g.up || 0}; } catch (e) {}
+  try { const g = JSON.parse(localStorage.getItem(gkey()) || 'null'); if (g && typeof g === 'object') return {pots: +g.pots || 0, total: +g.total || 0, pets: Array.isArray(g.pets) ? g.pets : [], days: g.days && typeof g.days === 'object' ? g.days : {}, up: +g.up || 0, best: +g.best || 0, badges: g.badges && typeof g.badges === 'object' ? g.badges : {}, night: g.night ? 1 : 0, dayDone: g.dayDone || ''}; } catch (e) {}
   return {pots: 0, total: 0, pets: [], days: {}, up: 0};
 }
 let gameTimer = 0, gamePending = false;
@@ -1370,7 +1419,7 @@ function gameSave(g) {
   gamePending = true;
   clearTimeout(gameTimer);
   gameTimer = setTimeout(gamePush, 1500);
-  socShelfDirty();
+  socShelfDirty(); badgeSoon();
 }
 // two copies of the game (this device and the account): keep the one with more progress, and the best of each day
 function gameMerge(a, b) {
@@ -1379,9 +1428,11 @@ function gameMerge(a, b) {
   const days = {};
   for (const src of [a.days || {}, b.days || {}]) for (const [d, v] of Object.entries(src)) {
     const o = days[d] || (days[d] = {m: 0, p: 0, r: 0});
-    o.m = Math.max(o.m, +v.m || 0); o.p = Math.max(o.p, +v.p || 0); o.r = Math.max(o.r, +v.r || 0);
+    o.m = Math.max(o.m, +v.m || 0); o.p = Math.max(o.p, +v.p || 0); o.r = Math.max(o.r, +v.r || 0); if (v.f) o.f = 1;
   }
-  return {pots: +base.pots || 0, total: +base.total || 0, pets: Array.isArray(base.pets) ? base.pets : [], days, up: Math.max(+a.up || 0, +b.up || 0)};
+  const badges = {...(b.badges || {}), ...(a.badges || {})};
+  return {pots: +base.pots || 0, total: +base.total || 0, pets: Array.isArray(base.pets) ? base.pets : [], days, up: Math.max(+a.up || 0, +b.up || 0),
+    best: Math.max(+a.best || 0, +b.best || 0), badges, night: a.night || b.night ? 1 : 0, dayDone: (a.dayDone || '') > (b.dayDone || '') ? a.dayDone : b.dayDone || ''};
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && gameTimer) gamePush(); });
 addEventListener('pagehide', () => { if (gameTimer) gamePush(); });
@@ -1390,7 +1441,72 @@ const ymdOf = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice
 function periodFrom(kind) { const d = new Date(); if (kind === 'w') { d.setDate(d.getDate() - (d.getDay() + 6) % 7); return ymdOf(d); } return today().slice(0, 8) + '01'; }
 function periodSum(g, kind) { const from = periodFrom(kind), s = {m: 0, p: 0, r: 0, from}; for (const [d, v] of Object.entries(g.days)) if (d >= from) { s.m += +v.m || 0; s.p += +v.p || 0; s.r += +v.r || 0; } return s; }
 // what friends see: the animals and this week's / this month's totals (no book titles, no times of day)
-function farmPublic() { const g = gameLoad(); return {pets: g.pets.slice(-60).map(p => p.k), w: periodSum(g, 'w'), mo: periodSum(g, 'm')}; }
+function farmPublic() { const g = gameLoad(); return {pets: g.pets.slice(-60).map(p => p.k), w: periodSum(g, 'w'), mo: periodSum(g, 'm'), s: streakInfo(g).n}; }
+
+// --- reading streak: a day counts when you read at least your daily goal (minutes) on the reading screen ---
+const DGOALS = [5, 10, 15, 20, 30, 45, 60];
+const dgoal = () => { const v = +profLoad().dg; return DGOALS.includes(v) ? v : 10; };
+const dayAdd = (ymd, n) => { const d = new Date(ymd + 'T12:00:00'); d.setDate(d.getDate() + n); return ymdOf(d); };
+function liveMin() { try { const r = readNow(); return r ? Math.floor(readMs(r) / 6e4) : 0; } catch (e) { return 0; } }
+function streakInfo(g) {
+  g = g || gameLoad(); const goal = dgoal(), t = today();
+  const minOf = d => (+((g.days[d] || {}).m) || 0) + (d === t ? liveMin() : 0);
+  const met = d => minOf(d) >= goal || !!(g.days[d] || {}).f;
+  let d = met(t) ? t : dayAdd(t, -1), n = 0;
+  while (met(d) && n < 400) { n++; d = dayAdd(d, -1); }
+  const y = dayAdd(t, -1), repair = !met(y) && met(dayAdd(t, -2));
+  return {n, todayMin: minOf(t), goal, todayMet: met(t), repair, best: Math.max(+g.best || 0, n), met};
+}
+const STREAK_FIX = 3;
+function streakRepair() {
+  const g = gameLoad(), st = streakInfo(g);
+  if (!st.repair) return;
+  if (g.pots < STREAK_FIX) { note(`<span>Seriyi kurtarmak için ${STREAK_FIX} şişe iksir gerekiyor; şu an ${g.pots} şişen var.</span>`); return; }
+  const y = dayAdd(today(), -1); g.pots -= STREAK_FIX; g.days[y] = {...(g.days[y] || {m: 0, p: 0, r: 0}), f: 1};
+  g.best = Math.max(+g.best || 0, streakInfo(g).n); gameSave(g); sfx.unlock(); sfx.sparkle();
+  note(`<span>🔥 Dünkü gün iksirle kurtarıldı; serin <b>${streakInfo(g).n}</b> gün.</span>`); streakDrawAll();
+}
+// this week's reading minutes among the people you follow (from their published weekly totals)
+function leaderHTML() {
+  let friends = []; try { friends = [...SOC.friends.entries()]; } catch (e) {}
+  if (!friends.length) return '';
+  const wk = periodFrom('w'), a = avLoad() || {...AV_DEFAULT};
+  const rows = [{uid: me.uid, name: 'Sen', av: a, m: periodSum(gameLoad(), 'w').m + liveMin(), me: true}]
+    .concat(friends.map(([uid, f]) => { const w = (f.shelf && f.shelf.farm && f.shelf.farm.w) || {}; return {uid, name: (f.prof && (f.prof.name || f.prof.username)) || 'Okur', av: (f.prof && f.prof.avatar) || AV_DEFAULT, m: w.from === wk ? +w.m || 0 : 0}; }))
+    .sort((x, y) => y.m - x.m);
+  if (rows.every(r => !r.m)) return `<p class="fday">Bu haftanın okurları</p><div class="lboard"><p class="muted" style="margin:0">Bu hafta henüz kimse okuma ekranında okumadı. İlk sen başla!</p></div>`;
+  const myRank = rows.findIndex(r => r.me), top = rows.slice(0, 5), medal3 = ['🥇', '🥈', '🥉'];
+  const fmt = m => m >= 60 ? `${Math.floor(m / 60)} sa ${m % 60} dk` : `${m} dk`;
+  const row = (r, i) => `<li class="${r.me ? 'me' : ''}"${r.me ? '' : ` data-user="${esc(r.uid)}"`}><em>${medal3[i] || i + 1}</em><img class="uav" src="${avURL(r.av, {})}" alt=""><span>${esc(r.name)}</span><b>${fmt(r.m)}</b></li>`;
+  return `<p class="fday">Bu haftanın okurları</p><ol class="lboard">${top.map(row).join('')}${myRank >= 5 ? `<li class="gap">…</li>${row(rows[myRank], myRank)}` : ''}</ol>`;
+}
+function streakCardHTML() {
+  const st = streakInfo(), pct = Math.min(100, Math.round(st.todayMin / st.goal * 100));
+  return `<div class="streakc${st.todayMet ? ' done' : ''}"><div class="sflame" aria-hidden="true">🔥</div><div class="sbody"><b>${st.n ? `${st.n} günlük seri` : 'Seri başlat'}</b><span>${st.todayMet ? 'Bugünkü hedef tamam ✓' : `Bugün ${st.todayMin}/${st.goal} dk · okuma ekranında oku`}</span><div class="gbar"><i style="width:${pct}%"></i></div>${st.repair ? `<button class="btn" type="button" data-sfix>Dün kaçtı · ${STREAK_FIX} iksirle seriyi kurtar</button>` : ''}</div></div>`;
+}
+function streakDrawAll() {
+  try { if (!$('tabFeed').hidden) renderFeed(); } catch (e) {}
+  try { if (!$('tabProf').hidden) drawStreakBox(); } catch (e) {}
+}
+function drawStreakBox() {
+  const box = $('pStreak'); if (!box) return;
+  const g = gameLoad(), st = streakInfo(g), days = Array.from({length: 14}, (_, i) => dayAdd(today(), i - 13));
+  box.innerHTML = `${streakCardHTML()}<div class="sdays">${days.map(d => `<i class="${st.met(d) ? ((g.days[d] || {}).f ? 'fix' : 'on') : ''}${d === today() ? ' now' : ''}" title="${d}"></i>`).join('')}</div>
+    <p class="muted" style="margin:8px 2px 0;font-size:13px">En uzun serin: <b>${st.best}</b> gün · Günlük hedefin:</p><div class="seg dg">${DGOALS.map(v => `<button type="button" data-dg="${v}" aria-pressed="${v === st.goal}">${v} dk</button>`).join('')}</div>`;
+}
+let streakToastDay = '';
+function streakTick() {
+  const st = streakInfo(), t = today();
+  if (st.todayMet && streakToastDay !== t) {
+    const g = gameLoad();
+    if (g.dayDone !== t) { g.dayDone = t; g.best = Math.max(+g.best || 0, st.n); gameSave(g); sfx.unlock(); sfx.sparkle(); note(`<span>🔥 Günlük hedef tamam! Serin <b>${st.n}</b> gün.</span>`); }
+    streakToastDay = t;
+  }
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-sfix]')) return streakRepair();
+  const dg = e.target.closest('#pStreak [data-dg]'); if (dg) { const p = profLoad(); p.dg = +dg.dataset.dg; profSave(p); drawStreakBox(); socShelfDirty(); }
+});
 
 // cauldron
 function brewResume() {
@@ -1533,7 +1649,7 @@ async function genreFill() {
   } finally { gfRun = false; }
 }
 function persist() {
-  try { localStorage.setItem(KEY, JSON.stringify(books)); scheduleSync(); socShelfDirty(); votesDirty(); genreFillSoon(); return true; }
+  try { localStorage.setItem(KEY, JSON.stringify(books)); scheduleSync(); socShelfDirty(); votesDirty(); genreFillSoon(); badgeSoon(); return true; }
   catch (e) { note('Kaydedilemedi: telefonda yer kalmamış olabilir. Hemen yedek al.', true); return false; }
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
@@ -1790,6 +1906,8 @@ function renderFeed() {
     }).join('')}</div>` : '')
     + (feedFilter !== 'friends' && goal ? `<div class="fgoal"><b>${YEAR()} hedefi</b><div class="gbar"><i style="width:${Math.min(100, Math.round(s.thisYear / goal * 100))}%"></i></div><b>${s.thisYear}/${goal}</b></div>` : '');
   if (feedFilter !== 'friends' && typeof clubStripHTML === 'function') $('feedNow').insertAdjacentHTML('beforeend', clubStripHTML());
+  if (feedFilter !== 'friends') $('feedNow').insertAdjacentHTML('beforeend', `<p class="fday">Okuma serin</p>${streakCardHTML()}`);
+  if (social) $('feedNow').insertAdjacentHTML('beforeend', leaderHTML());
   const mine = {av: avURL(a, {}), name: esc(a.name || 'Sen'), user: p.username && social ? '@' + esc(p.username) : ''};
   const whoCache = new Map();
   const who = id => {
@@ -3400,7 +3518,15 @@ function profStats() {
     genres: [...genres].sort((a, b) => b[1] - a[1]), readGenres: new Set(read.map(b => normGenre(b.genre)).filter(Boolean)).size,
     topAuthor: topAuthor && topAuthor[1] > 1 ? topAuthor : null, thick, avgRating: rated.length ? rated.reduce((s, b) => s + +b.rating, 0) / rated.length : 0, rated: rated.length,
     lent: books.filter(b => b.lentTo).length, fromWish: books.filter(b => b.fromWish).length,
+    ...gameStats(read),
   };
+}
+function gameStats(read) {
+  const g = gameLoad(); let clubsOwn = 0, clubsIn = 0;
+  try { clubsOwn = CLUBS.filter(c => c.owner === me.uid).length; clubsIn = CLUBS.length; } catch (e) {}
+  return {readMin: Math.round(books.reduce((n, b) => n + (+b.readSecs || 0), 0) / 60), best: Math.max(+g.best || 0, streakInfo(g).n), night: g.night ? 1 : 0,
+    pets: g.pets.length, dragon: g.pets.some(p => p.k === 'dragon') ? 1 : 0, clubsOwn, clubsIn,
+    maxRead: read.reduce((m, b) => Math.max(m, +b.pages || 0), 0), classics: read.filter(b => normGenre(b.genre) === 'Klasik').length};
 }
 const BADGES = [
   ['ilk', 'İlk kitap', 'Kitaplığına ilk kitabı ekle', s => [s.total, 1], '1'],
@@ -3415,13 +3541,68 @@ const BADGES = [
   ['dilek', 'Dilek gerçek oldu', 'İstek listendeki bir kitabı al', s => [s.fromWish, 1], '★'],
   ['ele', 'Eleştirmen', '10 kitaba puan ver', s => [s.rated, 10], '✎'],
   ['hedef', 'Hedefe ulaştın', 'Bu yılın okuma hedefini tamamla', s => { const g = +(profLoad().goals || {})[YEAR()] || 0; return g ? [s.thisYear, g] : [0, 1]; }, '✦'],
+  ['yuzok', 'Yüzler kulübü', '100 kitap bitir', s => [s.read, 100], '100✓'],
+  ['seri7', 'Bir hafta ateş', '7 günlük okuma serisi yap', s => [s.best, 7], '7🔥'],
+  ['seri30', 'Söndürülemez', '30 günlük okuma serisi yap', s => [s.best, 30], '30🔥'],
+  ['saat10', 'On saat', 'Okuma ekranında toplam 10 saat oku', s => [s.readMin, 600], '10s'],
+  ['saat100', 'Yüz saat', 'Okuma ekranında toplam 100 saat oku', s => [s.readMin, 6000], '100s'],
+  ['gece', 'Gece kuşu', 'Gece yarısından sonra bir okuma oturumu bitir', s => [s.night, 1], '☾'],
+  ['tugla', 'Tuğla kitap', '600 sayfadan uzun bir kitap bitir', s => [s.maxRead >= 600 ? 1 : 0, 1], '600'],
+  ['klasik', 'Klasik ruh', '5 klasik bitir', s => [s.classics, 5], 'K'],
+  ['hayvan', 'Hayvan dostu', 'Çiftliğinde 5 hayvan olsun', s => [s.pets, 5], '🐾'],
+  ['ejder', 'Ejderha sahibi', 'Bir ejderha kurtar', s => [s.dragon, 1], '🐉'],
+  ['kurucu', 'Kulüp kurucusu', 'Bir kitap kulübü kur', s => [s.clubsOwn, 1], '♜'],
+  ['uye', 'Kulüp üyesi', 'Bir kitap kulübünde ol', s => [s.clubsIn, 1], '♣'],
+  ['comert', 'Cömert okur', 'Bir kitabını ödünç ver', s => [s.lent, 1], '⇄'],
 ];
+const badgeOf = k => BADGES.find(b => b[0] === k);
+// earned badges are kept (in the game record, synced with the account) so they stay earned
+let badgeT = 0;
+function badgeSoon() { clearTimeout(badgeT); badgeT = setTimeout(badgeCheck, 1500); }
+function badgeCheck() {
+  let s; try { s = profStats(); } catch (e) { return; }
+  const g = gameLoad(), had = g.badges || {}, first = !g.bInit, fresh = [];
+  for (const [k, name, , fn] of BADGES) { const [v, need] = fn(s); if (v >= need && !had[k]) { had[k] = today(); fresh.push(name); } }
+  if (!fresh.length && !first) return;
+  g.badges = had; g.bInit = 1; gameSave(g);
+  if (!first && fresh.length) { sfx.unlock(); sfx.sparkle(); note(`<span>🏅 Yeni rozet: <b>${esc(fresh.join(', '))}</b></span>`); }
+  try { if (!$('tabProf').hidden) drawProfile(); } catch (e) {}
+}
+function myShowcase() {
+  const g = gameLoad(), had = g.badges || {}, p = profLoad();
+  let show = (p.show || []).filter(k => had[k] && badgeOf(k));
+  if (!show.length && !(p.show || []).includes('_none')) show = Object.entries(had).sort((a, b) => (b[1] > a[1] ? 1 : -1)).map(([k]) => k).filter(badgeOf).slice(0, 3);
+  return {n: Object.keys(had).filter(badgeOf).length, show: show.slice(0, 3).map(k => { const b = badgeOf(k); return {k, name: b[1], face: b[4]}; })};
+}
+const vitrinHTML = (bd, streak) => (bd && bd.show && bd.show.length) || streak ? `<div class="vitrin">${(bd && bd.show || []).map(b => `<div class="vb">${medal(String(b.face || '★').slice(0, 4), true)}<span>${esc(b.name)}</span></div>`).join('')}${streak ? `<div class="vb vs"><b>🔥 ${+streak}</b><span>günlük seri</span></div>` : ''}${bd && bd.n ? `<p class="vn">${bd.n} rozet</p>` : ''}</div>` : '';
 function medal(face, on) {
   const t = themeNow(), c1 = on ? 'var(--m1, var(--butter))' : 'var(--line)', c2 = on ? 'var(--m2, var(--butterD))' : 'var(--field)', ink = on ? 'var(--on)' : 'var(--mute)';
   const shape = t === 'cadi' ? '<path d="M24 4h12v8c10 3 16 11 16 21 0 13-10 23-22 23S8 46 8 33c0-10 6-18 16-21z"/>'
     : t === 'buyucu' ? '<path d="M30 3l6 9 10-3 1 10 10 3-5 9 5 9-10 3-1 10-10-3-6 9-6-9-10 3-1-10-10-3 5-9-5-9 10-3 1-10 10 3z"/>'
     : '<circle cx="30" cy="31" r="25"/><path d="M20 52l-6 8 10-2 6 4M40 52l6 8-10-2-6 4" opacity=".8"/>';
   return `<svg viewBox="0 0 60 62" class="medal" aria-hidden="true"><defs><linearGradient id="mg${on ? 1 : 0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c1}"/><stop offset="1" style="stop-color:${c2}"/></linearGradient></defs><g fill="url(#mg${on ? 1 : 0})" style="stroke:${on ? 'var(--m2, var(--butterD))' : 'var(--line)'}" stroke-width="2">${shape}</g><text x="30" y="${t === 'cadi' ? 40 : 37}" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="${face.length > 2 ? 14 : 18}" style="fill:${ink}">${esc(face)}</text></svg>`;
+}
+document.addEventListener('click', e => {
+  const v = e.target.closest('#pBadges [data-vpin]'); if (!v) return;
+  const p = profLoad(), cur = myShowcase().show.map(b => b.k), k = v.dataset.vpin;
+  p.show = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k].slice(-3);
+  if (!p.show.length) p.show = ['_none'];
+  profSave(p); socShelfDirty(); drawProfile();
+});
+// reading numbers: the last 12 months, length, time and favourite authors (private)
+function drawNums(s) {
+  const box = $('pNums'); if (!box) return;
+  const read = books.filter(b => b.status === 'okundu' && b.finishedAt);
+  const months = Array.from({length: 12}, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - 11 + i); return ymdOf(d).slice(0, 7); });
+  const per = months.map(m => { const bs = read.filter(b => String(b.finishedAt).startsWith(m)); return {m, n: bs.length, pg: bs.reduce((x, b) => x + (+b.pages || 0), 0)}; });
+  const max = Math.max(1, ...per.map(x => x.n)), yr = YEAR(), yRead = read.filter(b => String(b.finishedAt).startsWith(yr));
+  const withPages = read.filter(b => +b.pages > 0), avg = withPages.length ? Math.round(withPages.reduce((x, b) => x + +b.pages, 0) / withPages.length) : 0;
+  const authors = new Map(); for (const b of read) for (const a of String(b.author || '').split(/\s*[,;&]\s*/).filter(Boolean)) authors.set(a, (authors.get(a) || 0) + 1);
+  const topA = [...authors].sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const mins = Math.round(books.reduce((x, b) => x + (+b.readSecs || 0), 0) / 60);
+  box.innerHTML = `<div class="nums"><div><b>${yRead.length}</b><span>${yr}'de biten kitap</span></div><div><b>${yRead.reduce((x, b) => x + (+b.pages || 0), 0).toLocaleString('tr-TR')}</b><span>${yr}'de sayfa</span></div><div><b>${avg || '–'}</b><span>ortalama sayfa</span></div><div><b>${mins >= 60 ? Math.floor(mins / 60) + ' sa' : mins + ' dk'}</b><span>okuma ekranında</span></div></div>
+    <p style="margin:14px 0 6px;font-weight:800">Son 12 ay</p><div class="mbars">${per.map(x => `<div class="mb" title="${x.n} kitap · ${x.pg} sayfa"><i style="height:${Math.round(x.n / max * 100)}%"></i><b>${x.n || ''}</b><span>${MONTHS[+x.m.slice(5, 7) - 1].slice(0, 3)}</span></div>`).join('')}</div>
+    ${topA.length ? `<p style="margin:14px 0 4px;font-weight:800">En çok okuduğun yazarlar</p><ul class="facts">${topA.map(([a, n]) => `<li><span>${esc(a)}</span><b>${n} kitap</b></li>`).join('')}</ul>` : ''}`;
 }
 function drawProfile() {
   drawMyTab();
@@ -3434,7 +3615,7 @@ function drawProfile() {
   const since = (me && me.metadata && me.metadata.creationTime) || books.map(b => b.addedAt).filter(Boolean).sort()[0];
   $('pSince').textContent = since ? `${new Date(since).toLocaleDateString('tr-TR', {month: 'long', year: 'numeric'})} tarihinden beri kitaplık sahibi` : '';
   const tiles = [[s.total, 'kitap', 'rose'], [s.read, 'okundu', 'sage'], [s.reading, 'okunuyor', 'butter'], [s.toRead, 'okunacak', 'sky'], [s.wish, 'istek listesi', 'lav'], [s.pages.toLocaleString('tr-TR'), 'sayfa okundu', 'peach']];
-  $('pStats').innerHTML = tiles.map(([v, l, c]) => `<div class="ptile" style="--c:var(--${c})"><b>${v}</b><span>${l}</span></div>`).join('');
+  $('pStats').innerHTML = tiles.map(([v, l, c]) => `<div class="ptile" style="--c:var(--${c})"><b>${v}</b><span>${l}</span></div>`).join('') + `<div style="grid-column:1/-1">${vitrinHTML(myShowcase(), streakInfo().n)}</div>`;
   // yearly goal
   const pct = goal ? Math.min(100, Math.round(s.thisYear / goal * 100)) : 0;
   $('pGoal').innerHTML = goal
@@ -3449,10 +3630,13 @@ function drawProfile() {
   $('pTaste').innerHTML = (top.length ? `<div class="gbars">${top.map(([g, c]) => `<div class="gb"><span>${esc(g)}</span><i style="--w:${Math.max(8, c / max * 100)}%;--c:${genreColor(g)}"></i><b>${c}</b></div>`).join('')}</div>` : '<p class="muted">Türü belirtilmiş kitap eklendikçe burada zevkin görünecek.</p>')
     + `<ul class="facts">${[s.topAuthor && `<li><span>En çok kitabın olan yazar</span><b>${esc(s.topAuthor[0])} (${s.topAuthor[1]})</b></li>`, s.thick && `<li><span>En kalın kitabın</span><b>${esc(s.thick.title)} · ${s.thick.pages} sayfa</b></li>`, s.rated && `<li><span>Ortalama puanın</span><b>${s.avgRating.toFixed(1).replace('.', ',')} / 5 (${s.rated} kitap)</b></li>`].filter(Boolean).join('')}</ul>`;
   // badges
-  const earned = BADGES.map(([k, name, hint, fn, face]) => { const [v, need] = fn(s); return {k, name, hint, face, on: v >= need, left: Math.max(0, need - v)}; });
+  const had = gameLoad().badges || {}, shown = myShowcase().show.map(b => b.k);
+  const earned = BADGES.map(([k, name, hint, fn, face]) => { const [v, need] = fn(s); return {k, name, hint, face, on: !!had[k] || v >= need, left: Math.max(0, need - v)}; });
   $('pBadgeN').textContent = `${earned.filter(b => b.on).length} / ${BADGES.length}`;
-  $('pBadges').innerHTML = earned.map(b => `<div class="badge${b.on ? ' on' : ''}" title="${esc(b.hint)}">${medal(b.face, b.on)}<b>${esc(b.name)}</b><span>${b.on ? 'Kazanıldı' : esc(b.hint)}</span></div>`).join('');
+  $('pBadges').innerHTML = earned.map(b => `<div class="badge${b.on ? ' on' : ''}" title="${esc(b.hint)}">${medal(b.face, b.on)}<b>${esc(b.name)}</b><span>${b.on ? (shown.includes(b.k) ? 'Vitrinde ★' : 'Kazanıldı') : esc(b.hint)}</span>${b.on ? `<button class="btn link vpin" type="button" data-vpin="${b.k}">${shown.includes(b.k) ? 'Vitrinden çıkar' : 'Vitrine koy'}</button>` : ''}</div>`).join('');
+  drawStreakBox(); drawNums(s);
   hydrate($('pFavs'));
+  badgeSoon();
   // celebrate once when this year's goal is reached
   if (goal && s.thisYear >= goal && !(p.celebrated || {})[yr]) {
     p.celebrated = {...(p.celebrated || {}), [yr]: true}; profSave(p);
@@ -3602,7 +3786,7 @@ function shelfData() {
   return {
     books: books.map(b => ({id: b.id, title: b.title || '', author: b.author || '', isbn: b.isbn || '', genre: normGenre(b.genre) || '', status: b.status || '', pages: +b.pages || 0, addedAt: b.addedAt || '', finishedAt: b.finishedAt || '', acquisition: b.acquisition || '', fromWish: !!b.fromWish, cover: okUrl(b.cover) || ''})),
     wishes: wishes.map(w => ({id: w.id, title: w.title || '', author: w.author || '', isbn: w.isbn || '', genre: normGenre(w.genre) || '', wishedAt: w.wishedAt || '', cover: okUrl(w.cover) || ''})),
-    stats: {total: s.total, read: s.read, reading: s.reading, toRead: s.toRead, wish: s.wish, pages: s.pages}, farm: farmPublic(), clubs: pubClubs(), order: profLoad().shelfOrder || 'genre', updatedAt: Date.now(),
+    stats: {total: s.total, read: s.read, reading: s.reading, toRead: s.toRead, wish: s.wish, pages: s.pages}, farm: farmPublic(), badges: myShowcase(), clubs: pubClubs(), order: profLoad().shelfOrder || 'genre', updatedAt: Date.now(),
   };
 }
 let shelfTimer = 0, sprofTimer = 0;
@@ -3655,6 +3839,7 @@ function drawBadges() {
   $('tabbar').querySelector('[data-tab=feed]').classList.toggle('dot', unread > 0);
   $('tabbar').querySelector('[data-tab=prof]').classList.toggle('dot', req > 0 || (typeof libInvites !== 'undefined' && libInvites.length > 0));
   $('inboxN').textContent = unread || ''; $('inboxN').hidden = !unread;
+  try { notifBadge(); } catch (e) {}
 }
 async function loadFriends(force) {
   if (!SOC.on) { SOC.friends = new Map(); return; }
@@ -3811,7 +3996,7 @@ async function openUser(uid, quiet) {
   if (!prof) { $('uBody').innerHTML = '<p class="muted" style="padding:20px;text-align:center">Bu profil artık yok.</p>'; return; }
   // profiles saved before themes were shared have none yet: a witch or wizard avatar hints the theme until they open the app again
   visitThemeOn(uid === me.uid ? themeNow() : prof.theme || (prof.avatar && THEMES.includes(prof.avatar.type) ? prof.avatar.type : ''));
-  userProf = prof; userShelf = null; if (!quiet) { userTab = 'lib'; userFeedN = FEED_STEP; userLibPage = 0; } $('uTitle').textContent = prof.name || '@' + prof.username;
+  userProf = prof; if (!quiet) userShelf = null; if (!quiet) { userTab = 'lib'; userFeedN = FEED_STEP; userLibPage = 0; } $('uTitle').textContent = prof.name || '@' + prof.username;
   const self = uid === me.uid;
   try { const s = await FB.getDoc(fd('shelves', uid)); shelf = s.exists() ? s.data() : null; } catch (e) {}
   if (userNow !== uid) return;
@@ -3824,11 +4009,11 @@ async function openUser(uid, quiet) {
   let html = `<div class="phead"><img class="pav" src="${avURL(prof.avatar || AV_DEFAULT, {})}" alt=""><div><p class="pname">${esc(prof.name || prof.username)}${prof.private ? ' <svg class="lock" viewBox="0 0 24 24" aria-label="Gizli hesap"><path d="M7 10V7a5 5 0 0 1 10 0v3h1.5v11h-13V10zm2.4 0h5.2V7a2.6 2.6 0 0 0-5.2 0z"/></svg>' : ''}</p><p class="puser">@${esc(prof.username)}</p>${prof.bio ? `<p class="pbio">${esc(prof.bio)}</p>` : ''}${back && back.status === 'accepted' ? '<span class="tag">Seni takip ediyor</span>' : ''}</div></div>
     ${self ? '<p class="pcard muted selfnote">Profilin başkalarına böyle görünüyor. Gizli hesapta seni takip etmeyenler yalnızca bu üst kısmı görür.</p>' : `<div class="prow">${fbtn}${canOwl ? `<button class="btn lav" type="button" data-u="owl">Baykuş gönder</button>` : `<button class="btn" type="button" data-u="menu">Diğer</button>`}</div>`}`;
   if (canOwl && !self) html += `<div class="umenu"><button class="btn link" type="button" data-u="menu">Diğer seçenekler</button></div>`;
-  if (!self) html += `<div class="umore" id="uMore" hidden>${back ? `<button class="btn" type="button" data-u="drop">Takipçilerimden çıkar</button>` : ''}${blocked ? '' : `<button class="btn danger" type="button" data-u="block">Engelle</button>`}</div>`;
+  if (!self) html += `<div class="umore" id="uMore" hidden>${back ? `<button class="btn" type="button" data-u="drop">Takipçilerimden çıkar</button>` : ''}<button class="btn" type="button" data-u="report">Şikâyet et</button>${blocked ? '' : `<button class="btn danger" type="button" data-u="block">Engelle</button>`}</div>`;
   if (shelf) {
     const st = shelf.stats || {}, m = readingMatch(shelf.books || [], uid);
     userShelf = shelf;
-    html += `<div class="pstats">${[[st.total || 0, 'kitap', 'rose'], [st.read || 0, 'okundu', 'sage'], [st.reading || 0, 'okunuyor', 'butter']].map(([v, l, c]) => `<div class="ptile" style="--c:var(--${c})"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+    html += `<div class="pstats">${[[st.total || 0, 'kitap', 'rose'], [st.read || 0, 'okundu', 'sage'], [st.reading || 0, 'okunuyor', 'butter']].map(([v, l, c]) => `<div class="ptile" style="--c:var(--${c})"><b>${v}</b><span>${l}</span></div>`).join('')}</div>${vitrinHTML(shelf.badges, shelf.farm && shelf.farm.s)}
       ${self ? '' : `<details class="pcard match" style="margin-top:12px"><summary><b>Uyumunuz</b> <span class="muted">· Okuma ${m.read.score === null ? '–' : '%' + m.read.score} · Kitaplık ${m.same ? 'ortak' : m.lib.score === null ? '–' : '%' + m.lib.score}</span></summary>
         <p style="margin:12px 0 0;font-weight:800">Okuma uyumu</p>${m.read.score === null ? '<p class="muted" style="margin:4px 0 0">İkinizin de okundu olarak işaretlediği en az 3 kitap olunca hesaplanır.</p>'
         : `<div class="mscore" style="margin-top:6px"><b>%${m.read.score}</b><span>${m.read.score >= 75 ? 'Ruh ikizi okurlar!' : m.read.score >= 50 ? 'Zevkleriniz çok yakın' : m.read.score >= 25 ? 'Ortak noktalarınız var' : 'Birbirinize yeni dünyalar açabilirsiniz'}</span></div>
@@ -3864,6 +4049,7 @@ $('uBody').addEventListener('click', async e => {
     if (act === 'follow') { await follow(uid, !!$('uBody').dataset.priv); sfx.unlock(); sfx.sparkle(); }
     else if (act === 'unfollow') await unfollow(uid);
     else if (act === 'menu') { $('uMore').hidden = !$('uMore').hidden; t.disabled = false; return; }
+    else if (act === 'report') { t.disabled = false; return openReport('profile', uid, '@' + ((userProf && userProf.username) || 'kullanıcı')); }
     else if (act === 'drop') await dropFollower(uid);
     else if (act === 'block') { if (!t.dataset.armed) { t.dataset.armed = 1; t.textContent = 'Engellensin mi? Bir kez daha dokun'; t.disabled = false; return; } await blockUser(uid); }
     else if (act === 'unblock') await unblockUser(uid);
@@ -3985,6 +4171,69 @@ function openInbox() {
 }
 $('iX').onclick = () => { $('inboxOv').hidden = true; };
 
+// --- notification centre: everything that waits for you, in one place ---
+function notifData() {
+  const out = {req: 0, inv: [], creq: [], owls: 0, reacts: []};
+  try {
+    out.req = [...SOC.followers.values()].filter(f => f.status === 'pending').length;
+    out.inv = CLUB_INV.slice();
+    out.creq = CLUBS.filter(c => c.owner === me.uid && clubReqs(c).length);
+    out.owls = SOC.owls.filter(t => owlUnread(t) && !SOC.blocked.has(otherOf(t))).length;
+    out.reacts = (SOC.onMe || []).filter(r => r.by !== me.uid && !SOC.blocked.has(r.by)).sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 25);
+  } catch (e) {}
+  return out;
+}
+function notifCount() {
+  const d = notifData(), seen = +profLoad().nSeen || 0;
+  return d.req + d.inv.length + d.creq.reduce((n, c) => n + clubReqs(c).length, 0) + d.owls + d.reacts.filter(r => (r.at || 0) > seen).length;
+}
+function notifBadge() { const n = notifCount(), b = $('bellBadge'); if (!b) return; b.hidden = !n; b.textContent = n > 99 ? '99+' : n || ''; }
+function openNotifs() {
+  const d = notifData(), seen = +profLoad().nSeen || 0, rel = t => { const m = Math.round((Date.now() - t) / 6e4); return m < 60 ? `${Math.max(1, m)} dk önce` : m < 1440 ? `${Math.round(m / 60)} sa önce` : `${Math.round(m / 1440)} gün önce`; };
+  const items = [];
+  if (d.req) items.push(`<li class="item nact" data-n="req"><div class="ni">👤</div><div><div class="t">${d.req} takip isteği</div><div class="a">Onaylamak ya da reddetmek için dokun</div></div></li>`);
+  for (const c of d.inv) items.push(`<li class="item nact" data-nclub="${esc(c.id)}"><div class="ni">✉</div><div><div class="t">${esc(c.name)}</div><div class="a">${esc(clubCard(c, c.owner).name || 'Bir arkadaşın')} seni kitap kulübüne davet etti</div></div></li>`);
+  for (const c of d.creq) items.push(`<li class="item nact" data-nclub="${esc(c.id)}"><div class="ni">♣</div><div><div class="t">${esc(c.name)}</div><div class="a">${clubReqs(c).length} katılma isteği bekliyor</div></div></li>`);
+  if (d.owls) items.push(`<li class="item nact" data-n="owl"><div class="ni">🦉</div><div><div class="t">${d.owls} okunmamış baykuş</div><div class="a">Baykuş postasını aç</div></div></li>`);
+  const reacts = d.reacts.map(r => `<li class="item${(r.at || 0) > seen ? ' new' : ''}" data-user="${esc(r.by)}"><div class="ni">${r.type === 'cadi' ? '🧪' : r.type === 'buyucu' ? '⭐' : '❤️'}</div><div><div class="t">${esc(r.name || 'Bir okur')}</div><div class="a">gönderine ${esc(REACT_NAME[r.type] || 'kalp')} bıraktı · ${rel(r.at || Date.now())}</div></div></li>`).join('');
+  $('nBody').innerHTML = (items.length ? `<ul class="hlist">${items.join('')}</ul>` : '<p class="muted" style="text-align:center;padding:10px 0">Bekleyen bir şey yok.</p>')
+    + (reacts ? `<h3 class="psec">Tepkiler</h3><ul class="hlist">${reacts}</ul>` : '');
+  $('notifOv').hidden = false;
+  const p = profLoad(); p.nSeen = Date.now(); profSave(p); notifBadge();
+}
+$('fBell').onclick = e => { e.stopPropagation(); if (!SOC.on) return openSearch('people'); openNotifs(); };
+$('nX').onclick = () => { $('notifOv').hidden = true; };
+$('nBody').addEventListener('click', e => {
+  const c = e.target.closest('[data-nclub]'); if (c) { $('notifOv').hidden = true; return openClub(c.dataset.nclub); }
+  const n = e.target.closest('[data-n]'); if (n) { $('notifOv').hidden = true; if (n.dataset.n === 'req') return drawList('requests'); if (n.dataset.n === 'owl') return $('fInbox').click(); }
+  const u = e.target.closest('[data-user]'); if (u) { $('notifOv').hidden = true; return openUser(u.dataset.user); }
+});
+
+// --- report: a profile, a club or a chat message goes to a moderation list (Worker); nothing is shown to the reported person ---
+let repWhat = null;
+const REP_REASONS = ['Spam ya da reklam', 'Hakaret ya da taciz', 'Uygunsuz içerik', 'Sahte hesap', 'Diğer'];
+function openReport(kind, target, label) {
+  repWhat = {kind, target, label};
+  $('rpBody').innerHTML = `<p class="muted" style="margin:0 0 10px">${esc(label)} hakkında bildirim gönderiyorsun. Bildirimi yalnızca Bitigapp yönetimi görür; karşı tarafa adın gösterilmez.</p>
+    <div class="rpr">${REP_REASONS.map((r, i) => `<label class="chk"><input type="radio" name="rpr" value="${i}"${i ? '' : ' checked'}> ${esc(r)}</label>`).join('')}</div>
+    <label class="f">Eklemek istediğin (isteğe bağlı)<textarea id="rpNote" maxlength="400" rows="3"></textarea></label><p class="amsg" id="rpMsg"></p>
+    <div class="prow"><button class="btn danger" type="button" id="rpSend">Gönder</button><button class="btn" type="button" id="rpCancel">Vazgeç</button></div>`;
+  $('repOv').hidden = false;
+}
+$('rpX').onclick = () => { $('repOv').hidden = true; };
+$('rpBody').addEventListener('click', async e => {
+  if (e.target.closest('#rpCancel')) { $('repOv').hidden = true; return; }
+  const b = e.target.closest('#rpSend'); if (!b || !repWhat) return;
+  b.disabled = true;
+  const reason = REP_REASONS[+($('rpBody').querySelector('[name=rpr]:checked') || {}).value || 0];
+  try {
+    const j = await (await fetch(WORKER + '/report', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({kind: repWhat.kind, target: repWhat.target, reason, note: $('rpNote').value.trim().slice(0, 400), by: me ? me.uid : ''})})).json();
+    if (!j.ok) throw new Error(j.error || 'x');
+    $('repOv').hidden = true; note('<span>Bildirimin alındı, teşekkürler. İnceleyeceğiz.</span>');
+  } catch (er) { b.disabled = false; $('rpMsg').textContent = 'Gönderilemedi. Biraz sonra tekrar dene.'; }
+});
+
+
 // --- book clubs: a small group reads one book a week together and shows how far each member got ---
 const CLUB_MAX = 30;
 const clubSure = new Set();
@@ -4024,7 +4273,7 @@ function clubsChanged() {
   const sig = JSON.stringify(pubClubs()); if (sig !== pubSig) { pubSig = sig; socShelfDirty(); }
   if (!$('tabProf').hidden && myTab === 'clubs') drawMyClubs();
   const nb = CLUB_INV.length + CLUBS.filter(c => c.owner === me.uid).reduce((n, c) => n + clubReqs(c).length, 0);
-  $('clubBadge').hidden = !nb; $('clubBadge').textContent = nb || '';
+  $('clubBadge').hidden = !nb; $('clubBadge').textContent = nb || ''; notifBadge();
   if (!$('clubsOv').hidden) drawClubs();
   if (clubNow && !$('clubOv').hidden) { if (!clubOf(clubNow)) { $('clubOv').hidden = true; clubClose(); } else drawClub(); }
   if (!$('tabFeed').hidden) renderFeed();
@@ -4149,9 +4398,10 @@ function drawClub() {
   }
   if (owner && clubReqs(c).length) h += `<p class="ornh" style="margin-top:18px">Katılma istekleri</p><ul class="hlist">${clubReqs(c).map(u => { const cd = clubCard(c, u); return `<li class="item"><img class="uav" src="${avURL(cd.av || AV_DEFAULT, {})}" alt=""><div style="flex:1;min-width:0"><div class="t">${esc(cd.name || '@' + (cd.user || 'okur'))}</div>${cd.user ? `<div class="a">@${esc(cd.user)}</div>` : ''}</div><button class="btn primary" type="button" data-rok="${esc(u)}"${c.members.length >= c.limit ? ' disabled' : ''}>Onayla</button><button class="btn" type="button" data-rno="${esc(u)}">Reddet</button></li>`; }).join('')}</ul>`;
   if (owner) h += `<p class="ornh" style="margin-top:18px">Gizlilik</p><div class="pcard"><div class="seg" role="group" aria-label="Kimler görebilir" style="grid-template-columns:1fr 1fr;margin:0"><button type="button" data-vis="private" aria-pressed="${c.visibility !== 'public'}">Gizli</button><button type="button" data-vis="public" aria-pressed="${c.visibility === 'public'}">Herkese açık</button></div><p class="muted" style="margin:8px 0 0">${c.visibility === 'public' ? 'Herkes kulübü, haftanın kitabını, katılımcıları ve yorumları görebilir; katılmak için istek gönderir, sen onaylarsın.' : 'Kulübü sadece üyeler ve davet ettiklerin görebilir.'} Sayfa paylaşmak ve yorum yazmak her durumda sadece üyelere açık.</p></div>`;
-  h += `<p class="ornh" style="margin-top:18px">Kulüp sohbeti</p><div class="clubchat">${clubMsgs.length ? clubMsgs.map(m => { const cd = m.from === me.uid ? myCard() : clubCard(c, m.from); return `<div class="cmsg${m.from === me.uid ? ' me' : ''}"><img class="uav" src="${avURL(cd.av || AV_DEFAULT, {})}" alt=""><div><b>${esc(cd.name || '@' + (cd.user || 'okur'))}</b><p>${esc(m.text)}</p><span>${esc(new Date(m.at).toLocaleString('tr', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}))}${m.from === me.uid || owner ? ` · <button class="btn link" type="button" data-mdel="${esc(m.id)}">sil</button>` : ''}</span></div></div>`; }).join('') : '<p class="muted" style="margin:0">Henüz yorum yok.</p>'}</div>${member ? `<form id="kMsgF" class="tform" autocomplete="off"><textarea id="kMsg" rows="1" maxlength="500" placeholder="Kitap hakkında bir şey yaz…" aria-label="Yorum"></textarea><button class="btn primary" type="submit">Gönder</button></form>` : ''}`;
+  h += `<p class="ornh" style="margin-top:18px">Kulüp sohbeti</p><div class="clubchat">${clubMsgs.length ? clubMsgs.map(m => { const cd = m.from === me.uid ? myCard() : clubCard(c, m.from); return `<div class="cmsg${m.from === me.uid ? ' me' : ''}"><img class="uav" src="${avURL(cd.av || AV_DEFAULT, {})}" alt=""><div><b>${esc(cd.name || '@' + (cd.user || 'okur'))}</b><p>${esc(m.text)}</p><span>${esc(new Date(m.at).toLocaleString('tr', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}))}${m.from === me.uid || owner ? ` · <button class="btn link" type="button" data-mdel="${esc(m.id)}">sil</button>` : ''}${m.from !== me.uid ? ` · <button class="btn link" type="button" data-mrep="${esc(m.id)}">şikâyet</button>` : ''}</span></div></div>`; }).join('') : '<p class="muted" style="margin:0">Henüz yorum yok.</p>'}</div>${member ? `<form id="kMsgF" class="tform" autocomplete="off"><textarea id="kMsg" rows="1" maxlength="500" placeholder="Kitap hakkında bir şey yaz…" aria-label="Yorum"></textarea><button class="btn primary" type="submit">Gönder</button></form>` : ''}`;
   if ((c.past || []).length) h += `<p class="ornh" style="margin-top:18px">Önceki kitaplar</p><ul class="hlist">${c.past.slice().reverse().map(x => `<li class="item">${coverEl(x)}<div><div class="t">${esc(x.title)}</div><div class="a">${esc(x.author || '')}${x.since ? ' · ' + esc(new Date(x.since).toLocaleDateString('tr', {day: 'numeric', month: 'short'})) : ''}</div></div></li>`).join('')}</ul>`;
   h += owner ? `<button class="btn danger" type="button" data-k="close" style="width:100%;margin-top:22px">Kulübü kapat</button>` : member ? `<button class="btn" type="button" data-k="leave" style="width:100%;margin-top:22px">Kulüpten ayrıl</button>` : '';
+  if (!owner) h += `<button class="btn link" type="button" data-k="report" style="display:block;margin:12px auto 0">Kulübü şikâyet et</button>`;
   $('kBody').innerHTML = h;
 }
 function clubPickHTML() {
@@ -4194,12 +4444,14 @@ $('kBody').addEventListener('click', async e => {
   if (rok) { rok.disabled = true; const u = rok.dataset.rok; if (c.members.length >= c.limit) return; await upd({members: [...c.members, u], requests: clubReqs(c).filter(x => x !== u)}, 'Katılımcı eklendi.'); return; }
   if (rno) { rno.disabled = true; await upd({requests: clubReqs(c).filter(x => x !== rno.dataset.rno)}); return; }
   if (vis) { if ((vis.dataset.vis === 'public') !== (c.visibility === 'public')) await upd({visibility: vis.dataset.vis === 'public' ? 'public' : 'private'}, vis.dataset.vis === 'public' ? 'Kulüp artık herkese açık.' : 'Kulüp artık gizli.'); return; }
+  const mrep = e.target.closest('[data-mrep]'); if (mrep) { const m = clubMsgs.find(x => x.id === mrep.dataset.mrep); return openReport('clubmsg', c.id + '/' + mrep.dataset.mrep, 'Bu yorum' + (m ? ` ("${String(m.text).slice(0, 40)}")` : '')); }
   if (mdel) { if (!clubConfirm('m' + mdel.dataset.mdel)) { mdel.textContent = 'silinsin mi?'; return; } FB.deleteDoc(FB.doc(fbDb, 'clubs', c.id, 'msgs', mdel.dataset.mdel)).catch(() => note('<span>Silinemedi.</span>')); return; }
   if (inv) { inv.disabled = true; const u = inv.dataset.inv, f = SOC.friends.get(u), pr = f && f.prof; await upd({invited: [...c.invited, u], cards: {[u]: {name: pr ? (pr.name || '').slice(0, 30) : '', user: pr ? pr.username : '', av: pr && pr.avatar ? plain(pr.avatar) : null}}}, 'Davet gönderildi.'); return; }
   if (kick) { if (!clubConfirm('kick' + kick.dataset.kick)) { kick.textContent = 'Çıkar?'; kick.classList.add('warn'); return; } await upd({members: c.members.filter(u => u !== kick.dataset.kick)}); return; }
   if (!k) return;
   const a = k.dataset.k;
   if (a === 'accept') return clubAccept(c.id, k);
+  if (a === 'report') return openReport('club', c.id, `"${c.name}" kulübü`);
   if (a === 'req') { k.disabled = true; try { await FB.setDoc(fd('clubs', c.id), {requests: [...clubReqs(c), me.uid], cards: {[me.uid]: myCard()}, updatedAt: Date.now()}, {merge: true}); c.requests = [...clubReqs(c), me.uid]; note('<span>Katılma isteğin kurucuya iletildi.</span>'); drawClub(); } catch (er) { k.disabled = false; note('<span>İstek gönderilemedi.</span>'); } return; }
   if (a === 'unreq') { k.disabled = true; try { await FB.setDoc(fd('clubs', c.id), {requests: clubReqs(c).filter(u => u !== me.uid), updatedAt: Date.now()}, {merge: true}); c.requests = clubReqs(c).filter(u => u !== me.uid); drawClub(); } catch (er) { k.disabled = false; } return; }
   if (a === 'decline') { await clubDecline(c.id); $('clubOv').hidden = true; clubClose(); return; }
@@ -4640,7 +4892,7 @@ function drawRead() {
     body.dataset.id = r.id;
     body.innerHTML = `${b.coverLocal ? `<img class="bcv" data-local="${esc(b.id)}" alt="">` : cu ? `<img class="bcv" src="${esc(cu)}" alt="">` : `<div class="bcv" style="--c:${c}">${esc(initial(b.title))}</div>`}
       <h3 class="rdt">${esc(b.title)}</h3><p class="rda">${esc(b.author || '')}</p>
-      <div class="rdclock" id="rdClock"></div>
+      <div class="rdclock" id="rdClock"></div><p class="rdgoal" id="rdGoal"></p>
       <div class="rdcauld" id="rdCauld">${CAULDRON()}</div>
       <div class="rdbrew"><div class="rdbar"><i id="rdBar"></i></div><p id="rdBrew"></p></div>
       <div class="rdpots" id="rdPots"></div>
@@ -4652,6 +4904,7 @@ function drawRead() {
     hydrate(body);
   }
   $('rdClock').textContent = clock(readMs(r)); $('rdClock').classList.toggle('paused', !!r.paused);
+  { const st = streakInfo(); $('rdGoal').innerHTML = st.todayMet ? `🔥 ${st.n} günlük seri · bugünkü hedef tamam` : `Bugünkü hedef: <b>${st.todayMin}/${st.goal} dk</b>${st.n ? ` · 🔥 ${st.n}` : ''}`; streakTick(); }
   $('rdSum').textContent = b.readSecs >= 60 ? `Bu kitaptaki toplam süren: ${fmtDur(b.readSecs + readMs(r) / 1000)}` : '';
   $('rdPause').textContent = r.paused ? 'Devam et' : 'Duraklat';
   $('rdFinish').hidden = b.status === 'okundu';
@@ -4670,7 +4923,7 @@ function endReading(finished, quiet) {
   liveDrop(r); readSave(null); liveN = null; $('rdBody').dataset.id = ''; wakeOff();
   const sec = readMs(r) / 1000, b = books.find(x => x.id === r.id);
   if (b) {
-    if (sec >= 30) { b.readSecs = Math.round((b.readSecs || 0) + sec); b.lastReadAt = today(); const g = gameLoad(); gameDay(g).m += Math.round(sec / 60); gameSave(g); }
+    if (sec >= 30) { b.readSecs = Math.round((b.readSecs || 0) + sec); b.lastReadAt = today(); const g = gameLoad(); gameDay(g).m += Math.round(sec / 60); if (new Date().getHours() < 5) g.night = 1; g.best = Math.max(+g.best || 0, streakInfo(g).n); gameSave(g); }
     if (finished) { b.status = 'okundu'; b.finishedAt = b.finishedAt || today(); }
     b.updatedAt = new Date().toISOString(); persist(); render();
   }
