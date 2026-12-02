@@ -406,13 +406,34 @@ async function ugcPost(req, env) {
   return json(req, {ok: false, error: 'Bilinmeyen işlem'});
 }
 
+// --- cover image pass-through so the app can read a cover's colours (for book spines); only images, small, cached at the edge ---
+const PX_IP = 1500, PX_MAX = 1500000;
+async function px(req, env, url) {
+  let u; try { u = new URL(url.searchParams.get('u') || ''); } catch (e) { return new Response('Geçersiz', {status: 400, headers: cors(req)}); }
+  if (u.protocol !== 'https:' || /^(localhost|127\.|10\.|192\.168\.|169\.254\.|\[)/.test(u.hostname) || !u.hostname.includes('.')) return new Response('Geçersiz', {status: 400, headers: cors(req)});
+  const cache = caches.default, ck = new Request(url.origin + '/px?u=' + encodeURIComponent(u.href));
+  const hit = await cache.match(ck); if (hit) { const h = new Headers(hit.headers); for (const [x, y] of Object.entries(cors(req))) h.set(x, y); return new Response(hit.body, {headers: h}); }
+  const day = new Date().toISOString().slice(0, 10), k = 'p:' + await sha(day + '|' + (req.headers.get('CF-Connecting-IP') || 'x') + '|px');
+  const used = await env.DB.prepare('SELECT n FROM ailimit WHERE day = ? AND k = ?').bind(day, k).first();
+  if (used && used.n >= PX_IP) return new Response('Sınır', {status: 429, headers: cors(req)});
+  await env.DB.prepare('INSERT INTO ailimit (day, k, n) VALUES (?, ?, 1) ON CONFLICT(day, k) DO UPDATE SET n = n + 1').bind(day, k).run();
+  let r; try { r = await fetch(u.href, {headers: {Referer: 'https://bitigapp.com/', 'User-Agent': 'Bitigapp/1.0'}, redirect: 'follow'}); } catch (e) { return new Response('Ulaşılamadı', {status: 502, headers: cors(req)}); }
+  const type = (r.headers.get('Content-Type') || '').split(';')[0].trim();
+  if (!r.ok || !/^image\/(jpeg|png|webp|gif)$/.test(type)) return new Response('Resim değil', {status: 415, headers: cors(req)});
+  const buf = await r.arrayBuffer(); if (buf.byteLength > PX_MAX) return new Response('Çok büyük', {status: 413, headers: cors(req)});
+  const res = new Response(buf, {headers: {...cors(req), 'Content-Type': type, 'Cache-Control': 'public, max-age=2592000'}});
+  try { await cache.put(ck, res.clone()); } catch (e) {}
+  return res;
+}
+
 async function handle(req, env) {
   if (req.method === 'OPTIONS') return new Response(null, {headers: cors(req)});
   const url = new URL(req.url);
-  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 20, r2: !!env.COVERS});
+  if (url.searchParams.get('ping')) return json(req, {ok: true, version: 21, r2: !!env.COVERS});
   // writes only from the app's own page
   if (req.method === 'POST' && !ALLOWED.includes(req.headers.get('Origin') || '')) return json(req, {ok: false, error: 'İzin yok'});
   if (url.pathname === '/cover') return cover(req, env, url);
+  if (url.pathname === '/px' && req.method === 'GET') return px(req, env, url);
   if (url.pathname === '/search' && req.method === 'GET') return search(req, env, url);
   if (url.pathname === '/desc' && req.method === 'GET') return desc(req, env, url);
   if (url.pathname === '/genre' && req.method === 'GET') return genre(req, env, url);

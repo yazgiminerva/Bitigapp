@@ -644,6 +644,21 @@ a{color:var(--roseD)}
 :root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .sp.mini::before{top:8px;height:2px;box-shadow:0 5px 0 var(--m2)}:root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .sp.mini::after{bottom:8px;height:2px;box-shadow:0 -5px 0 var(--m2)}
 :root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .sp.mini span{color:var(--gt);text-shadow:0 1px 1px #000c}
 :root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .sp i{color:var(--gt);opacity:.85}
+/* spines coloured from the real cover */
+:root:not([data-spine=deri]) .sp.mini.real{background:linear-gradient(90deg,#0005 0,#fff3 14%,#fff1 30%,#0000 55%,#0004 100%),var(--sb)!important;color:var(--sa)!important;text-shadow:none!important;box-shadow:inset 0 0 0 1px #0003,2px 0 3px #0006!important}
+:root:not([data-spine=deri]) .sp.mini.real span{color:var(--sa)!important;text-shadow:none!important;font-weight:700}
+:root:not([data-spine=deri]) .sp.mini.real::before,:root:not([data-spine=deri]) .sp.mini.real::after{background:var(--sa)!important;opacity:.55;box-shadow:none!important;left:22%;right:22%}
+.sp .art{display:none;position:absolute;left:0;right:0;top:0;height:24px;background:center 62%/calc(var(--w) * 4.5) auto no-repeat;border-bottom:2px solid var(--sa);border-radius:5px 5px 0 0;z-index:1}
+:root[data-spine=parca] .sp.mini.real .art{display:block}
+:root[data-spine=parca] .sp.mini.real::before{display:none}
+:root[data-spine=parca] .sp.mini.real span{top:calc(50% + 11px);width:calc(var(--h) - 56px)}
+.sp .pub{position:absolute;left:2px;right:2px;bottom:13px;font:900 6.5px/1 "Nunito",sans-serif;font-style:normal;letter-spacing:.3px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:clip;opacity:.85;color:var(--gt,var(--on));z-index:1}
+:root:not([data-spine=deri]) .sp.mini.real .pub{color:var(--sa);opacity:.9}
+.sp.mini.haspub span{top:calc(50% - 5px);width:calc(var(--h) - 44px)}
+:root[data-spine=parca] .sp.mini.real.haspub span{top:calc(50% + 5px);width:calc(var(--h) - 64px)}
+:root .sp.mini.haspub::after,:root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .sp.mini.haspub::after{bottom:24px}
+.sprow{margin-top:6px}
+
 :root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .cv{background:url(leather.png) 0 0/96px,linear-gradient(90deg,#0008 0 4px,#0000 4px),var(--c);color:var(--gt);text-shadow:0 1px 1px #000a}
 :root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .item,:root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) details,:root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .sheet,:root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .welcome{background:linear-gradient(#ffffff06,#0000),var(--card);box-shadow:inset 0 0 0 1px var(--cardE),0 8px 18px #0008}
 :root:is([data-theme=antique],[data-theme=cadi],[data-theme=buyucu]) .item .t{color:var(--hd)}
@@ -905,6 +920,7 @@ a{color:var(--roseD)}
     <h1>Büyük Kitaplık</h1>
     <svg class="swash" viewBox="0 0 150 12" aria-hidden="true"><path d="M2 8c30-6 60-6 90-2s40 2 56-3" fill="none" stroke="#f3b9c0" stroke-width="4" stroke-linecap="round"/></svg>
     <p class="muted" id="libSub" style="margin:0"></p>
+    <div id="spChips"></div>
   </header>
   <img class="antq cornice" src="cornice.jpg" alt="" aria-hidden="true">
   <div class="topdeco" id="topdeco" aria-hidden="true"></div>
@@ -2654,8 +2670,97 @@ function renderLib() {
   for (const b of books) { const g = normGenre(b.genre) || ''; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(b); }
   const keys = [...groups.keys()].sort((a, b) => genreIdx(a) - genreIdx(b));
   $('libSub').textContent = books.length ? `${books.length} kitap, ${keys.length} tür rafında` : '';
+  if ($('spChips')) $('spChips').innerHTML = books.length ? spineChips() : '';
   $('bigcase').innerHTML = books.length ? caseHTML(books, b => `data-id="${esc(b.id)}"`) : '<p class="libempty">Kitaplığın henüz boş. Ana ekrandan ilk kitabını ekle, burada türlerine göre dizilsin.</p>';
 }
+
+// --- book spines from the real cover: the cover's main colour becomes the spine, its strongest contrasting colour the lettering ---
+// colours are worked out once per cover on this device and kept in localStorage; "Sırtlar" chips pick leather / colour / colour + a strip of the cover
+var SPAL = null, spQueue = [], spBusy = 0, spSaveT = 0;
+function spCache() { if (!SPAL) { try { SPAL = JSON.parse(localStorage.getItem('bitigapp.sp') || '{}'); } catch (e) { SPAL = {}; } } return SPAL; }
+function spineMode() { const m = localStorage.getItem('bitigapp.spine'); return m === 'deri' || m === 'parca' ? m : 'renk'; }
+function spineOf(b) {
+  const local = b.coverLocal ? localUrls.get(b.id) || '' : '';
+  const url = b.coverLocal ? local : okUrl(b.cover) ? b.cover : '';
+  const key = b.coverLocal ? 'L:' + b.id : url;
+  if (!key) return {};
+  const v = spCache()[key];
+  return {key, url, pal: v && v !== '-' ? v.split('|') : null};
+}
+function pubShort(p) {
+  const f = fold(String(p || '')).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); if (!f) return '';
+  const M = [[/is bankasi|bankas kltr|isbank/, 'İŞ'], [/yapi kredi|^yky/, 'YKY'], [/^can\b/, 'CAN'], [/ithaki/, 'İTHAKİ'], [/pegasus/, 'PEGASUS'], [/kronik/, 'KRONİK'], [/ephesus/, 'EPHESUS'], [/otuken/, 'ÖTÜKEN'], [/epsilon/, 'EPSİLON'], [/everest/, 'EVEREST'], [/dogan/, 'DOĞAN'], [/metis/, 'METİS'], [/iletisim/, 'İLETİŞİM'], [/^sel\b/, 'SEL'], [/^alfa/, 'ALFA'], [/timas/, 'TİMAŞ'], [/domingo/, 'DOMİNGO'], [/^hep\b/, 'HEP'], [/koridor/, 'KORİDOR'], [/kirmizi kedi/, 'K.KEDİ'], [/marti/, 'MARTI'], [/indigo/, 'İNDİGO'], [/tokyo/, 'TOKYO'], [/^de ?x/, 'DEX'], [/^ren\b/, 'REN'], [/penguin/, 'PENGUIN'], [/vintage/, 'VINTAGE'], [/ayrinti/, 'AYRINTI'], [/is kultur/, 'İŞ'], [/turkiye is/, 'İŞ'], [/yky/, 'YKY'], [/remzi/, 'REMZİ'], [/altin kitaplar/, 'ALTIN'], [/pinhan/, 'PİNHAN'], [/monokl/, 'MONOKL'], [/sena/, 'SENA'], [/beyaz balina/, 'B.BALİNA'], [/yabanci/, 'YABANCI'], [/nemesis/, 'NEMESİS'], [/arkadas/, 'ARKADAŞ'], [/tudem/, 'TUDEM'], [/gunisigi/, 'GÜNIŞIĞI']];
+  for (const [re, l] of M) if (re.test(f)) return l;
+  const w = String(p).trim().split(/\s+/)[0].replace(/[^\p{L}\p{N}.&]/gu, '');
+  return w.length > 1 ? w.toLocaleUpperCase('tr-TR').slice(0, 8) : '';
+}
+function spLum(c) { const f = v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); }
+function spContrast(a, b) { const x = spLum(a), y = spLum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+function spPalette(img) {
+  const W = 30, H = 45, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', {willReadFrequently: true}); x.drawImage(img, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H).data, m = new Map();
+  for (let i = 0; i < d.length; i += 4) {
+    if (d[i + 3] < 200) continue;
+    const k = (d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | (d[i + 2] >> 4), e = m.get(k) || {n: 0, r: 0, g: 0, b: 0};
+    const px = i / 4 % W, edge = px < 3 || px >= W - 3 ? 1.6 : 1; // the cover's edges carry over to the spine more often than its middle
+    e.n += edge; e.r += d[i] * edge; e.g += d[i + 1] * edge; e.b += d[i + 2] * edge; m.set(k, e);
+  }
+  const cols = [...m.values()].sort((a, b) => b.n - a.n).map(e => ({n: e.n, c: [e.r / e.n, e.g / e.n, e.b / e.n].map(Math.round)}));
+  if (!cols.length) return null;
+  const bg = cols[0].c, sat = c => Math.max(...c) - Math.min(...c);
+  const cand = cols.filter(e => e.n >= 5 && spContrast(e.c, bg) >= 3.2);
+  const acc = (cand.sort((a, b) => (b.n * (1 + sat(b.c) / 120)) - (a.n * (1 + sat(a.c) / 120)))[0] || {c: spLum(bg) > .38 ? [34, 28, 26] : [248, 242, 228]}).c;
+  const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+  return [hex(bg), hex(acc)];
+}
+function spLoad(src) {
+  return new Promise(ok => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; setTimeout(() => ok(null), 15000); });
+}
+function spSrc(url) { return url.startsWith('blob:') || url.startsWith(WORKER) || /^https:\/\/covers\.openlibrary\.org\//.test(url) ? url : WORKER + '/px?u=' + encodeURIComponent(url); }
+async function spWork() {
+  if (spBusy >= 3) return;
+  const job = spQueue.shift(); if (!job) return;
+  spBusy++;
+  try {
+    let url = job.url;
+    if (job.key.startsWith('L:') && !url) url = await localCoverUrl(job.key.slice(2));
+    let pal = null;
+    if (url) { const img = await spLoad(spSrc(url)); if (img) try { pal = spPalette(img); } catch (e) {} }
+    spCache()[job.key] = pal ? pal.join('|') : '-';
+    clearTimeout(spSaveT); spSaveT = setTimeout(spSave, 800);
+    if (pal) for (const el of document.querySelectorAll('.sp[data-spk]')) if (el.dataset.spk === job.key) spApply(el, pal, url);
+  } finally { spBusy--; spWork(); }
+}
+function spSave() {
+  const c = spCache(), keys = Object.keys(c);
+  if (keys.length > 2500) for (const k of keys.slice(0, keys.length - 2500)) delete c[k];
+  try { localStorage.setItem('bitigapp.sp', JSON.stringify(c)); } catch (e) {}
+}
+function spApply(el, pal, url) {
+  el.removeAttribute('data-spk'); el.classList.add('real');
+  el.style.setProperty('--sb', pal[0]); el.style.setProperty('--sa', pal[1]);
+  if (url && !el.querySelector('.art')) { const a = document.createElement('i'); a.className = 'art'; a.style.backgroundImage = `url('${url.replace(/'/g, '%27')}')`; el.prepend(a); }
+}
+function spScan() {
+  if (spineMode() === 'deri') return;
+  const seen = new Set(spQueue.map(j => j.key));
+  for (const el of document.querySelectorAll('.sp[data-spk]')) {
+    const key = el.dataset.spk; if (seen.has(key) || spCache()[key]) continue; seen.add(key);
+    spQueue.push({key, url: key.startsWith('L:') ? '' : key});
+  }
+  for (let i = 0; i < 3; i++) spWork();
+}
+var spScanT = 0;
+new MutationObserver(() => { clearTimeout(spScanT); spScanT = setTimeout(spScan, 120); }).observe(document.body, {childList: true, subtree: true});
+function spineChips() { const m = spineMode(); return `<div class="ordrow sprow"><span class="muted">Sırtlar:</span><div class="fchips">${[['renk', 'Kapak renginde'], ['parca', 'Kapaktan parça'], ['deri', 'Deri cilt']].map(([k, l]) => `<button class="chip" type="button" data-spm="${k}" aria-selected="${m === k}">${l}</button>`).join('')}</div></div>`; }
+function spineModeSet(m) {
+  try { localStorage.setItem('bitigapp.spine', m); } catch (e) {}
+  document.documentElement.dataset.spine = m;
+  for (const b of document.querySelectorAll('[data-spm]')) b.setAttribute('aria-selected', String(b.dataset.spm === m));
+  spScan();
+}
+document.documentElement.dataset.spine = spineMode();
+document.addEventListener('click', e => { const b = e.target.closest('[data-spm]'); if (b) spineModeSet(b.dataset.spm); });
 // how a shelf can be arranged: by genre (default), author, title, recently added, or colour
 const ORDERS = [['genre', 'Türe göre'], ['author', 'Yazara göre'], ['title', 'Ada göre'], ['recent', 'Son eklenen'], ['color', 'Renk renk']];
 const surname = a => { const w = String(a || '').split(',')[0].trim().split(/\s+/); return w[w.length - 1] || ''; };
@@ -2689,7 +2794,8 @@ function caseHTML(bks, attr, order = 'genre') {
     return `<section class="gsec"><div class="plate"><i style="--c:${order === 'genre' ? genreColor(g) : 'var(--lavD)'}"></i>${esc(g || 'Belirtilmedi')}<small>${list.length}</small></div><div class="rows">${list.map((b, i) => {
       const orn = ant && i > 0 && i % 7 === 0 ? `<div class="slot">${ORN[SEQ[oi++ % SEQ.length]](1)}</div>` : '';
       const h = hash(b.title + b.author), long = String(b.title || '').length > 11, w = Math.max(long ? 34 : 26, Math.round(1.2 * Math.min(32, 17 + Math.round((+b.pages || 180 + h % 300) / 55))));
-      return orn + `<div class="slot"><button class="sp mini" ${attr(b)} title="${esc(b.title)}${b.author ? ' · ' + esc(b.author) : ''}" style="--c:${colorOf(b)};--h:${107 + h % 38}px;height:${107 + h % 38}px;width:${w}px">${b.status === 'okunuyor' ? '<b class="rib"></b>' : ''}<span>${esc(b.title)}</span></button></div>`;
+      const sp = spineOf(b), pub = pubShort(b.publisher);
+      return orn + `<div class="slot"><button class="sp mini${sp.pal ? ' real' : ''}${pub ? ' haspub' : ''}" ${attr(b)}${sp.key && !sp.pal ? ` data-spk="${esc(sp.key)}"` : ''} title="${esc(b.title)}${b.author ? ' · ' + esc(b.author) : ''}" style="--c:${colorOf(b)};--h:${107 + h % 38}px;--w:${w}px;height:${107 + h % 38}px;width:${w}px${sp.pal ? `;--sb:${sp.pal[0]};--sa:${sp.pal[1]}` : ''}">${sp.pal && sp.url ? `<i class="art" style="background-image:url('${esc(sp.url)}')"></i>` : ''}${b.status === 'okunuyor' ? '<b class="rib"></b>' : ''}<span>${esc(b.title)}</span>${pub ? `<em class="pub">${esc(pub)}</em>` : ''}</button></div>`;
     }).join('')}${ant && list.length < 7 ? `<div class="slot">${ORN[SEQ[oi % SEQ.length]](1)}</div>` : ''}</div></section>`;
   }).join('');
 }
@@ -3997,7 +4103,7 @@ function profTabHTML(uid, prof, sh, tab, mine, feedN) {
   if (tab === 'lib') {
     const order = ORDERS.some(o => o[0] === sh.order) ? sh.order : 'genre', pages = Math.max(1, Math.ceil(bks.length / LIB_PER));
     const pg = Math.min(mine ? myLibPage : userLibPage, pages - 1), slice = orderBooks(bks, order).slice(pg * LIB_PER, pg * LIB_PER + LIB_PER);
-    const ctl = mine && bks.length ? `<div class="ordrow"><span class="muted">Profilindeki dizilim:</span><div class="fchips">${ORDERS.map(([k, l]) => `<button class="chip" type="button" data-ord="${k}" aria-selected="${order === k}">${l}</button>`).join('')}</div></div>` : '';
+    const ctl = (mine && bks.length ? `<div class="ordrow"><span class="muted">Profilindeki dizilim:</span><div class="fchips">${ORDERS.map(([k, l]) => `<button class="chip" type="button" data-ord="${k}" aria-selected="${order === k}">${l}</button>`).join('')}</div></div>` : '') + (bks.length ? spineChips() : '');
     return ctl + (bks.length ? `<div class="bigcase ucase">${caseHTML(slice, b => `data-${B}="${esc(b.id)}"`, order)}</div>${pagerHTML(pg, pages)}` : `<p class="muted" style="text-align:center;padding:20px 0">${mine ? 'Kitaplığın' : 'Kitaplığı'} henüz boş.</p>`)
       + (wsh.length ? `<details class="pcard" style="margin-top:12px"><summary><b>İstek listesi</b> <span class="muted">(${wsh.length})</span></summary><ul class="hlist">${wsh.map(b => `<li class="item" data-${W}="${esc(b.id)}">${coverEl(b)}<div><div class="t">${esc(b.title)}</div><div class="a">${esc(b.author || '')}</div></div></li>`).join('')}</ul></details>` : '');
   }
