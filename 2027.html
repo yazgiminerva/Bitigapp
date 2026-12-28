@@ -76,6 +76,7 @@ dialog[open]{animation:gel .4s cubic-bezier(.3,1.4,.6,1)}
 @keyframes gel{from{transform:translateY(50px) scale(.9);opacity:0}}
 .ust{background:#8f2440;color:var(--snow);padding:24px 22px 20px}
 .ust h2{font-size:32px;line-height:1.05;margin:0 0 6px;font-weight:600}
+.ust h2:focus{outline:0}
 .ust p{margin:0}
 #kurallar{list-style:none;margin:0;padding:6px 22px}
 #kurallar li{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #ecd2cf}
@@ -97,7 +98,7 @@ dialog[open]{animation:gel .4s cubic-bezier(.3,1.4,.6,1)}
 dialog :focus-visible{outline-color:#8f2440}
 </style>
 <dialog id="kart" aria-labelledby="ad">
-<div class="ust"><h2 id="ad"></h2><p id="alt"></p></div>
+<div class="ust"><h2 id="ad" tabindex="-1" autofocus></h2><p id="alt"></p></div>
 <ul id="kurallar"></ul>
 <div id="foto"></div>
 <p id="not"></p>
@@ -142,7 +143,8 @@ const goster=k=>{
     $('foto').innerHTML=(k.foto||[]).map(([src,n])=>`<figure><img src="${src}" alt="${k.ad} kartındaki fotoğraf"><figcaption>${n}</figcaption></figure>`).join('');
     $('kitap').innerHTML=(([t,y,n])=>`<img src="${k.kapak}" alt="${t} kitabının kapağı"><div><h3>Yazgı’nın 2027 kitap önerisi</h3><b>${t}</b><small>${y}</small><p>${n}</p></div>`)(k.kitap);
     if(!kart.open)kart.showModal();
-    kart.scrollTop=0;patlat();
+    const basa=()=>{kart.scrollTop=0};
+    $('ad').focus({preventScroll:true});basa();requestAnimationFrame(basa);setTimeout(basa,80);patlat();
   },420);
 };
 const reddet=k=>{
@@ -172,6 +174,9 @@ const linkten=async()=>{
   $('giris').textContent=`Merhaba ${k.ad}, 2027 güvenlik politikan hazır. Kutuna dokun ve aç.`;
 };
 addEventListener('hashchange',linkten);linkten();
+// Sayfa her açılışta en üstten başlar
+try{history.scrollRestoration='manual'}catch{}
+scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
 
 const c=$('kar'),x=c.getContext('2d'),dur=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let w,h,t=[];
