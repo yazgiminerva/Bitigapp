@@ -41,6 +41,7 @@ header p{margin:0 auto;max-width:34em}
 @keyframes zipla{0%,60%,100%{transform:none}30%{transform:translateY(-9px)}}
 #uyari{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140px);visibility:hidden;transition:transform .3s,visibility .3s;z-index:5;width:max-content;max-width:calc(100vw - 24px);display:flex;gap:12px;align-items:center;background:#3a0817;color:#fff6f4;padding:12px 18px 12px 12px;border-radius:18px;line-height:1.35}
 #uyari.var{transform:translate(-50%,0);visibility:visible}
+#sure{margin-top:8px;font-weight:800;color:#a9e5e2}
 .imza{text-align:center;margin:20px 0 0}
 </style>
 <main>
@@ -48,6 +49,7 @@ header p{margin:0 auto;max-width:34em}
 <header>
 <h1>Hoş geldin 2027</h1>
 <p id="giris">Bu yılın güvenlik politikaları hazır. Herkes kendi kutusunu kendi linkiyle açar, “Hepimize” kutusu ise herkese açık.</p>
+<p id="sure">Size özel bu linkler 2 Ocak’ta kaybolacak.</p>
 </header>
 <div class="sahne" aria-hidden="true">
 <svg viewBox="0 0 1200 330">
@@ -173,7 +175,9 @@ const linkten=async()=>{
   $('k-'+id).classList.add('benim');
   $('giris').textContent=`Merhaba ${k.ad}, 2027 güvenlik politikan hazır. Kutuna dokun ve aç.`;
 };
-addEventListener('hashchange',linkten);linkten();
+// 2 Ocak 2027 21.00'den (Türkiye) sonra kutular kapanır
+const bitti=()=>{if(Date.now()<Date.parse('2027-01-02T21:00:00+03:00'))return false;if(kart.open)kart.close();$('kutular').innerHTML='';$('sure').textContent='';$('giris').textContent='Bu kutular 2 Ocak’ta kapandı. Hepinize mutlu yıllar!';return true};
+if(!bitti()){addEventListener('hashchange',linkten);linkten();const say=setInterval(()=>{if(bitti()){removeEventListener('hashchange',linkten);clearInterval(say)}},30000)}
 // Sayfa her açılışta en üstten başlar
 try{history.scrollRestoration='manual'}catch{}
 scrollTo(0,0);addEventListener('load',()=>scrollTo(0,0));
